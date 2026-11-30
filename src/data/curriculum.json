@@ -1,0 +1,557 @@
+{
+  "sourceUrl": "https://github.com/davidkairu1999/project100-index",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Engineering Foundations",
+      "category": "Engineering Foundations"
+    },
+    {
+      "level": 2,
+      "title": "Backend Engineering",
+      "category": "Backend Engineering"
+    },
+    {
+      "level": 3,
+      "title": "Frontend Engineering",
+      "category": "Frontend Engineering"
+    },
+    {
+      "level": 4,
+      "title": "Full-Stack Engineering",
+      "category": "Full-Stack Engineering"
+    },
+    {
+      "level": 5,
+      "title": "Systems Engineering",
+      "category": "Systems Engineering"
+    },
+    {
+      "level": 6,
+      "title": "Cloud and DevOps",
+      "category": "Cloud and DevOps"
+    },
+    {
+      "level": 7,
+      "title": "Data Engineering",
+      "category": "Data Engineering"
+    },
+    {
+      "level": 8,
+      "title": "AI and ML Engineering",
+      "category": "AI and machine learning"
+    },
+    {
+      "level": 9,
+      "title": "Distributed Systems",
+      "category": "Distributed Systems"
+    },
+    {
+      "level": 10,
+      "title": "Engineering Capstones",
+      "category": "Advanced engineering capstones"
+    }
+  ],
+  "projects": [
+    {
+      "id": "001",
+      "title": "Command-Line Task Manager",
+      "level": 1
+    },
+    {
+      "id": "002",
+      "title": "Intelligent File Organizer",
+      "level": 1
+    },
+    {
+      "id": "003",
+      "title": "Personal Expense Tracker",
+      "level": 1
+    },
+    {
+      "id": "004",
+      "title": "Log File Analyzer",
+      "level": 1
+    },
+    {
+      "id": "005",
+      "title": "API-Powered Weather CLI",
+      "level": 1
+    },
+    {
+      "id": "006",
+      "title": "Password Vault",
+      "level": 1
+    },
+    {
+      "id": "007",
+      "title": "URL Health Monitor",
+      "level": 1
+    },
+    {
+      "id": "008",
+      "title": "Concurrent File Downloader",
+      "level": 1
+    },
+    {
+      "id": "009",
+      "title": "Lightweight Version Control",
+      "level": 1
+    },
+    {
+      "id": "010",
+      "title": "Automated Testing Toolkit",
+      "level": 1
+    },
+    {
+      "id": "011",
+      "title": "Task Management REST API",
+      "level": 2
+    },
+    {
+      "id": "012",
+      "title": "Library Management Service",
+      "level": 2
+    },
+    {
+      "id": "013",
+      "title": "Authentication Service",
+      "level": 2
+    },
+    {
+      "id": "014",
+      "title": "URL Shortening Service",
+      "level": 2
+    },
+    {
+      "id": "015",
+      "title": "Inventory Management API",
+      "level": 2
+    },
+    {
+      "id": "016",
+      "title": "Appointment Booking Engine",
+      "level": 2
+    },
+    {
+      "id": "017",
+      "title": "Notification Service",
+      "level": 2
+    },
+    {
+      "id": "018",
+      "title": "Searchable Document API",
+      "level": 2
+    },
+    {
+      "id": "019",
+      "title": "Payment Processing Simulator",
+      "level": 2
+    },
+    {
+      "id": "020",
+      "title": "API Gateway and Rate Limiter",
+      "level": 2
+    },
+    {
+      "id": "021",
+      "title": "Responsive Developer Portfolio",
+      "level": 3
+    },
+    {
+      "id": "022",
+      "title": "Interactive Analytics Dashboard",
+      "level": 3
+    },
+    {
+      "id": "023",
+      "title": "Type-Safe Task Manager",
+      "level": 3
+    },
+    {
+      "id": "024",
+      "title": "React Component Library",
+      "level": 3
+    },
+    {
+      "id": "025",
+      "title": "Kanban Project Board",
+      "level": 3
+    },
+    {
+      "id": "026",
+      "title": "E-Commerce Product Explorer",
+      "level": 3
+    },
+    {
+      "id": "027",
+      "title": "Accessible Form Builder",
+      "level": 3
+    },
+    {
+      "id": "028",
+      "title": "Offline-First Notes App",
+      "level": 3
+    },
+    {
+      "id": "029",
+      "title": "Real-Time Chat Interface",
+      "level": 3
+    },
+    {
+      "id": "030",
+      "title": "Frontend Performance Laboratory",
+      "level": 3
+    },
+    {
+      "id": "031",
+      "title": "Personal Finance Dashboard",
+      "level": 4
+    },
+    {
+      "id": "032",
+      "title": "Job Application Tracker",
+      "level": 4
+    },
+    {
+      "id": "033",
+      "title": "Tennis Match Analytics Platform",
+      "level": 4
+    },
+    {
+      "id": "034",
+      "title": "Workout Programming Platform",
+      "level": 4
+    },
+    {
+      "id": "035",
+      "title": "Student Assessment Portal",
+      "level": 4
+    },
+    {
+      "id": "036",
+      "title": "Mini E-Commerce Platform",
+      "level": 4
+    },
+    {
+      "id": "037",
+      "title": "Collaborative Notes Workspace",
+      "level": 4
+    },
+    {
+      "id": "038",
+      "title": "Help Desk Ticketing System",
+      "level": 4
+    },
+    {
+      "id": "039",
+      "title": "Feature Flag Management Platform",
+      "level": 4
+    },
+    {
+      "id": "040",
+      "title": "Multi-Tenant SaaS Platform",
+      "level": 4
+    },
+    {
+      "id": "041",
+      "title": "Unix Shell",
+      "level": 5
+    },
+    {
+      "id": "042",
+      "title": "Custom Memory Allocator",
+      "level": 5
+    },
+    {
+      "id": "043",
+      "title": "Multithreaded HTTP Server",
+      "level": 5
+    },
+    {
+      "id": "044",
+      "title": "In-Memory Key-Value Store",
+      "level": 5
+    },
+    {
+      "id": "045",
+      "title": "File Synchronization Utility",
+      "level": 5
+    },
+    {
+      "id": "046",
+      "title": "CPU Scheduling Simulator",
+      "level": 5
+    },
+    {
+      "id": "047",
+      "title": "Virtual File System",
+      "level": 5
+    },
+    {
+      "id": "048",
+      "title": "Concurrent Job Scheduler",
+      "level": 5
+    },
+    {
+      "id": "049",
+      "title": "Network Protocol Inspector",
+      "level": 5
+    },
+    {
+      "id": "050",
+      "title": "Embedded Storage Engine",
+      "level": 5
+    },
+    {
+      "id": "051",
+      "title": "Containerized Application Stack",
+      "level": 6
+    },
+    {
+      "id": "052",
+      "title": "Automated CI/CD Pipeline",
+      "level": 6
+    },
+    {
+      "id": "053",
+      "title": "Serverless API",
+      "level": 6
+    },
+    {
+      "id": "054",
+      "title": "Cloud Infrastructure as Code",
+      "level": 6
+    },
+    {
+      "id": "055",
+      "title": "Kubernetes Application Deployment",
+      "level": 6
+    },
+    {
+      "id": "056",
+      "title": "Application Monitoring Stack",
+      "level": 6
+    },
+    {
+      "id": "057",
+      "title": "Centralized Logging Pipeline",
+      "level": 6
+    },
+    {
+      "id": "058",
+      "title": "Blue-Green Deployment System",
+      "level": 6
+    },
+    {
+      "id": "059",
+      "title": "Cloud Cost Monitoring Tool",
+      "level": 6
+    },
+    {
+      "id": "060",
+      "title": "Developer Self-Service Platform",
+      "level": 6
+    },
+    {
+      "id": "061",
+      "title": "Automated ETL Pipeline",
+      "level": 7
+    },
+    {
+      "id": "062",
+      "title": "Data Quality Validation Engine",
+      "level": 7
+    },
+    {
+      "id": "063",
+      "title": "Analytical Data Warehouse",
+      "level": 7
+    },
+    {
+      "id": "064",
+      "title": "Event Streaming Pipeline",
+      "level": 7
+    },
+    {
+      "id": "065",
+      "title": "Incremental Data Synchronization",
+      "level": 7
+    },
+    {
+      "id": "066",
+      "title": "Distributed Data Processing",
+      "level": 7
+    },
+    {
+      "id": "067",
+      "title": "Data Workflow Orchestrator",
+      "level": 7
+    },
+    {
+      "id": "068",
+      "title": "Real-Time Analytics Engine",
+      "level": 7
+    },
+    {
+      "id": "069",
+      "title": "Data Lineage Tracker",
+      "level": 7
+    },
+    {
+      "id": "070",
+      "title": "Mini Lakehouse Platform",
+      "level": 7
+    },
+    {
+      "id": "071",
+      "title": "Machine Learning Prediction API",
+      "level": 8
+    },
+    {
+      "id": "072",
+      "title": "Recommendation Engine",
+      "level": 8
+    },
+    {
+      "id": "073",
+      "title": "Semantic Search Engine",
+      "level": 8
+    },
+    {
+      "id": "074",
+      "title": "Document Intelligence Platform",
+      "level": 8
+    },
+    {
+      "id": "075",
+      "title": "Retrieval-Augmented Generation System",
+      "level": 8
+    },
+    {
+      "id": "076",
+      "title": "Local LLM Inference Gateway",
+      "level": 8
+    },
+    {
+      "id": "077",
+      "title": "Tool-Calling AI Agent",
+      "level": 8
+    },
+    {
+      "id": "078",
+      "title": "AI Agent Evaluation Framework",
+      "level": 8
+    },
+    {
+      "id": "079",
+      "title": "MLOps Training Pipeline",
+      "level": 8
+    },
+    {
+      "id": "080",
+      "title": "Intelligent Workflow Automation Engine",
+      "level": 8
+    },
+    {
+      "id": "081",
+      "title": "Distributed Task Queue",
+      "level": 9
+    },
+    {
+      "id": "082",
+      "title": "Event-Driven Microservices",
+      "level": 9
+    },
+    {
+      "id": "083",
+      "title": "Distributed Cache",
+      "level": 9
+    },
+    {
+      "id": "084",
+      "title": "Load Balancer",
+      "level": 9
+    },
+    {
+      "id": "085",
+      "title": "Service Discovery System",
+      "level": 9
+    },
+    {
+      "id": "086",
+      "title": "Distributed Lock Service",
+      "level": 9
+    },
+    {
+      "id": "087",
+      "title": "Event-Sourced Banking Ledger",
+      "level": 9
+    },
+    {
+      "id": "088",
+      "title": "Distributed Transaction Simulator",
+      "level": 9
+    },
+    {
+      "id": "089",
+      "title": "Zero-Trust Authorization Gateway",
+      "level": 9
+    },
+    {
+      "id": "090",
+      "title": "Chaos Engineering Laboratory",
+      "level": 9
+    },
+    {
+      "id": "091",
+      "title": "Mini GitHub Platform",
+      "level": 10
+    },
+    {
+      "id": "092",
+      "title": "Cloud Object Storage Service",
+      "level": 10
+    },
+    {
+      "id": "093",
+      "title": "Distributed Search Engine",
+      "level": 10
+    },
+    {
+      "id": "094",
+      "title": "Real-Time Financial Exchange Simulator",
+      "level": 10
+    },
+    {
+      "id": "095",
+      "title": "Mini Content Delivery Network",
+      "level": 10
+    },
+    {
+      "id": "096",
+      "title": "Observability and Incident Platform",
+      "level": 10
+    },
+    {
+      "id": "097",
+      "title": "Multi-User Online Game Server",
+      "level": 10
+    },
+    {
+      "id": "098",
+      "title": "Mini Serverless Computing Platform",
+      "level": 10
+    },
+    {
+      "id": "099",
+      "title": "Reliable AI Agent Platform",
+      "level": 10
+    },
+    {
+      "id": "100",
+      "title": "Unified Cloud Application Platform",
+      "level": 10
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.cache/
+.tools/
+.qa/
+artifacts/
+coverage/
+playwright-report/
+test-results/
+.vitest/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
