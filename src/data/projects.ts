@@ -49,6 +49,47 @@ const progressUpdates: Record<string, ProjectUpdate> = {
       independentChange: false,
     },
   },
+  '002': {
+    status: 'Implemented',
+    description: 'An installable Python file organizer with deterministic extension-based previews and explicit apply confirmation. It protects existing destinations, reports partial failures, and preserves filenames and contents; personal review and independent practice are pending.',
+    technologies: ['Python 3.12', 'argparse', 'pathlib', 'os', 'dataclasses', 'pytest', 'pytest-cov', 'Ruff', 'GitHub Actions'],
+    repositoryUrl: 'https://github.com/davidkairu1999/002-intelligent-file-organizer',
+    screenshots: [{
+      src: '/demos/project-002-terminal.png',
+      alt: 'Excerpts rendered from an actual synthetic installed-command transcript: seven planned and successful file moves, preserved collisions and hidden files, then zero moves on repeat apply. Temporary path redacted.',
+    }],
+    architecture: 'A src-based Python package separates argparse parsing, a fixed extension mapping, immutable planning records, and filesystem execution. Plan reads names and metadata only. Apply recomputes the plan, revalidates paths, creates an exclusive hard link, verifies source and destination identity, and removes the original entry.',
+    challenges: [
+      'Preventing overwrites and case-insensitive collisions while preserving original names and file contents.',
+      'Rejecting symlink roots and unsafe category destinations, skipping hidden and special files, and revalidating stale plans.',
+      'Reporting partial link/unlink operations without deleting retained data or claiming transactional rollback.',
+    ],
+    decisions: [
+      'Use standard-library runtime modules, shallow traversal, fixed categories, and a read-only preview separate from apply --yes.',
+      'Use exclusive hard-link creation for filesystem-enforced no-clobber behavior; unsupported or cross-device links fail without an overwriting fallback.',
+      'Document single-operator assumptions, concurrent path races, filesystem-managed directory access times, and manual review of partial operations.',
+      'Reserve --min-size BYTES for the user’s independent implementation exercise.',
+    ],
+    testResults: [
+      'Python 3.12.2: 64 pytest tests passed with zero skips, covering classification, read-only planning, collision and symlink safety, partial failures, CLI parsing, and installed subprocess behavior.',
+      'pytest-cov: 97.35% combined statement and branch coverage; 225/230 statements (97.83%) and 69/72 branches (95.83%).',
+      'Ruff lint and formatting passed. Source distribution and wheel builds passed; a clean wheel environment verified console/module entry points and a synthetic demonstration.',
+      'Synthetic run: seven files moved with all seven content hashes preserved; conflicting, hidden, and nested data remained unchanged. Repeat apply moved zero files.',
+      'GitHub Actions Python quality and package verification passed for implementation commit 73ed4219bdeed116cca2f89b95b65abd47b59498 (run 46448884261).',
+    ],
+    learningOutcomes: [
+      'Pending personal review: pathlib, absolute and relative paths, extension dictionaries, metadata, and shallow traversal.',
+      'Pending personal review: dry runs, filesystem exceptions, exclusive hard links, collisions, partial failures, idempotency, and isolated tests.',
+      'Pending independent practice: add --min-size BYTES to plan and apply with nonnegative validation, inclusive thresholds, clear skip reasons, and focused tests.',
+    ],
+    evidence: {
+      verifiedAt: '2026-11-30',
+      repositoryVerified: true,
+      documentationReviewed: false,
+      personalWalkthrough: false,
+      independentChange: false,
+    },
+  },
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {
