@@ -131,6 +131,47 @@ const progressUpdates: Record<string, ProjectUpdate> = {
       independentChange: false,
     },
   },
+  '004': {
+    status: 'Implemented',
+    description: 'An installable Python log-analysis CLI with bounded streaming input, regular-expression parsing, UTC time filters, severity aggregation and text/JSON reports. Analysis is read-only and requires an explicit input file; personal review and independent practice remain pending.',
+    technologies: ['Python 3.12', 'argparse', 'pathlib', 're', 'datetime', 'Counter', 'dataclasses', 'JSON', 'pytest', 'pytest-cov', 'Ruff', 'GitHub Actions'],
+    repositoryUrl: 'https://github.com/davidkairu1999/004-log-file-analyzer',
+    screenshots: [{
+      src: '/demos/project-004-terminal.png',
+      alt: 'Actual installed-wheel CLI output rendered from a synthetic log demonstration: 13 input lines, 9 valid records, 4 malformed records, 5 combined error and critical records, and a 55.56% error rate. Source hash and modification time remained unchanged.',
+    }],
+    architecture: 'A src-based Python package separates argparse options, dataclass models, pure regular-expression parsing, bounded binary line iteration, filtered aggregation and shared text/JSON reporting. Calendar-validated timestamps normalize to UTC. Counter tracks exact matched error messages, while file totals remain separate from matched statistics. Read-only file access checks path components, file type and opened-file identity.',
+    challenges: [
+      'Draining oversized logical lines in bounded chunks and counting each once while recovering from malformed records, invalid UTF-8 and missing final newlines.',
+      'Validating calendar dates and explicit timezone offsets, then applying inclusive-start and exclusive-end filters consistently to every matched statistic.',
+      'Rejecting symlinks and special files, preserving input contents and modification time, and escaping unsafe terminal characters in messages and diagnostics.',
+    ],
+    decisions: [
+      'Use standard-library runtime modules and one documented structured format; omit automatic format detection, multiline tracebacks and network services.',
+      'Limit line payloads to 64 KiB while retaining exact distinct error messages; document that aggregation memory still grows with unique message content.',
+      'Combine ERROR and CRITICAL for the error-rate numerator, divide by matched valid records, and sort frequency ties lexicographically for deterministic output.',
+      'Keep JSON stdout separate from diagnostics, document remaining filesystem races, and reserve --group-by-hour for independent practice.',
+    ],
+    testResults: [
+      'Python 3.12: 84 pytest tests passed, covering parsing, timestamp boundaries, combined filters, bounded streaming, malformed recovery, reports, terminal safety, file safety and CLI behavior.',
+      'pytest-cov: 97.24% combined statement and branch coverage; 222/230 statements (96.52%) and 60/60 branches (100%).',
+      'Ruff lint and formatting passed. Source distribution and wheel builds passed; a clean installed-wheel environment verified console/module entry points and zero runtime dependencies.',
+      'Actual synthetic demonstration: 13 lines, 9 valid records, 4 malformed records, 5 combined error/critical records and a 55.56% error rate; source SHA-256 and modification time remained unchanged.',
+      'GitHub Actions Python quality and package verification passed for implementation commit 2bc9f55811d04cc8269c7698955c81a562601929 (run 46680368243).',
+    ],
+    learningOutcomes: [
+      'Pending personal review: regular expressions, capture groups, parsing versus validation, dataclasses and UTC normalization.',
+      'Pending personal review: generators, bounded streaming, Counter, single-pass statistics, error-rate denominators, JSON reporting and observability.',
+      'Pending independent practice: implement --group-by-hour with chronological UTC buckets, per-severity counts, existing filters, text/JSON output, empty states and focused tests.',
+    ],
+    evidence: {
+      verifiedAt: '2026-12-01',
+      repositoryVerified: true,
+      documentationReviewed: false,
+      personalWalkthrough: false,
+      independentChange: false,
+    },
+  },
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {
