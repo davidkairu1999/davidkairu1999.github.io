@@ -172,6 +172,47 @@ const progressUpdates: Record<string, ProjectUpdate> = {
       independentChange: false,
     },
   },
+  '005': {
+    status: 'Implemented',
+    description: 'An installable Python weather CLI with validated HTTPS API integration, explicit location selection, metric/imperial text and JSON reports, optional local caching and offline support. Current conditions are model-derived; personal review and independent practice remain pending.',
+    technologies: ['Python 3.12', 'argparse', 'urllib', 'dataclasses', 'JSON', 'datetime', 'pathlib', 'pytest', 'pytest-cov', 'Ruff', 'GitHub Actions'],
+    repositoryUrl: 'https://github.com/davidkairu1999/005-api-powered-weather-cli',
+    screenshots: [{
+      src: '/demos/project-005-terminal.png',
+      alt: 'Actual installed-wheel weather CLI output using clearly labeled synthetic Nairobi fixtures: 23.5 degrees Celsius, 60 percent humidity, 12.3 km/h wind, UTC timestamps and cache attribution. Both console and module entry points returned matching offline text and JSON. No live API calls power this image.',
+    }],
+    architecture: 'A src-based Python package separates argparse commands, fixed-endpoint urllib HTTPS transport, strict dataclass/JSON validation, service orchestration, safe local caching and shared text/JSON reporting. Endpoint and full request parameters determine SHA-256 cache keys. Owned versioned records use UTC retrieval times, exact expiration and atomic replacement; clocks, transport and retry sleepers are injectable.',
+    challenges: [
+      'Handling ambiguous place names without silent selection while tolerating missing optional geocoding metadata and preserving requested locations separately from model-grid coordinates.',
+      'Bounding transient retries and Retry-After delays while rejecting redirects, TLS failures, malformed HTTP/JSON, invalid units, nonfinite numbers and stale provider timestamps.',
+      'Providing zero-network offline operation without silently using expired data or overwriting corrupt, unrelated, symlinked or nonregular cache entries.',
+    ],
+    decisions: [
+      'Use standard-library runtime modules, normal HTTPS verification, fixed Open-Meteo endpoints, 10-second socket timeouts, 256 KiB responses and at most two attempts.',
+      'Make caching explicit with 24-hour geocoding and 10-minute weather expiration; fail closed on corruption and document single-operator filesystem limitations.',
+      'Attribute Open-Meteo, CC BY 4.0 and GeoNames; use only a static captured synthetic demonstration on the portfolio, with no live weather API requests.',
+      'Reserve a three-day forecast command for independent practice; keep all personal learning gates pending.',
+    ],
+    testResults: [
+      'Python 3.12.2: 207 mocked/synthetic pytest tests passed with zero skips, covering validation, HTTP failures and retries, cache safety and expiration, offline behavior, reports and CLI entry points.',
+      'pytest-cov: 97.31% combined statement and branch coverage; 490/502 statements (97.61%) and 162/168 branches (96.43%).',
+      'Ruff lint and formatting, pip check, dependency audit (no known vulnerabilities), source/wheel builds and clean installed-wheel verification passed; zero runtime dependencies.',
+      'Actual synthetic installed-wheel demonstration verified cached text/JSON agreement and both entry points. A separate educational live Boston-coordinate metric request succeeded on 2026-12-01; live geocoding and imperial behavior were not smoke tested.',
+      'GitHub Actions Python quality and package verification passed for implementation commit 1925366cb23f48cea69149a090de7a35884cfbc8 (run 46691054733), including mocked tests, auditing, packaging and clean installation.',
+    ],
+    learningOutcomes: [
+      'Pending personal review: client/server communication, HTTP status codes, URL encoding, API contracts, JSON validation and provider attribution.',
+      'Pending personal review: timeouts, bounded retries, dependency injection, UTC timestamps, deterministic cache keys, atomic replacement and offline failure handling.',
+      'Pending independent practice: implement a three-day forecast command with validated daily dates/minimum/maximum/code arrays, both location modes, units, separate cache keys, text/JSON and focused mocked tests.',
+    ],
+    evidence: {
+      verifiedAt: '2026-12-01',
+      repositoryVerified: true,
+      documentationReviewed: false,
+      personalWalkthrough: false,
+      independentChange: false,
+    },
+  },
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {
