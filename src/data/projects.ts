@@ -90,6 +90,47 @@ const progressUpdates: Record<string, ProjectUpdate> = {
       independentChange: false,
     },
   },
+  '003': {
+    status: 'Implemented',
+    description: 'An installable Python expense tracker with SQLite persistence, exact USD arithmetic, stable IDs, and spending summaries. Every data command requires an explicit database path; personal review and independent practice remain pending.',
+    technologies: ['Python 3.12', 'SQLite', 'sqlite3', 'Decimal', 'argparse', 'dataclasses', 'pytest', 'pytest-cov', 'Ruff', 'GitHub Actions'],
+    repositoryUrl: 'https://github.com/davidkairu1999/003-personal-expense-tracker',
+    screenshots: [{
+      src: '/demos/project-003-terminal.png',
+      alt: 'Actual installed expense CLI transcript excerpts using synthetic records: add, edit, delete, non-reused IDs, combined filters, and exact totals of $15.30 overall and $15.10 for November. Temporary database path normalized.',
+    }],
+    architecture: 'A src-based Python package separates argparse command handling, immutable records and validation, service operations with visible parameterized SQL, and database safety. SQLite uses an application identifier, schema version, constrained expenses table, AUTOINCREMENT IDs, date/category indexes, and explicit transactions. Existing list and summary operations open valid databases read-only.',
+    challenges: [
+      'Preserving exact cents and stable committed IDs across edits, deletions, and separate program executions.',
+      'Protecting unrelated, corrupt, unsupported, symlinked, or hardlinked files and rejecting WAL databases before SQLite can create sidecar files.',
+      'Validating an empty database before initialization and rolling back failed writes without hiding the original error.',
+    ],
+    decisions: [
+      'Use SQLite and visible bound SQL for CRUD, COUNT, SUM, and GROUP BY, with no ORM or external runtime dependencies.',
+      'Parse bounded decimal text exactly and store integer cents; reject fractional cents instead of silently rounding.',
+      'Require an explicit database path, validate before access, and use half-open month ranges for calendar-safe filtering.',
+      'Use a private local directory and conservative DELETE journal support; reserve summary --by-day for independent practice.',
+    ],
+    testResults: [
+      'Python 3.12.2: 158 pytest tests passed with zero skips, covering validation, CRUD, SQL aggregation, rollback, database safety, CLI errors, and subprocess persistence.',
+      'pytest-cov: 99.08% combined statement and branch coverage; 325/326 statements (99.69%) and 107/110 branches (97.27%).',
+      'Ruff lint and formatting passed. Source distribution and wheel builds passed; clean installed-wheel verification confirmed both entry points and zero runtime dependencies.',
+      'Actual synthetic demonstration verified 10 + 20 = 30 cents, non-reused IDs 1/3/4, a $15.30 total, and a $15.10 November total.',
+      'GitHub Actions Python quality and package verification passed for implementation commit bedfa0ac2b3df8044e5a7f3193b8df887776c729 (run 46656930473).',
+    ],
+    learningOutcomes: [
+      'Pending personal review: relational tables, primary keys, constraints, CRUD SQL, parameter binding, indexes, and aggregation.',
+      'Pending personal review: integer-cent money, transaction rollback, schema validation, read-only access, and synthetic safety tests.',
+      'Pending independent practice: implement summary --by-day with SQL GROUP BY expense_date, month filtering, chronological totals, and focused tests.',
+    ],
+    evidence: {
+      verifiedAt: '2026-12-01',
+      repositoryVerified: true,
+      documentationReviewed: false,
+      personalWalkthrough: false,
+      independentChange: false,
+    },
+  },
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {
