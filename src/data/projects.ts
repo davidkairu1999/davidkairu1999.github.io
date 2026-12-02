@@ -1007,6 +1007,575 @@ const progressUpdates: Record<string, ProjectUpdate> = {
       "independentChange": false
     }
   },
+  "021": {
+    "description": "A reusable fictional developer portfolio with responsive navigation, combined project filtering, native project details, and persistent light/dark theme. Personal review and independent practice remain pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Vitest",
+      "React Testing Library",
+      "Playwright",
+      "axe-core",
+      "ESLint",
+      "GitHub Actions",
+      "SVG",
+      "localStorage"
+    ],
+    "architecture": "Typed fictional project records and pure filtering feed a React interface. A separate runtime-validated theme adapter handles namespaced browser storage; semantic CSS tokens and local SVG assets support responsive light/dark layouts.",
+    "challenges": [
+      "Keeping filtering, empty results, mobile navigation, keyboard focus, and theme behavior consistent across screen sizes.",
+      "Preserving invalid theme preferences and explaining read/write failures without changing other projects’ storage.",
+      "Correcting mobile decorative overflow and accessible-name mismatches found by browser QA."
+    ],
+    "decisions": [
+      "Use native anchors and details for static-host navigation and project expansion.",
+      "Bundle authored SVG illustrations and use fictional content without a contact backend or real achievements.",
+      "Keep the project-detail dialog unimplemented for independent practice."
+    ],
+    "testResults": [
+      "21 unit/component tests passed in 3 files; V8 coverage 100% statements, branches, functions, and lines within the documented source scope.",
+      "8 production Chromium tests passed, including persistence, keyboard navigation, filters, and storage failure paths.",
+      "Zero axe violations across light/dark scans at 375, 768, and 1440px; no unexpected browser/asset errors or document overflow.",
+      "Clean install, lint, strict typecheck, and production build passed; npm audit reported zero vulnerabilities.",
+      "Final published commit 3aef75471c42bd0d6e762c9641e3c7dfa57d1105; matching successful GitHub Actions run 46924948658. Full 8-test browser suite also passed against the live HTTPS demonstration."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: responsive Grid/Flexbox, semantic navigation, and accessible disclosure patterns.",
+      "Pending personal walkthrough: pure filtering, theme persistence, and browser failure handling.",
+      "Pending independent practice: an accessible project-detail dialog with focus trapping, Escape dismissal, and focus restoration."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/021-responsive-developer-portfolio",
+    "demoUrl": "https://davidkairu1999.github.io/021-responsive-developer-portfolio/",
+    "screenshots": [
+      {
+        "src": "/demos/project-021-app.png",
+        "alt": "Actual Responsive Developer Portfolio production application at a 1440px viewport, verified through live browser interaction and responsive accessibility checks."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "demoVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "022": {
+    "description": "A fictional analytics dashboard with integer-cent revenue calculations, inclusive date/category filtering, interactive charts, sortable tables, and a documented session-based conversion rate. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Vitest",
+      "React Testing Library",
+      "Playwright",
+      "axe-core",
+      "ESLint",
+      "GitHub Actions",
+      "SVG"
+    ],
+    "architecture": "Pure TypeScript filtering and aggregation derive KPIs, daily series, and category summaries from the same 90 deterministic observations. React owns filters and chart inspection; SVG/CSS charts share data with semantic table alternatives.",
+    "challenges": [
+      "Keeping all KPIs, charts, and tables consistent under combined filters and empty selections.",
+      "Defining inclusive calendar boundaries, exact monetary arithmetic, weighted conversion, and zero denominators.",
+      "Providing keyboard chart inspection and readable responsive tables while resolving contrast and tablet-layout findings."
+    ],
+    "decisions": [
+      "Represent revenue in integer cents and round average order value once at the aggregation boundary.",
+      "Define conversion as orders divided by eligible sessions, with mutually exclusive category sessions.",
+      "Use lightweight inline SVG and accessible tables without an external analytics service or chart runtime."
+    ],
+    "testResults": [
+      "31 unit/component tests and 7 production Chromium tests passed.",
+      "V8 coverage: 97.00% statements, 96.36% branches, 96.55% functions, and 96.70% lines.",
+      "Zero axe violations in tested default/empty states; 375/768/1440px layouts, keyboard behavior, data consistency, and asset loading verified.",
+      "Clean install, lint, strict typecheck, and build passed; npm audit reported zero vulnerabilities.",
+      "Final published commit 1d513857882b1eee1759b51a051f54b601803b63; matching successful GitHub Actions run 46924967968. Full 7-test browser suite also passed against the live HTTPS demonstration."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: derived data, integer-cent arithmetic, inclusive dates, and conversion denominators.",
+      "Pending personal walkthrough: chart inspection, semantic tables, and combined-filter invariants.",
+      "Pending independent practice: preceding equal-length-period comparison with percentage changes and zero-baseline handling."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/022-interactive-analytics-dashboard",
+    "demoUrl": "https://davidkairu1999.github.io/022-interactive-analytics-dashboard/",
+    "screenshots": [
+      {
+        "src": "/demos/project-022-app.png",
+        "alt": "Actual Interactive Analytics Dashboard production application at a 1440px viewport, verified through live browser interaction and responsive accessibility checks."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "demoVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "023": {
+    "description": "A browser-local task manager with UUID-based CRUD, priorities, completion timestamps, combined filters, deterministic ordering, and recoverable persistence failures. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Vitest",
+      "React Testing Library",
+      "Playwright",
+      "axe-core",
+      "ESLint",
+      "GitHub Actions",
+      "localStorage"
+    ],
+    "architecture": "A discriminated TypeScript action union drives a pure immutable reducer. Selection derives from one task collection. A runtime validator guards versioned localStorage, while React manages forms, edit focus, announcements, and save status.",
+    "challenges": [
+      "Preserving IDs and timestamp rules across edits, completion, reopening, deletion, and reloads.",
+      "Retaining malformed stored bytes and current in-memory work when reads or writes fail.",
+      "Coordinating keyboard editing, confirmation, focus restoration, and filtered empty states."
+    ],
+    "decisions": [
+      "Validate unknown persisted JSON and block overwriting invalid or unsupported data.",
+      "Keep failed-write changes in memory and provide explicit retry.",
+      "Use native controls, inline editing, and deterministic date/UUID tie-breaking without a state framework."
+    ],
+    "testResults": [
+      "29 unit/component tests and 7 production-browser tests passed.",
+      "V8 coverage: 93.83% statements, 92% branches, 93.75% functions, and 93.43% lines; the domain/storage module reached 100% in each category.",
+      "Zero axe violations at 375/768/1440px; keyboard CRUD, reload persistence, malformed-storage preservation, and quota retry verified.",
+      "Clean install, lint, strict typecheck, build, and audit passed with zero reported dependency vulnerabilities.",
+      "Final published commit d55b97c9044c9661878584bba00d96c864550e58; matching successful GitHub Actions run 46924977486. Full 7-test browser suite also passed against the live HTTPS demonstration."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: typed reducers, immutable state, UUIDs, and timestamp invariants.",
+      "Pending personal walkthrough: versioned storage validation and explicit recovery paths.",
+      "Pending independent practice: due dates and overdue filtering with backward-compatible validation."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/023-type-safe-task-manager",
+    "demoUrl": "https://davidkairu1999.github.io/023-type-safe-task-manager/",
+    "screenshots": [
+      {
+        "src": "/demos/project-023-app.png",
+        "alt": "Actual Type-Safe Task Manager production application at a 1440px viewport, verified through live browser interaction and responsive accessibility checks."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "demoVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "024": {
+    "description": "An eleven-component React library with typed APIs, shared design tokens, interactive documentation, keyboard tabs/dialogs, and separate library/gallery builds. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Vitest",
+      "React Testing Library",
+      "Playwright",
+      "axe-core",
+      "ESLint",
+      "GitHub Actions",
+      "ES modules",
+      "CSS custom properties",
+      "TypeScript declarations"
+    ],
+    "architecture": "The gallery consumes the same public component exports that the package exposes. Vite builds separate gallery and ESM/CSS library outputs; TypeScript emits declarations. An isolated fixture installs a locally packed tarball, typechecks, and builds.",
+    "challenges": [
+      "Preserving component contracts and accessible relationships across disabled, loading, validation, tab, and dialog states.",
+      "Maintaining focus containment, Escape dismissal, and controlled close behavior without form-submission side effects.",
+      "Verifying exported declarations, CSS, and React peer consumption independently of the gallery."
+    ],
+    "decisions": [
+      "Use typed native controls, semantic CSS tokens, and small composable APIs.",
+      "Externalize React from the library bundle and verify a local tarball consumer without publishing to npm.",
+      "Reserve an accessible Accordion for the learner’s independently implemented change."
+    ],
+    "testResults": [
+      "12 unit/component tests and 5 production-browser tests passed after independent review fixes.",
+      "V8 coverage: 73.73% statements, 78.31% branches, 73.68% functions, and 73.40% lines; native focus containment is additionally verified in the browser.",
+      "Zero axe violations at 375/768/1440px; form-contained tabs, initially-open StrictMode dialogs, exactly-once dismissal, keyboard focus and restoration verified.",
+      "Clean install, lint, strict typecheck, dual production/library build, isolated tarball consumption and audit passed with zero vulnerabilities.",
+      "Final published commit 436bea0741663d49db0a08093aa67f8af3c3a823; matching successful GitHub Actions run 46924984562. Full 5-test browser suite also passed against the live HTTPS demonstration."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: reusable typed APIs, design tokens, and ESM/CSS/declaration exports.",
+      "Pending personal walkthrough: roving tabs, controlled native dialogs, and isolated package consumption.",
+      "Pending independent practice: an accessible Accordion with documentation and focused tests."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/024-react-component-library",
+    "demoUrl": "https://davidkairu1999.github.io/024-react-component-library/",
+    "screenshots": [
+      {
+        "src": "/demos/project-024-app.png",
+        "alt": "Actual React Component Library production application at a 1440px viewport, verified through live browser interaction and responsive accessibility checks."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "demoVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "025": {
+    "description": "A local three-column Kanban board with stable-ID cards, pointer dragging, explicit keyboard movement, priorities, filtering, and validated persistent state. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Vitest",
+      "React Testing Library",
+      "Playwright",
+      "axe-core",
+      "ESLint",
+      "GitHub Actions",
+      "HTML Drag and Drop",
+      "localStorage"
+    ],
+    "architecture": "A pure typed reducer unifies CRUD, cross-column movement, and ordering through immutable arrays. React supplies pointer and explicit movement controls; versioned storage validation and snapshot checks expose corruption, write failures, and stale-tab edits.",
+    "challenges": [
+      "Making pointer and keyboard movement share the same stable-ID ordering rules.",
+      "Defining predictable reordering when filters hide cards and exposing visible/full column counts.",
+      "Preserving malformed data and detecting stale stored snapshots without claiming transactional collaboration."
+    ],
+    "decisions": [
+      "Use native pointer drag-and-drop plus explicit movement and ordering controls for keyboard/touch users.",
+      "Pause reordering while filters hide cards to avoid ambiguous placement.",
+      "Use namespaced versioned localStorage with a single-editing-tab limitation; reserve configurable WIP limits."
+    ],
+    "testResults": [
+      "29 unit/component tests and 9 production-browser tests passed, including real pointer dragging and keyboard movement.",
+      "V8 coverage: 83.79% statements, 82.35% branches, 84.05% functions, and 93.61% lines.",
+      "Zero axe violations and no document overflow or unexpected browser errors at 375/768/1440px.",
+      "Clean install, lint, strict typecheck, build, and audit passed with zero reported dependency vulnerabilities.",
+      "Final published commit 29ad2f787d35f6c30eaa7f3999a0044dd0b83415; matching successful GitHub Actions run 46924991098. Full 9-test browser suite also passed against the live HTTPS demonstration."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: immutable board transitions, stable ordering, and pointer/keyboard parity.",
+      "Pending personal walkthrough: filtered-ordering policy, persistence validation, and stale-snapshot limits.",
+      "Pending independent practice: configurable WIP limits with blocked moves, accessible announcements, and tests."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/025-kanban-project-board",
+    "demoUrl": "https://davidkairu1999.github.io/025-kanban-project-board/",
+    "screenshots": [
+      {
+        "src": "/demos/project-025-app.png",
+        "alt": "Actual Kanban Project Board production application at a 1440px viewport, verified through live browser interaction and responsive accessibility checks."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "demoVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "026": {
+    "description": "A fictional twelve-product explorer with local illustrations, combined catalog filters, pagination, detail dialogs, and a stock-limited simulated cart with exact totals. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Vitest",
+      "React Testing Library",
+      "Playwright",
+      "axe-core",
+      "ESLint",
+      "GitHub Actions",
+      "SVG",
+      "localStorage"
+    ],
+    "architecture": "Pure catalog selection is separate from cart transitions and storage validation. Decimal price filters parse into integer cents; cart totals use catalog prices and integer arithmetic. React handles responsive filters, native dialogs, and accessible cart controls.",
+    "challenges": [
+      "Combining search, category, price, availability, sorting, and page resets deterministically.",
+      "Enforcing integer quantities and stock limits while preserving exact totals and stable product IDs.",
+      "Protecting malformed saved carts and maintaining modal focus, Escape dismissal, and restoration."
+    ],
+    "decisions": [
+      "Bundle twelve fictional products and authored SVG images with no external catalog or payment service.",
+      "Trust prices from the local catalog rather than persisted cart data.",
+      "Require explicit confirmation before replacing unreadable cart storage; leave favorites unimplemented for independent practice."
+    ],
+    "testResults": [
+      "37 unit/component tests and 8 production Chromium tests passed.",
+      "V8 coverage: 71.52% statements, 78.16% branches, 62.71% functions, and 72.46% lines; browser dialog/cart checks are additional evidence outside unit coverage.",
+      "Zero axe violations in tested default/responsive/detail states; 375/768/1440px layouts, exact totals, stock limits, keyboard focus, and reload persistence verified.",
+      "Clean install, lint, strict typecheck, production build, and audit passed with zero reported dependency vulnerabilities.",
+      "Final published commit 2a9a3a5377048535208430235b08eb0997ff11e3; matching successful GitHub Actions run 46924997583. Full 8-test browser suite also passed against the live HTTPS demonstration."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: composable catalog filters, stable sorting, pagination, and exact currency arithmetic.",
+      "Pending personal walkthrough: stock-aware cart transitions, versioned persistence, and modal focus behavior.",
+      "Pending independent practice: persistent favorites with a favorites filter and accessible controls."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/026-e-commerce-product-explorer",
+    "demoUrl": "https://davidkairu1999.github.io/026-e-commerce-product-explorer/",
+    "screenshots": [
+      {
+        "src": "/demos/project-026-app.png",
+        "alt": "Actual E-Commerce Product Explorer production application at a 1440px viewport, verified through live browser interaction and responsive accessibility checks."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "demoVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "027": {
+    "description": "A schema-driven form studio with six field types, keyboard reordering, validated settings, accessible response errors, and local preview simulation. Only definitions persist; personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Vitest",
+      "React Testing Library",
+      "Playwright",
+      "axe-core",
+      "ESLint",
+      "GitHub Actions",
+      "localStorage"
+    ],
+    "architecture": "A discriminated TypeScript field union and runtime validator separate schema rules from React. A validated draft-to-schema boundary controls edits. The preview owns transient answers independently; schema changes or successful simulation clear answers, and storage contains definitions only.",
+    "challenges": [
+      "Supporting six distinct control types with consistent labels, help text, required state, and appropriate constraints.",
+      "Keeping invalid drafts out of the schema and stale answers out of changed previews.",
+      "Connecting inline validation to a focusable summary and invalid controls while preserving keyboard field order and identity."
+    ],
+    "decisions": [
+      "Use native semantic inputs and explicit Up/Down controls rather than drag-only ordering.",
+      "Persist versioned definitions under a project-specific key and never transmit or save preview answers.",
+      "Preserve malformed storage, expose quota retry, and reserve conditional visibility for independent practice."
+    ],
+    "testResults": [
+      "35 unit/component tests and 7 production-browser tests passed.",
+      "V8 coverage: 96.29% statements, 97.62% branches, 93.44% functions, and 96.05% lines.",
+      "Zero axe violations at 375/768/1440px and in the invalid-form state; keyboard reordering, error focus, all controls, answer-clearing, and storage recovery verified.",
+      "Clean install, lint, strict typecheck, production build, and audit passed with zero reported dependency vulnerabilities.",
+      "Final published commit d37f1199ed62fb32bd64dc2af3008b299d5c3b8b; matching successful GitHub Actions run 46925013779. Full 7-test browser suite also passed against the live HTTPS demonstration."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: discriminated field schemas, runtime validation, and draft commit boundaries.",
+      "Pending personal walkthrough: error-summary focus, keyboard ordering, and separation of answers from persisted definitions.",
+      "Pending independent practice: conditional field visibility with cycle prevention and accessible announcements."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/027-accessible-form-builder",
+    "demoUrl": "https://davidkairu1999.github.io/027-accessible-form-builder/",
+    "screenshots": [
+      {
+        "src": "/demos/project-027-app.png",
+        "alt": "Actual Accessible Form Builder production application at a 1440px viewport, verified through live browser interaction and responsive accessibility checks."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "demoVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "028": {
+    "description": "An offline-first notebook with explicit saves, transactional IndexedDB persistence, conflict-aware revisions, and a scoped cached app shell. Offline use requires successful initial installation; personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Vitest",
+      "React Testing Library",
+      "Playwright",
+      "axe-core",
+      "ESLint",
+      "GitHub Actions",
+      "IndexedDB",
+      "Service Workers",
+      "Cache API",
+      "fake-indexeddb"
+    ],
+    "architecture": "A validated note model separates committed records from editable drafts. IndexedDB readwrite transactions check revisions before mutations and resolve on transaction completion. A generated content-hashed worker caches only the app's static manifest under its exact repository scope.",
+    "challenges": [
+      "Retaining drafts and committed data during unavailable storage, quota aborts, malformed records, and stale edits.",
+      "Proving actual offline reload, editing, saving, and recovery after successful app-shell installation.",
+      "Handling failed or stalled worker activation while preserving unrelated applications and caches."
+    ],
+    "decisions": [
+      "Keep explicit saves and transaction revision checks rather than advertising autosave or automatic conflict merging.",
+      "Separate note data in IndexedDB from narrowly scoped static assets in Cache Storage.",
+      "Observe worker activation with a bounded failure path; leave validated JSON import/export for independent practice."
+    ],
+    "testResults": [
+      "30 unit/component tests in 3 files and 10 production Chromium tests passed.",
+      "V8 coverage: 90.84% statements, 84.40% branches, 86.07% functions, and 96.50% lines.",
+      "Actual offline reload/edit/save/reload and online recovery passed; unrelated-cache preservation and scope isolation verified; zero axe violations at 375/768/1440px.",
+      "Clean install, lint, strict typecheck, production build, and audit passed with zero reported dependency vulnerabilities.",
+      "Final published commit e7fd8e05c702e1c9a7437621250aaaf808703b6d; matching successful GitHub Actions run 46926272385. Full 10-test browser suite also passed against the live HTTPS demonstration."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: IndexedDB schema versions, transaction completion, runtime validation, and revision conflicts.",
+      "Pending personal walkthrough: scoped worker installation, cache isolation, offline verification, and retained drafts.",
+      "Pending independent practice: validated JSON import/export with preview and explicit conflict handling."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/028-offline-first-notes-app",
+    "demoUrl": "https://davidkairu1999.github.io/028-offline-first-notes-app/",
+    "screenshots": [
+      {
+        "src": "/demos/project-028-app.png",
+        "alt": "Actual Offline-First Notes App production application at a 1440px viewport, verified through live browser interaction and responsive accessibility checks."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "demoVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "029": {
+    "description": "A same-browser, same-origin multi-tab chat with fictional identities, runtime-validated events, bounded history and duplicate suppression, and expiring typing indicators. Communication uses BroadcastChannel; personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Vitest",
+      "React Testing Library",
+      "Playwright",
+      "axe-core",
+      "ESLint",
+      "GitHub Actions",
+      "BroadcastChannel"
+    ],
+    "architecture": "A canonical protocol validator separates unknown received events from typed application data. A connection owns the channel, listeners, expiry interval, and bounded duplicate/typing collections. React keeps memory-only arrival-ordered history and renders message bodies as text.",
+    "challenges": [
+      "Validating untrusted browser events while suppressing self-originating and duplicate messages within an explicit bounded window.",
+      "Keeping typing indicators useful across multiple sessions without retaining stale state or leaking listeners and timers.",
+      "Demonstrating real bidirectional delivery while clearly communicating same-origin scope, unsupported-browser fallback, and absent history replay."
+    ],
+    "decisions": [
+      "Use a project-specific versioned BroadcastChannel and fictional identities without an external messaging service.",
+      "Bound history at 100 messages, received-ID memory at 500, and typing at 20 sessions with receiver-clock expiry.",
+      "Keep history volatile and late joiners limited to future events; reserve bounded history synchronization for independent practice."
+    ],
+    "testResults": [
+      "30 unit/component tests in 3 files and 8 production Chromium tests passed.",
+      "V8 coverage: 96.96% statements, 90.32% branches, 90% functions, and 97.95% lines; protocol validation reached 100% measured coverage.",
+      "Bidirectional two-tab delivery, duplicate/malformed events, text-only rendering, typing expiry, cleanup, history bounds, and keyboard sending verified; zero axe violations at 375/768/1440px.",
+      "Clean install, lint, strict typecheck, production build, and audit passed with zero reported dependency vulnerabilities.",
+      "Final published commit bad688629356655cf14ebfc1fad02ee17a23fe76; matching successful GitHub Actions run 46926726088. Full 8-test browser suite also passed against the live HTTPS demonstration."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: runtime event validation, bounded deduplication, arrival order, and browser communication scope.",
+      "Pending personal walkthrough: listener/timer ownership, typing expiry, keyboard sending, and actual multi-tab testing.",
+      "Pending independent practice: bounded request/response history synchronization for late joiners with deduplication."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/029-real-time-chat-interface",
+    "demoUrl": "https://davidkairu1999.github.io/029-real-time-chat-interface/",
+    "screenshots": [
+      {
+        "src": "/demos/project-029-app.png",
+        "alt": "Actual Real-Time Chat Interface production application at a 1440px viewport, verified through live browser interaction and responsive accessibility checks."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "demoVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "030": {
+    "description": "An interactive performance laboratory comparing full-list rendering with memoized computation and accessible pagination on the same deterministic dataset. Paired fresh-mount measurements and actual bundle sizes expose methodology and limits; personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Vitest",
+      "React Testing Library",
+      "Playwright",
+      "axe-core",
+      "ESLint",
+      "GitHub Actions",
+      "Performance API",
+      "Node gzip"
+    ],
+    "architecture": "Shared pure generation, selection, sorting, pagination, and statistics functions feed both strategies. The optimized view memoizes derived arrays and rows, using semantic 50-row pages. A paired benchmark mounts each strategy from an untimed empty-view boundary, retains raw samples, and reports environment metadata.",
+    "challenges": [
+      "Preserving equivalent ordered results and reachable pagination boundaries across baseline and optimized views.",
+      "Avoiding mount/update and teardown confounds while alternating trial order and sharing each round's query.",
+      "Distinguishing local frame-inclusive timings, committed renders, and shared-bundle measurements from universal performance claims."
+    ],
+    "decisions": [
+      "Use justified accessible pagination to bound the DOM while retaining semantic table navigation.",
+      "Run warmups and 10 or 20 measured trials per strategy; report median and p95 only when supported, without absolute timing assertions.",
+      "Measure actual built JS/CSS and Node gzip bytes; reserve debounced search for independent evaluation."
+    ],
+    "testResults": [
+      "20 unit/component tests and 6 production Chromium tests passed, including ordered-result equivalence, page boundaries, and valid 20-trial benchmark output.",
+      "V8 coverage: 71.72% statements, 64.28% branches, 83.33% functions, and 72.95% lines; the model has 100% statements/functions/lines and 94.73% branches.",
+      "Zero axe violations at 375/768/1440px; production assets, keyboard navigation, overflow, and browser errors checked. Actual shared bundle: JS 232286 bytes / gzip 72399; CSS 8595 bytes / gzip 2576.",
+      "Clean install, lint, strict typecheck, production build, and audit passed with zero reported dependency vulnerabilities; no universal speedup or statistical significance claimed.",
+      "Final published commit 14882197306f6ed313ea0ab5406ec50af6181ce1; matching successful GitHub Actions run 46926729644. Full 6-test browser suite also passed against the live HTTPS demonstration."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: memoization, bounded rendering, deterministic data, and accessible pagination.",
+      "Pending personal walkthrough: paired fresh-mount trials, warmups, percentiles, raw samples, and measurement limitations.",
+      "Pending independent practice: a debounced search strategy with evaluated interaction and performance trade-offs."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/030-frontend-performance-laboratory",
+    "demoUrl": "https://davidkairu1999.github.io/030-frontend-performance-laboratory/",
+    "screenshots": [
+      {
+        "src": "/demos/project-030-app.png",
+        "alt": "Actual Frontend Performance Laboratory production application at a 1440px viewport, verified through live browser interaction and responsive accessibility checks."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "demoVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {
