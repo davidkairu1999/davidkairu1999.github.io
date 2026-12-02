@@ -12,7 +12,7 @@ A personal engineering portfolio and an honest, searchable record of the Project
 - Responsive navigation, keyboard support, visible focus states and reduced-motion support.
 - Static metadata, original SVG artwork and a GitHub Actions → GitHub Pages deployment.
 
-Project 000 is the portfolio itself. It is deliberately excluded from curriculum progress, including Project 021, which remains a separate planned project. At launch, all 100 curriculum entries are **Planned**. Descriptions of planned work express scope, not delivered functionality.
+Project 000 is the portfolio itself and is excluded from curriculum progress. Project 021 is a separate implemented application. As of 2 December 2026, the catalog records **40 Implemented, 60 Planned and 0 Completed** projects. Projects 031–040 include verified full-stack source, actual local application screenshots and reproducible startup instructions. Personal documentation review, walkthroughs and independent changes remain pending.
 
 ## Stack
 
@@ -106,7 +106,7 @@ No analytics, trackers, external font services or contact-form backend are inclu
 ## Current limits
 
 - Progress is maintained in versioned data; it does not infer completion from GitHub activity.
-- All original curriculum projects are planned at launch. The portfolio does not claim their implementation as professional experience.
+- Implementation evidence is separate from personal learning completion and does not establish professional employment experience.
 - Gideon and Stacy are work in progress; their descriptions do not establish released capabilities.
 - No approved résumé or additional contact details are bundled.
 - Browser and accessibility checks cover the documented configurations, not every browser or assistive-technology combination.

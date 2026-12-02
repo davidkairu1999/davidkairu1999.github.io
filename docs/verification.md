@@ -1,5 +1,25 @@
 # Verification record
 
+## Level 4 integration — 2 December 2026
+
+Projects 031–040 now record verified independent full-stack releases, exact final source commits and successful matching GitHub Actions runs. The catalog contains **40 Implemented, 60 Planned and 0 Completed** entries. Project 000 stays outside the original 100; personal review, walkthrough and independent-change flags remain false for the new batch.
+
+| Check | Actual local result |
+| --- | --- |
+| Clean locked install and audit | PASS — 241 packages installed, 248 audited; zero known vulnerabilities |
+| ESLint / strict TypeScript / production build | PASS on Node 24.22.3 |
+| Vitest / React Testing Library | PASS — 75 tests across three files, 1.74 seconds |
+| Complete production-browser suite | PASS — 43 Chromium tests, 26.2 seconds |
+| New Level 4 records | All ten exact titles/statuses/source links, actual loaded 1440px screenshots, no invented public full-stack demo links and pending learning checked |
+| Responsive/accessibility | 375/768/1440px, keyboard-expanded capstone details, zero configured axe violations, no document overflow or page errors |
+| Preservation | Canonical curriculum unchanged; earlier catalog records/demos/learning flags retained; new screenshots copied byte-for-byte from the verified application repositories |
+
+The existing 20 portfolio tests and ten Level 3 record checks run alongside thirteen new Level 4 browser checks. Two focused catalog tests verify counts and final SHA/CI evidence without changing completion criteria. Full-stack backends remain local; screenshots and repository startup instructions provide the demonstrations.
+
+Production assets measured 382.16 kB JavaScript (109.35 kB gzip), 32.44 kB CSS (7.75 kB gzip) and 1.92 kB HTML (0.77 kB gzip). These are build measurements, not live performance benchmarks. The prior Lighthouse measurements below were not rerun for this integration.
+
+The matching deployment workflow and actual live-site results are recorded after publication in the [consolidated batch report](https://github.com/davidkairu1999/project100-index/blob/main/docs/batch-031-040-report.md). Local checks alone do not establish live deployment. The launch evidence below is historical.
+
 ## Local release validation — 30 November 2026
 
 The following results were measured against the local production build before publication. They establish local validation, not a successful GitHub deployment or live-host verification.
@@ -69,6 +89,6 @@ The deployment commit, actual Actions run URL and live smoke-test outcome are re
 
 ## Evidence boundaries
 
-All 100 original curriculum projects remain Planned, with zero completed. Project 000 is excluded from those statistics. The source index’s IDs, names, levels and ordering were compared with the bundled curriculum. Gideon and Stacy remain explicitly work in progress; their private source code was not needed for the portfolio.
+At the initial 30 November release, all 100 original curriculum projects were Planned, with zero completed. Project 000 is excluded from those statistics. The source index’s IDs, names, levels and ordering were compared with the bundled curriculum. Gideon and Stacy remain explicitly work in progress; their private source code was not needed for the portfolio.
 
 Automated accessibility checks cover a useful subset of defects. Keyboard testing and screenshot review supplement them, but no claim of complete WCAG conformance or testing with every assistive technology is made. A failed required check blocks deployment until corrected.

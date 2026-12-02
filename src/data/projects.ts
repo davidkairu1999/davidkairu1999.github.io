@@ -1576,6 +1576,579 @@ const progressUpdates: Record<string, ProjectUpdate> = {
       "independentChange": false
     }
   },
+  "031": {
+    "status": "Implemented",
+    "description": "Fictional USD transaction CRUD, monthly category budgets, filtered summaries and interactive spending charts with persistent SQLite storage. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "Vitest",
+      "React Testing Library",
+      "pytest",
+      "Playwright",
+      "axe-core",
+      "Ruff",
+      "ESLint",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/031-personal-finance-dashboard",
+    "screenshots": [
+      {
+        "src": "/demos/project-031-app.png",
+        "alt": "Actual Personal Finance Dashboard production frontend connected to its local FastAPI and SQLite backend at a 1440px viewport."
+      }
+    ],
+    "architecture": "A React/TypeScript client validates API responses at runtime; a FastAPI application factory separates routes, domain calculations and SQLite transactions. Integer cents and shared half-open date filters drive income, expenses, net balance and budget progress.",
+    "challenges": [
+      "Preserving exact monetary arithmetic across forms, persisted transactions and filtered analytics.",
+      "Handling zero budgets and empty summaries without invalid percentages."
+    ],
+    "decisions": [
+      "Use positive integer cents with explicit income/expense types and fixed categories.",
+      "Keep the Python service local with exact mutation-origin checks and same-origin production assets."
+    ],
+    "testResults": [
+      "86 backend tests passed; statement coverage 375/394 (95.18%), branch coverage 90/96 (93.75%).",
+      "37 frontend unit/component tests passed; statement coverage 204/213 (95.77%), branch coverage 148/169 (87.57%).",
+      "7 actual production browser tests passed against HTTP and SQLite; keyboard, zero axe violations, document overflow and page errors checked at 375/768/1440px. All three screenshots visually reviewed.",
+      "Clean installs, lint/format, strict TypeScript, production build, dependency consistency, source/wheel builds and isolated installed-wheel HTTP/restart verification passed. All 52 Python pins and npm dependencies audited with zero known vulnerabilities.",
+      "Final published commit 81ea421c41080307a495c206bbc7a62a2dd2c0c9; matching successful GitHub Actions run 46942670041. Local-only full-stack demonstration with actual screenshots and reproducible startup instructions."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: transaction aggregation, budget uniqueness and filtered chart/table agreement.",
+      "Pending personal walkthrough: trace a frontend interaction through the API transaction and persisted database state.",
+      "Pending independent practice: configurable savings goals with exact calculations, API controls and focused tests."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "032": {
+    "status": "Implemented",
+    "description": "Fictional company and job application records with pipeline analytics, follow-up filters, notes and atomic status history. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "Vitest",
+      "React Testing Library",
+      "pytest",
+      "Playwright",
+      "axe-core",
+      "Ruff",
+      "ESLint",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/032-job-application-tracker",
+    "screenshots": [
+      {
+        "src": "/demos/project-032-app.png",
+        "alt": "Actual Job Application Tracker production frontend connected to its local FastAPI and SQLite backend at a 1440px viewport."
+      }
+    ],
+    "architecture": "React forms and runtime-validated API responses connect to FastAPI and relational SQLite company/application/history tables. Explicit write transactions preserve status/history consistency; repeated same-state updates do not add history.",
+    "challenges": [
+      "Keeping status changes and their history atomic while avoiding duplicate same-state events.",
+      "Validating normalized source URLs and consistent date/filter boundaries."
+    ],
+    "decisions": [
+      "Use an explicit six-state pipeline and allow corrections among valid states.",
+      "Require confirmed deletion; keep follow-up views local without sending reminders or applications."
+    ],
+    "testResults": [
+      "110 backend tests passed; statement coverage 400/419 (95.47%), branch coverage 94/100 (94.00%).",
+      "31 frontend unit/component tests passed; statement coverage 239/250 (95.60%), branch coverage 139/154 (90.25%).",
+      "7 actual production browser tests passed against HTTP and SQLite; keyboard, zero axe violations, document overflow and page errors checked at 375/768/1440px. All three screenshots visually reviewed.",
+      "Clean installs, lint/format, strict TypeScript, production build, dependency consistency, source/wheel builds and isolated installed-wheel HTTP/restart verification passed. All 52 Python pins and npm dependencies audited with zero known vulnerabilities.",
+      "Final published commit d953b2e94674d910fd6cdf26de9dbe17b26d396b; matching successful GitHub Actions run 46946891932. Local-only full-stack demonstration with actual screenshots and reproducible startup instructions."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: status-history transactions, URL validation and follow-up boundaries.",
+      "Pending personal walkthrough: trace a frontend interaction through the API transaction and persisted database state.",
+      "Pending independent practice: follow-up completion and overdue filtering with persistent event history."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "033": {
+    "status": "Implemented",
+    "description": "Fictional player profiles and singles match CRUD with surface statistics, chronological form, shared filters and reversible head-to-head comparisons. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "Vitest",
+      "React Testing Library",
+      "pytest",
+      "Playwright",
+      "axe-core",
+      "Ruff",
+      "ESLint",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/033-tennis-match-analytics-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-033-app.png",
+        "alt": "Actual Tennis Match Analytics Platform production frontend connected to its local FastAPI and SQLite backend at a 1440px viewport."
+      }
+    ],
+    "architecture": "A React comparison workspace calls a typed, runtime-validated FastAPI API backed by owned SQLite player/match tables. Shared match selection feeds overall, surface, head-to-head and chronological cumulative statistics.",
+    "challenges": [
+      "Preserving head-to-head results when player selection order reverses.",
+      "Keeping chronological form and surface totals consistent with filtered match tables and empty histories."
+    ],
+    "decisions": [
+      "Require distinct opponents and a winner from the match participants in API and database constraints.",
+      "Represent empty win percentages as null and keep Elo ratings reserved for independent practice."
+    ],
+    "testResults": [
+      "83 backend tests passed; statement coverage 418/437 (95.65%), branch coverage 96/102 (94.12%).",
+      "22 frontend unit/component tests passed; statement coverage 200/208 (96.15%), branch coverage 148/162 (91.35%).",
+      "8 actual production browser tests passed against HTTP and SQLite; keyboard, zero axe violations, document overflow and page errors checked at 375/768/1440px. All three screenshots visually reviewed.",
+      "Clean installs, lint/format, strict TypeScript, production build, dependency consistency, source/wheel builds and isolated installed-wheel HTTP/restart verification passed. All 52 Python pins and npm dependencies audited with zero known vulnerabilities.",
+      "Final published commit 86d79a13bfab395c107190b94f781a8a557ab088; matching successful GitHub Actions run 46951710174. Local-only full-stack demonstration with actual screenshots and reproducible startup instructions."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: filtered analytics, head-to-head invariance and chronological denominators.",
+      "Pending personal walkthrough: trace a frontend interaction through the API transaction and persisted database state.",
+      "Pending independent practice: chronological Elo history with configurable K and surface-specific ratings."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "034": {
+    "status": "Implemented",
+    "description": "Fictional exercise catalog, ordered routine templates, actual set logging, immutable workout history and exact external-load progress analytics. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "Vitest",
+      "React Testing Library",
+      "pytest",
+      "Playwright",
+      "axe-core",
+      "Ruff",
+      "ESLint",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/034-workout-programming-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-034-app.png",
+        "alt": "Actual Workout Programming Platform production frontend connected to its local FastAPI and SQLite backend at a 1440px viewport."
+      }
+    ],
+    "architecture": "React routine and workout forms use runtime-validated FastAPI contracts. SQLite stores editable ordered templates separately from completed session, exercise and set snapshots; write transactions combine revision checks and snapshot creation.",
+    "challenges": [
+      "Preserving historical exercise order, names and planned quantities after template replacement.",
+      "Aggregating repeated exercise blocks without double-counting sessions and retaining bodyweight repetitions separately."
+    ],
+    "decisions": [
+      "Use integer grams and calculate external volume as repetitions multiplied by load; bodyweight external load is zero.",
+      "Use optimistic routine revisions and immutable completed sessions; routine duplication remains reserved."
+    ],
+    "testResults": [
+      "94 backend tests passed; statement coverage 492/511 (96.28%), branch coverage 102/108 (94.44%).",
+      "42 frontend unit/component tests passed; statement coverage 285/299 (95.31%), branch coverage 205/215 (95.34%).",
+      "8 actual production browser tests passed against HTTP and SQLite; keyboard, zero axe violations, document overflow and page errors checked at 375/768/1440px. All three screenshots visually reviewed.",
+      "Clean installs, lint/format, strict TypeScript, production build, dependency consistency, source/wheel builds and isolated installed-wheel HTTP/restart verification passed. All 52 Python pins and npm dependencies audited with zero known vulnerabilities.",
+      "Final published commit e3a9a8f28ebf026f0793aa22a4b160d0bccd3ee5; matching successful GitHub Actions run 46956582260. Local-only full-stack demonstration with actual screenshots and reproducible startup instructions."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: snapshot isolation, exact units and synchronized revision conflicts.",
+      "Pending personal walkthrough: trace a frontend interaction through the API transaction and persisted database state.",
+      "Pending independent practice: routine duplication that preserves order while allocating new identifiers."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "035": {
+    "status": "Implemented",
+    "description": "A synthetic gradebook with fictional student identifiers, class rosters, assessments, atomic bulk score editing and graded-only student, assessment and class reports. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "Vitest",
+      "React Testing Library",
+      "pytest",
+      "Playwright",
+      "axe-core",
+      "Ruff",
+      "ESLint",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/035-student-assessment-portal",
+    "screenshots": [
+      {
+        "src": "/demos/project-035-app.png",
+        "alt": "Actual Student Assessment Portal production frontend connected to its local FastAPI and SQLite backend at a 1440px viewport."
+      }
+    ],
+    "architecture": "React forms validate typed API responses and protect unsaved score drafts. FastAPI uses an explicit application factory and shared reporting calculations; SQLite composite foreign keys bind scores to a class roster and its assessments, with transactional bulk upserts and deletions.",
+    "challenges": [
+      "Distinguishing saved zero scores from missing cells while keeping graded-only denominators consistent across reports.",
+      "Rolling back an entire mixed score batch when a later entry violates a relationship or point limit."
+    ],
+    "decisions": [
+      "Use bounded whole points and Decimal half-up rounding to two percentage decimals; missing cells have no stored score row.",
+      "Submit changed cells only and require explicit discard before a dirty class switch; category weights remain reserved for independent practice."
+    ],
+    "testResults": [
+      "90 backend tests passed; statement coverage 471/490 (96.12%), branch coverage 88/94 (93.62%).",
+      "44 frontend unit/component tests passed; statement coverage 302/320 (94.37%), branch coverage 273/300 (91.00%).",
+      "Eight actual production browser tests passed against HTTP and SQLite, including setup, atomic score entry, report agreement, missing-versus-zero semantics and recovery. Keyboard, zero axe violations, overflow and page errors checked at 375/768/1440px; all screenshots visually reviewed.",
+      "Clean installs, lint/format, strict TypeScript, production build, dependency consistency, source/wheel builds and isolated installed-wheel scoring/restart verification passed. All 52 Python pins and npm dependencies audited with zero known vulnerabilities.",
+      "Final published commit 9341c04d1cde36553d56bce510edf27f9747003a; matching successful GitHub Actions run 46960807128. Local-only full-stack demonstration with actual screenshots and reproducible startup instructions."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: composite relationships, atomic bulk scoring and graded-only point totals.",
+      "Pending personal walkthrough: trace draft edits through validation, the SQLite transaction and student/assessment/class report calculations.",
+      "Pending independent practice: configurable assessment-category weights with an explicit missing-score policy and focused tests."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "036": {
+    "status": "Implemented",
+    "description": "A fictional storefront with searchable products, persistent carts, authoritative USD totals, transactional simulated checkout and immutable order history. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "Vitest",
+      "React Testing Library",
+      "pytest",
+      "Playwright",
+      "axe-core",
+      "Ruff",
+      "ESLint",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/036-mini-e-commerce-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-036-app.png",
+        "alt": "Actual Mini E-Commerce Platform production frontend connected to its local FastAPI and SQLite backend at a 1440px viewport."
+      }
+    ],
+    "architecture": "A runtime-validated React client connects to FastAPI and owned SQLite catalog, cart, order and idempotency tables. One write transaction validates revision and stock, calculates integer-cent totals, creates immutable order lines, decrements inventory, clears the cart and stores the replay response.",
+    "challenges": [
+      "Preventing last-unit overselling and duplicate orders when a committed checkout response is lost.",
+      "Keeping authoritative current prices separate from immutable saved order snapshots and preserving all state on late failure."
+    ],
+    "decisions": [
+      "Scope checkout keys to a cart and compare request fingerprints before current revision or emptiness checks; retain one browser attempt across dialog closure.",
+      "Use an unauthenticated local fictional catalog and nonsecret cart identifier; collect no payment or address information."
+    ],
+    "testResults": [
+      "81 backend tests passed; statement coverage 414/433 (95.61%), branch coverage 100/106 (94.34%).",
+      "47 frontend unit/component tests passed; statement coverage 343/357 (96.07%), branch coverage 254/288 (88.19%).",
+      "Eight actual production browser tests passed against HTTP and SQLite, including committed-response loss and identical-key retry, exact 6,400-cent checkout, persisted history and last-unit contention. Keyboard, zero axe violations, overflow and page errors checked at 375/768/1440px; all screenshots visually reviewed.",
+      "Clean installs, lint/format, strict TypeScript, production build, dependency consistency, source/wheel builds and isolated installed-wheel checkout/replay/restart verification passed. All 52 Python pins and npm dependencies audited with zero known vulnerabilities.",
+      "Final published commit e3342908983dd907e28a8e567b863ce6aa2ca170; matching successful GitHub Actions run 46965377906. Local-only full-stack demonstration with actual screenshots and reproducible startup instructions."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: idempotency scope, revision checks, authoritative totals and transaction rollback.",
+      "Pending personal walkthrough: trace a lost checkout response through the retained browser attempt, saved response and immutable order.",
+      "Pending independent practice: simulated cancellation with transactional stock restoration and repeat-safe status transitions."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "037": {
+    "status": "Implemented",
+    "description": "A server-backed fictional notes workspace with revision-checked edits and deletions, bounded multi-client synchronization, preserved drafts and explicit comparison/manual merge. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "Vitest",
+      "React Testing Library",
+      "pytest",
+      "Playwright",
+      "axe-core",
+      "Ruff",
+      "ESLint",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/037-collaborative-notes-workspace",
+    "screenshots": [
+      {
+        "src": "/demos/project-037-app.png",
+        "alt": "Actual Collaborative Notes Workspace production frontend connected to its local FastAPI and SQLite backend at a 1440px viewport."
+      }
+    ],
+    "architecture": "React keeps each draft and base revision separate from complete server snapshots. Visible single-flight polling uses a snapshot cursor and ignores stale responses; FastAPI and SQLite compare expected revisions and atomically update a note with its workspace counter.",
+    "challenges": [
+      "Preserving unsaved content through remote edits, stale deletions, network failures and explicit manual merge.",
+      "Avoiding skipped remote changes when a local mutation returns a newer workspace revision than the last complete snapshot."
+    ],
+    "decisions": [
+      "Capture the revision reviewed in delete and merge dialogs; require a separate save for merged drafts and a new identifier for explicitly recovered deleted notes.",
+      "Bound workspaces to 200 active plaintext notes and visible polling to three-second intervals with five-second request timeouts; demo editor labels are not authentication."
+    ],
+    "testResults": [
+      "93 backend tests passed; statement coverage 374/393 (95.17%), branch coverage 80/86 (93.02%).",
+      "35 frontend tests passed, including seven focused synchronization cases. Local statement coverage 358/405 (88.39%); CI measured 359/405 (88.64%). Both measured branch coverage 307/348 (88.21%).",
+      "Nine actual browser tests passed, including two independent contexts, preserved conflicting drafts, manual merge, captured stale deletion, deleted-note recovery and unseen remote updates. Keyboard, zero axe violations, overflow and page errors checked at 375/768/1440px; all screenshots visually reviewed.",
+      "Clean installs, lint/format, strict TypeScript, production build, dependency consistency, source/wheel builds and isolated installed-wheel note/sync/conflict/restart verification passed. All 52 Python pins and npm dependencies audited with zero known vulnerabilities.",
+      "Final published commit f24b11a2ad3f8c1f23480f8dc556116d26a8bb3a; matching successful GitHub Actions run 46969840216. Local-only full-stack demonstration with actual screenshots and reproducible startup instructions."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: optimistic revision comparisons, snapshot consistency and bounded synchronization.",
+      "Pending personal walkthrough: trace two clients through conflict detection, draft preservation and an explicitly reviewed merge.",
+      "Pending independent practice: immutable note revision history and safe restore that creates a new revision."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "038": {
+    "status": "Implemented",
+    "description": "A fictional support queue with ticket creation and editing, agent assignments, priority filters, plain-text comments, explicit lifecycle transitions and transactional activity history. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "Vitest",
+      "React Testing Library",
+      "pytest",
+      "Playwright",
+      "axe-core",
+      "Ruff",
+      "ESLint",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/038-help-desk-ticketing-system",
+    "screenshots": [
+      {
+        "src": "/demos/project-038-app.png",
+        "alt": "Actual Help Desk Ticketing System production frontend connected to its local FastAPI and SQLite backend at a 1440px viewport."
+      }
+    ],
+    "architecture": "A runtime-validated React queue and ticket workspace connect to FastAPI and owned SQLite ticket, comment and activity tables. Expected revisions guard edits, comments and lifecycle transitions; each actual mutation and its unique activity event share one write transaction and consistent detail snapshot.",
+    "challenges": [
+      "Preserving field, comment and pending status drafts during unrelated saves, conflicts and detail refreshes.",
+      "Enforcing lifecycle, comment/event relationships and filtered summary consistency while rolling back every late mutation failure."
+    ],
+    "decisions": [
+      "Allow documented reopening transitions, compare revisions before current-state no-ops and retain one activity event per changed revision.",
+      "Treat fictional agents as labels, render comments as text and keep queue summaries scoped to all filtered results before pagination."
+    ],
+    "testResults": [
+      "110 backend tests passed; statement coverage 462/481 (96.05%), branch coverage 98/104 (94.23%).",
+      "43 frontend tests passed; statement coverage 293/303 (96.69%), branch coverage 242/259 (93.43%).",
+      "Eight actual browser tests passed for resolution/reopening, assignment, comments/history, filtered pagination, stale drafts, concurrency and recovery. Keyboard, zero axe violations, overflow and page errors checked at 375/768/1440px; all screenshots visually reviewed.",
+      "Clean installs, lint/format, strict TypeScript, production build, dependency consistency, source/wheel builds and isolated installed-wheel lifecycle/reopen/restart verification passed. All 52 Python pins and npm dependencies audited with zero known vulnerabilities.",
+      "Final published commit f7f2b60c6756d71d98327def4a0be0a76fd91992; matching successful GitHub Actions run 46975063327. Local-only full-stack demonstration with actual screenshots and reproducible startup instructions."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: controlled lifecycle transitions, optimistic revisions and atomic activity/comment relationships.",
+      "Pending personal walkthrough: trace a ticket from creation through assignment, resolution, closure and reopening while preserving stale drafts.",
+      "Pending independent practice: synthetic SLA timestamps and overdue-ticket filtering using an injectable clock."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "039": {
+    "status": "Implemented",
+    "description": "A fictional feature-flag workspace with projects, development/staging scopes, revision-checked configuration history and a deterministic SHA-256 evaluation playground. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "Vitest",
+      "React Testing Library",
+      "pytest",
+      "Playwright",
+      "axe-core",
+      "Ruff",
+      "ESLint",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/039-feature-flag-management-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-039-app.png",
+        "alt": "Actual Feature Flag Management Platform production frontend connected to its local backend, displaying a saved SHA-256 rollout evaluation at a 1440px viewport."
+      }
+    ],
+    "architecture": "React validates saved configuration, contiguous history and evaluation response invariants. FastAPI separates routes, domain operations and SHA-256 bucketing; owned SQLite scopes unique flag keys and audit relationships by project/environment, committing each revision and history snapshot atomically.",
+    "challenges": [
+      "Keeping identical keys isolated across projects and environments while preserving drafts through stale-revision conflicts.",
+      "Producing stable buckets across processes and validating exact half-open boundaries and safe-default precedence."
+    ],
+    "decisions": [
+      "Hash canonical versioned JSON of project, environment, key and synthetic subject with the entire SHA-256 digest modulo 10,000; configuration changes never alter the bucket.",
+      "Require canonical identifiers, strict whole percentages and expected revisions; evaluate saved configuration only and preserve history on exact no-ops."
+    ],
+    "testResults": [
+      "121 backend tests passed; statement coverage 416/435 (95.63%), branch coverage 88/94 (93.62%).",
+      "47 frontend tests passed; statement coverage 373/391 (95.39%), branch coverage 330/357 (92.43%).",
+      "Eight actual browser tests passed for exact 4,999/5,000 rollout boundaries, safe defaults, scope isolation, configuration/history, conflicts and recovery. Keyboard, zero axe violations, overflow and page errors checked at 375/768/1440px; all actual evaluation screenshots visually reviewed.",
+      "Clean installs, lint/format, strict TypeScript, production build, dependency consistency, source/wheel builds and installed-wheel cross-process/hash-seed/HTTP/restart verification passed. All 52 Python pins and npm dependencies audited with zero known vulnerabilities.",
+      "Final published commit 8675a895f0ed5c1648cb3b32d35d2fe4d7b7582d; matching successful GitHub Actions run 46984735855. Local-only full-stack demonstration with actual screenshots and reproducible startup instructions."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: canonical hashing, boundary semantics, atomic audit history and scope isolation.",
+      "Pending personal walkthrough: trace an edited configuration through revision checks, history snapshots and deterministic saved evaluation.",
+      "Pending independent practice: fictional allow-list overrides with documented precedence, audit history and focused tests."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "040": {
+    "status": "Implemented",
+    "description": "A synthetic multi-tenant project/task workspace with Argon2id login, opaque expiring sessions, server-enforced owner/member permissions and tenant-scoped persistence. Personal learning remains pending.",
+    "technologies": [
+      "React 19",
+      "Strict TypeScript",
+      "Vite",
+      "CSS",
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "Vitest",
+      "React Testing Library",
+      "pytest",
+      "Playwright",
+      "axe-core",
+      "Ruff",
+      "ESLint",
+      "GitHub Actions",
+      "Argon2id"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/040-multi-tenant-saas-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-040-app.png",
+        "alt": "Actual Multi-Tenant SaaS Platform production frontend authenticated to its local backend, displaying the synthetic Atlas project and task workspace at a 1440px viewport."
+      }
+    ],
+    "architecture": "React validates API responses and uses authentication epochs, aborts and scope generations to clear obsolete session/tenant data. FastAPI authenticates each protected operation and checks current membership and role in the same SQLite transaction. Composite tenant/project/member foreign keys preserve relationships; opaque session cookies map to stored digests.",
+    "challenges": [
+      "Enforcing tenant boundaries on every guessed list/read/create/update/delete path while allowing a shared member to work in two tenants.",
+      "Preventing delayed responses, stale conflicts and failed logout requests from restoring old session or tenant data, without exposing generated credentials in test artifacts."
+    ],
+    "decisions": [
+      "Use Argon2id, one-hour opaque HttpOnly/SameSite Strict sessions, digest-only session storage, bounded login throttling and exact loopback Origin/mutation-header checks.",
+      "Owners manage projects; members can edit tenant tasks. Require expected revisions and scoped assignees, and clear drafts/caches on authorized scope changes. Keep the backend local and use generated synthetic credentials."
+    ],
+    "testResults": [
+      "125 backend tests passed; statement coverage 661/663 (99.70%), branch coverage 148/150 (98.67%).",
+      "48 frontend tests passed; statement coverage 486/534 (91.01%), branch coverage 362/415 (87.22%).",
+      "Ten actual browser tests passed, including two separate owner sessions, shared-member role checks, cross-tenant denials, scoped CRUD, stale edits, expiry/revocation, delayed responses and logout retry. Keyboard, zero axe violations, overflow and page errors checked at 375/768/1440px; all three actual screenshots visually reviewed.",
+      "Independent source review plus 93 additional authenticated-client assertions passed; this bounded review is not a security certification. Generated-value artifact scans and credential cleanup passed.",
+      "Clean installs, lint/format, strict TypeScript, production build, dependency consistency, source/wheel builds and clean installed-wheel HTTP/auth/isolation/restart/logout verification passed. All 56 Python pins and npm dependencies audited with zero known vulnerabilities.",
+      "Final published commit aa57cf4c75423e549c9753d982cbcde5bc6af0d7; matching successful GitHub Actions run 46989449562. Local-only full-stack demonstration with actual screenshots and reproducible startup instructions."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: password hashing, opaque sessions, authorization and composite tenant relationships.",
+      "Pending personal walkthrough: trace a task mutation from the session cookie through membership, role, revision and tenant-scoped SQL checks.",
+      "Pending independent practice: owner-authorized invitation acceptance with short-lived single-use synthetic tokens and atomic redemption, without email delivery."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {
