@@ -477,6 +477,536 @@ const progressUpdates: Record<string, ProjectUpdate> = {
       "independentChange": false
     }
   },
+  '011': {
+    "status": "Implemented",
+    "description": "A local FastAPI task service with validated CRUD, combined filters, deterministic pagination and UTC completion rules backed by explicit SQLite transactions. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "SQLite",
+      "HTTPX",
+      "pytest",
+      "pytest-cov",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "architecture": "Thin FastAPI routes use bounded Pydantic contracts and a TaskService with parameterized SQL. An explicit owned SQLite database supplies operation-scoped connections, read snapshots and BEGIN IMMEDIATE writes; a shared HTTP boundary limits bodies and sanitizes errors.",
+    "challenges": [
+      "Keeping a repeated completion request idempotent while allowing reopening and later completion.",
+      "Preventing accidental adoption of an unrelated SQLite file, including unexpected schema triggers or views.",
+      "Making Ruff first-party package classification stable in a clean CI checkout after an initial lint-only CI failure."
+    ],
+    "decisions": [
+      "Separate exclusive database initialization from serving; use per-project application/schema markers, owner-only files and safe path checks.",
+      "Open and close each SQLite connection within one synchronous operation; enable foreign keys and bound busy waits; serialize related writes with BEGIN IMMEDIATE.",
+      "Bind the launcher to127.0.0.1, cap bodies at16KiB, sanitize validation/storage errors and expose no public backend demo."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: HTTP contracts, Pydantic validation, status codes and app factories.",
+      "Pending personal review: SQL constraints, transaction boundaries, rollback and repeatable pagination.",
+      "Pending independent practice: due_date, overdue filtering, focused tests and a documented schema upgrade."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/011-task-management-rest-api",
+    "screenshots": [
+      {
+        "src": "/demos/project-011-http.png",
+        "alt": "Actual installed-wheel loopback HTTP transcript: health, creation, combined filters, completion, repeated completion, reopening, invalid-title422, deletion204 and missing-task404. Only synthetic tasks were used."
+      }
+    ],
+    "testResults": [
+      "Python 3.12: 83 synthetic pytest tests passed. Statement coverage 408/427 (95.55%); branch coverage 79/92 (85.87%); combined 93.83%.",
+      "Ruff lint and formatting, dependency consistency, vulnerability audit (zero known findings), source/wheel builds and clean installed-wheel verification outside the source checkout passed.",
+      "Actual installed-wheel loopback HTTP transcript: health, creation, combined filters, completion, repeated completion, reopening, invalid-title422, deletion204 and missing-task404. Only synthetic tasks were used.",
+      "GitHub Actions passed for application release 9b21d05bed564672eae6699d88af93c346eca326 (run 46824809716); public ownership and published file hashes were verified."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  '012': {
+    "status": "Implemented",
+    "description": "A local FastAPI library service with books, fictional members and loan history; transactional checkout enforces copy availability, and repeated returns preserve their first timestamp. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "SQLite",
+      "HTTPX",
+      "pytest",
+      "pytest-cov",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "architecture": "Thin FastAPI routes use bounded Pydantic contracts and a LibraryService with parameterized SQL. Books, members and loans form a relational SQLite schema with foreign keys and a partial unique active-loan index. Operation-scoped connections use read snapshots and BEGIN IMMEDIATE writes; an explicit owned database and sanitized HTTP boundary protect local operation.",
+    "challenges": [
+      "Keeping last-copy availability checks and loan insertion atomic when different members borrow concurrently.",
+      "Enforcing one active loan per member/book pair while preserving returned history and permitting later borrowing.",
+      "Separating a repeatable return transition from a fresh checkout, with deterministic UTC clock behavior and rollback."
+    ],
+    "decisions": [
+      "Derive available copies from immutable total copy counts and active loans rather than maintaining a second mutable availability counter.",
+      "Enable foreign keys on every connection and pair BEGIN IMMEDIATE checkout with a partial unique index for active member/book loans.",
+      "Separate exclusive database initialization from serving; verify application/schema markers and owner-only file safety, and close every operation-scoped connection.",
+      "Bind the launcher to 127.0.0.1, cap bodies at 16 KiB, sanitize errors and use synthetic books and fictional member labels only."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: relational modeling, foreign keys, unique constraints and partial indexes.",
+      "Pending personal review: derived availability, transaction isolation, competing requests, rollback and idempotent return transitions.",
+      "Pending independent practice: overdue-loan reporting with an optional as-of date and focused boundary tests."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/012-library-management-service",
+    "screenshots": [
+      {
+        "src": "/demos/project-012-http.png",
+        "alt": "Actual installed-wheel loopback HTTP transcript: book and fictional member creation, borrowing, last-copy409, availability0, active-loan listing, repeated return preserving its timestamp, restored availability, reborrowing, missing-member404 and invalid-book422."
+      }
+    ],
+    "testResults": [
+      "Python 3.12: 51 synthetic pytest tests passed. Statement coverage 458/505 (90.69%); branch coverage 85/110 (77.27%); combined 88.29%.",
+      "Ruff lint and formatting, dependency consistency, vulnerability audit (zero known findings), source/wheel builds and clean installed-wheel verification outside the source checkout passed.",
+      "Actual installed-wheel loopback HTTP transcript: book and fictional member creation, borrowing, last-copy409, availability0, active-loan listing, repeated return preserving its timestamp, restored availability, reborrowing, missing-member404 and invalid-book422.",
+      "GitHub Actions passed for application release 589b4e865badc70c8f6c3f8f2ed6e6a52e47b2d3 (run 46825068568); public ownership and published file hashes were verified."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  '013': {
+    "status": "Implemented",
+    "description": "A local educational authentication API with Argon2id password hashing, expiring opaque sessions, digest-only token storage, revocation and a synchronized process-local login budget. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "SQLite",
+      "argon2-cffi",
+      "HTTPX",
+      "pytest",
+      "pytest-cov",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "architecture": "FastAPI routes and bounded Pydantic contracts call an authentication service with injected UTC and monotonic clocks. Maintained Argon2id handles password verification; SQLite stores encoded password hashes and related session digests/state through scoped connections and explicit transactions. A lock protects one bounded global login counter/window, and the HTTP boundary sanitizes errors.",
+    "challenges": [
+      "Separating expensive password verification from short database write transactions while preserving successful session creation semantics.",
+      "Reducing the obvious unknown-account verification shortcut without claiming perfectly constant-time behavior.",
+      "Synchronizing a bounded login budget across simultaneous requests while keeping its process-local and shared-budget limitations explicit.",
+      "Capturing useful authentication evidence without publishing passwords, encoded hashes or bearer tokens."
+    ],
+    "decisions": [
+      "Use argon2-cffi's explicit RFC 9106 low-memory Argon2id profile: 64 MiB, three passes, parallelism four, 16-byte random salts and 32-byte hashes.",
+      "Keep raw random tokens out of persistent storage; locate sessions by SHA-256 digest and enforce UTC expiry and per-session revocation.",
+      "Use a locked global five-attempt login budget and an injectable monotonic clock; document restart bypass, shared-user denial and lack of multi-process coordination.",
+      "Require exclusive owned-database initialization, bind the supplied server to 127.0.0.1, cap request bodies at 16 KiB and sanitize public errors and demonstrations."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: password hashing, salts, work factors, dummy verification and secret-safe validation.",
+      "Pending personal review: opaque bearer sessions, token digests, UTC expiry, revocation and synchronized monotonic throttling.",
+      "Pending independent practice: revoke every active session for the current authenticated user with focused tests."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/013-authentication-service",
+    "screenshots": [
+      {
+        "src": "/demos/project-013-http.png",
+        "alt": "Actual clean installed-wheel HTTP demo verified registration (201), normalized duplicate rejection (409), indistinguishable incorrect/unknown login failures (401), successful login, authenticated profile, logout (204), revoked-token rejection and the sixth login attempt being throttled (429). Passwords, hashes and raw bearer tokens were withheld from the captured transcript."
+      }
+    ],
+    "testResults": [
+      "Python 3.12: 48 synthetic pytest tests passed. Statement coverage 435/489 (88.96%); branch coverage 77/106 (72.64%); combined 86.05%.",
+      "Ruff lint and formatting, dependency consistency, vulnerability audit (zero known findings), source/wheel builds and clean installed-wheel verification outside the source checkout passed.",
+      "Actual clean installed-wheel HTTP demo verified registration (201), normalized duplicate rejection (409), indistinguishable incorrect/unknown login failures (401), successful login, authenticated profile, logout (204), revoked-token rejection and the sixth login attempt being throttled (429). Passwords, hashes and raw bearer tokens were withheld from the captured transcript.",
+      "GitHub Actions passed for application release 48e144dedb511d7b0f8965c92733330a0a4ed221 (run 46826928037); public ownership and published file hashes were verified."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  '014': {
+    "status": "Implemented",
+    "description": "A local FastAPI URL shortener with validated destinations, random unique codes, bounded collision retries and atomic aggregate redirect counts. It never fetches destinations, and personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "SQLite",
+      "HTTPX",
+      "pytest",
+      "pytest-cov",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "architecture": "Thin FastAPI routes use bounded Pydantic URL contracts and a link service with parameterized SQL. An owned SQLite links table enforces code uniqueness and count bounds. Scoped BEGIN IMMEDIATE transactions protect creation, redirect increments and deletion; the service only returns Location headers and never contacts destinations.",
+    "challenges": [
+      "Combining random code generation with authoritative database uniqueness and deterministic bounded collision handling.",
+      "Avoiding lost redirect-count increments under concurrent requests while explaining that counts are not confirmed visits.",
+      "Validating and canonicalizing URLs without fetching destinations or treating syntax validation as a trust guarantee."
+    ],
+    "decisions": [
+      "Store canonical absolute HTTP(S) destinations only, with 2,048-character limits before and after normalization and no URL credentials.",
+      "Generate 48-bit eight-character identifiers and enforce uniqueness in SQLite; stop after five collision attempts instead of retrying indefinitely.",
+      "Use BEGIN IMMEDIATE for mutation and retain only aggregate counts; do not collect individual visitor metadata.",
+      "Bind the launcher to 127.0.0.1, require exclusive owned-database initialization, cap bodies at 16 KiB and keep demo clients from following redirects."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: URL parsing/canonicalization, HTTP redirects, secure identifier generation and uniqueness constraints.",
+      "Pending personal review: bounded retries, concurrent counter updates, transaction boundaries and aggregate counting semantics.",
+      "Pending independent practice: optional expiration timestamps and HTTP 410 for expired links with focused clock-boundary tests."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/014-url-shortening-service",
+    "screenshots": [
+      {
+        "src": "/demos/project-014-http.png",
+        "alt": "Actual clean installed-wheel HTTP demo verified link creation and lookup, zero initial count, two inspected 302 Location responses followed by an exact count of two, unsafe-scheme and URL-credential rejection (422), deletion (204), and missing lookup/redirect (404). The synthetic example.invalid destination was never fetched or followed."
+      }
+    ],
+    "testResults": [
+      "Python 3.12: 49 synthetic pytest tests passed. Statement coverage 381/428 (89.02%); branch coverage 68/90 (75.56%); combined 86.68%.",
+      "Ruff lint and formatting, dependency consistency, vulnerability audit (zero known findings), source/wheel builds and clean installed-wheel verification outside the source checkout passed.",
+      "Actual clean installed-wheel HTTP demo verified link creation and lookup, zero initial count, two inspected 302 Location responses followed by an exact count of two, unsafe-scheme and URL-credential rejection (422), deletion (204), and missing lookup/redirect (404). The synthetic example.invalid destination was never fetched or followed.",
+      "GitHub Actions passed for application release 0801a71da31f1593f492115f8061269575a1304f (run 46827842016); public ownership and published file hashes were verified."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  '015': {
+    "status": "Implemented",
+    "description": "A local FastAPI inventory API with normalized product identifiers, bounded integer stock and atomic quantity-plus-movement updates that prevent overselling. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "SQLite",
+      "HTTPX",
+      "pytest",
+      "pytest-cov",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "architecture": "Thin FastAPI routes and bounded Pydantic models call an inventory service using parameterized SQL. Products and immutable API movement history are related by foreign keys. Scoped BEGIN IMMEDIATE transactions combine conditional quantity updates with movement insertion; explicit owned-database checks and sanitized HTTP errors bound local operation.",
+    "challenges": [
+      "Committing stock quantity and its explanatory movement together, including rollback when history insertion fails.",
+      "Preventing two competing decrements from overselling the final available unit.",
+      "Representing initial stock consistently while requiring every movement to be nonzero and preserving bounded integer arithmetic."
+    ],
+    "decisions": [
+      "Keep SKUs immutable and allow name-only patches; route every stock adjustment through a movement operation.",
+      "Use BEGIN IMMEDIATE and a conditional SQL update, then insert history before commit; enforce foreign keys on every connection.",
+      "Represent positive initial stock with one movement and zero initial stock without a zero-valued event.",
+      "Require exclusive owned-database initialization, bind the launcher to 127.0.0.1, cap bodies at 16 KiB and use synthetic inventory only."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: normalized keys, strict integer bounds, stock invariants and immutable movement history.",
+      "Pending personal review: conditional SQL updates, transaction rollback, synchronized concurrent decrements and retry semantics.",
+      "Pending independent practice: configurable low-stock thresholds and a bounded reporting endpoint with focused tests."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/015-inventory-management-api",
+    "screenshots": [
+      {
+        "src": "/demos/project-015-http.png",
+        "alt": "Actual clean installed-wheel HTTP demo verified normalized SKU creation with initial stock history, +3 and -2 adjustments, exact resulting quantities, insufficient-stock rejection (409) without quantity change, name-only editing, direct stock-edit rejection (422), duplicate SKU conflict and nonzero adjustment validation. Additional installed assertions checked stable history pagination and zero starting stock without a movement."
+      }
+    ],
+    "testResults": [
+      "Python 3.12: 61 synthetic pytest tests passed. Statement coverage 408/455 (89.67%); branch coverage 68/90 (75.56%); combined 87.34%.",
+      "Ruff lint and formatting, dependency consistency, vulnerability audit (zero known findings), source/wheel builds and clean installed-wheel verification outside the source checkout passed.",
+      "Actual clean installed-wheel HTTP demo verified normalized SKU creation with initial stock history, +3 and -2 adjustments, exact resulting quantities, insufficient-stock rejection (409) without quantity change, name-only editing, direct stock-edit rejection (422), duplicate SKU conflict and nonzero adjustment validation. Additional installed assertions checked stable history pagination and zero starting stock without a movement.",
+      "GitHub Actions passed for application release ddc8aaff4603d8cae1f1a9f899d43978f158b0a0 (run 46828686502); public ownership and published file hashes were verified."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  '016': {
+    "status": "Implemented",
+    "description": "A local FastAPI booking engine with fixed UTC slots, computed availability, transactional conflict prevention and idempotent cancellation preserving history. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "SQLite",
+      "HTTPX",
+      "pytest",
+      "pytest-cov",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "architecture": "FastAPI routes and bounded Pydantic models call a booking service with an injected UTC clock. Resources and appointments use SQLite foreign keys and a partial unique active resource/start index. Scoped transactions protect booking and cancellation; explicit owned-database checks and sanitized HTTP boundaries support local operation.",
+    "challenges": [
+      "Making timezone conversion, slot alignment and inclusive rolling-horizon boundaries explicit and deterministic.",
+      "Preventing competing reservations for the same resource/start while permitting adjacent slots and independent resources.",
+      "Retaining cancelled history without preventing rebooking, and distinguishing availability snapshots from reservations."
+    ],
+    "decisions": [
+      "Use fixed half-open 30-minute UTC slots on every calendar day, avoiding implicit local timezone or holiday assumptions.",
+      "Combine BEGIN IMMEDIATE booking with partial uniqueness over uncancelled resource/start pairs; retain cancellation history.",
+      "Return only future/in-horizon availability slots, including occupied eligible slots with available=false; enforce date and instant bounds separately.",
+      "Require explicit owned-database initialization, bind to 127.0.0.1, cap request bodies at 16 KiB and use fictional resources only."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: aware timestamps, UTC conversion, half-open intervals and rolling booking horizons.",
+      "Pending personal review: availability snapshots, partial uniqueness, atomic reservations, cancellation and rebooking history.",
+      "Pending independent practice: atomic rescheduling that preserves the original appointment when the replacement conflicts."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/016-appointment-booking-engine",
+    "screenshots": [
+      {
+        "src": "/demos/project-016-http.png",
+        "alt": "Actual clean installed-wheel HTTP demo verified a fictional resource, a +03:00 input normalized to a 09:00 UTC slot, duplicate-slot rejection (409), repeated cancellation preserving its timestamp, rebooking with a new ID, combined resource/active filtering, invalid 17:00 and misaligned 09:15 slots (422), and missing appointment (404). Installed assertions checked all 16 initial slots and availability changes across booking/cancellation."
+      }
+    ],
+    "testResults": [
+      "Python 3.12: 49 synthetic pytest tests passed. Statement coverage 448/499 (89.78%); branch coverage 80/104 (76.92%); combined 87.56%.",
+      "Ruff lint and formatting, dependency consistency, vulnerability audit (zero known findings), source/wheel builds and clean installed-wheel verification outside the source checkout passed.",
+      "Actual clean installed-wheel HTTP demo verified a fictional resource, a +03:00 input normalized to a 09:00 UTC slot, duplicate-slot rejection (409), repeated cancellation preserving its timestamp, rebooking with a new ID, combined resource/active filtering, invalid 17:00 and misaligned 09:15 slots (422), and missing appointment (404). Installed assertions checked all 16 initial slots and availability changes across booking/cancellation.",
+      "GitHub Actions passed for application release bcb37e0cef2d29d671e3fa3443f01d7747fe6bd5 (run 46829794846); public ownership and published file hashes were verified."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  '017': {
+    "status": "Implemented",
+    "description": "A local FastAPI notification-queue simulator with creation idempotency, bounded manual dispatch, deterministic retries and transactional attempt history. It never sends actual messages; personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "SQLite",
+      "HTTPX",
+      "pytest",
+      "pytest-cov",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "architecture": "FastAPI/Pydantic contracts call a queue service with an injected UTC clock and pure fake transport. SQLite stores normalized creation idempotency, current notification state and related attempt history. One BEGIN IMMEDIATE transaction commits each bounded simulated dispatch batch; explicit owned-database checks and sanitized HTTP errors support local operation.",
+    "challenges": [
+      "Defining normalized creation equality and current-state replay without promising an immutable initial response snapshot.",
+      "Keeping state transitions, next-attempt times and attempt history consistent across retries, competing dispatch requests and rollback.",
+      "Explaining why an atomic pure simulation does not establish exactly-once guarantees for irreversible real network delivery."
+    ],
+    "decisions": [
+      "Use only explicit fictional demo labels and a pure outcome/attempt-number fake; never pass recipient data to an actual transport.",
+      "Bound manual batches to 20 items and attempts to three; schedule retries at actual attempt time plus five then ten seconds using an injected clock.",
+      "Commit all simulated batch state/history changes in one write transaction; preserve database-wide idempotency records across restart.",
+      "Bind the launcher to 127.0.0.1, require exclusive owned database initialization, cap bodies at 16 KiB and omit background workers or external queues."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: durable queue state, normalized idempotency, current-state replay and bounded dispatch.",
+      "Pending personal review: retry backoff, dead-letter transitions, atomic history and simulated-versus-real side effects.",
+      "Pending independent practice: audited manual dead-letter requeueing that preserves delivery history."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/017-notification-service",
+    "screenshots": [
+      {
+        "src": "/demos/project-017-http.png",
+        "alt": "Actual clean installed-wheel HTTP demo verified creation (201), normalized idempotency replay (200), conflicting reuse (409), successful simulated delivery, and replay returning the original current state. Real five- and ten-second retry waits then produced fail-once delivery and a three-attempt dead letter; terminal dispatch processed zero items. State filtering and invalid dispatch limits were also checked. No actual message was sent."
+      }
+    ],
+    "testResults": [
+      "Python 3.12: 52 synthetic pytest tests passed. Statement coverage 416/465 (89.46%); branch coverage 70/94 (74.47%); combined 86.94%.",
+      "Ruff lint and formatting, dependency consistency, vulnerability audit (zero known findings), source/wheel builds and clean installed-wheel verification outside the source checkout passed.",
+      "Actual clean installed-wheel HTTP demo verified creation (201), normalized idempotency replay (200), conflicting reuse (409), successful simulated delivery, and replay returning the original current state. Real five- and ten-second retry waits then produced fail-once delivery and a three-attempt dead letter; terminal dispatch processed zero items. State filtering and invalid dispatch limits were also checked. No actual message was sent.",
+      "GitHub Actions passed for application release feb766b89a7e72fc5655b6d74ef59f94a29f6d8e (run 46830888519); public ownership and published file hashes were verified."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  '018': {
+    "status": "Implemented",
+    "description": "A local FastAPI document API with transactionally synchronized SQLite FTS5 search, safe AND keyword queries, relevance ranking, tag filters and plain-text excerpts. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "SQLite FTS5",
+      "HTTPX",
+      "pytest",
+      "pytest-cov",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "architecture": "FastAPI/Pydantic contracts call a document service with parameterized SQL and an injected UTC clock. External-content FTS5 indexes title/body, maintained by three triggers in the same transaction as CRUD. Runtime capability and owned-schema checks include expected FTS shadow structures; bounded keyword grammar and sanitized HTTP errors protect the local interface.",
+    "challenges": [
+      "Synchronizing stored content and external-content FTS5 through every create, edit, delete and rollback.",
+      "Separating SQL parameterization from safe FTS grammar construction so user input never becomes arbitrary MATCH syntax.",
+      "Explaining tokenizer/rank semantics, deterministic ties and plain-text output without claiming semantic search or safe raw HTML."
+    ],
+    "decisions": [
+      "Probe real FTS5 capability and validate application schema plus known shadow structures before use.",
+      "Accept only bounded alphanumeric keywords, quote them individually and join fixed AND expressions; reserve phrase grammar for learning.",
+      "Use title/body weights 5/1 with ascending BM25 and ID ties, normalized tag filtering and capped plain excerpts.",
+      "Keep the launcher on 127.0.0.1, require exclusive owned database initialization, enforce both 8,000-character body and 16 KiB request limits, and use synthetic text only."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: full-text indexing, external content, triggers and transactional synchronization.",
+      "Pending personal review: safe search grammar, Unicode tokenization, relevance scoring, ties and text rendering boundaries.",
+      "Pending independent practice: safe phrase searching with a documented query grammar and focused tests."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/018-searchable-document-api",
+    "screenshots": [
+      {
+        "src": "/demos/project-018-http.png",
+        "alt": "Actual clean installed-wheel HTTP demo verified document creation and normalized tags, case-insensitive multiword keyword search with a tag filter, cafe matching Café, transactional index changes after editing, no-op timestamp preservation, removal of deleted documents from search, and rejection of phrase syntax (422). All content was synthetic; no external documents or websites were accessed and no AI service was used."
+      }
+    ],
+    "testResults": [
+      "Python 3.12: 57 synthetic pytest tests passed. Statement coverage 453/511 (88.65%); branch coverage 84/114 (73.68%); combined 85.92%.",
+      "Ruff lint and formatting, dependency consistency, vulnerability audit (zero known findings), source/wheel builds and clean installed-wheel verification outside the source checkout passed.",
+      "Actual clean installed-wheel HTTP demo verified document creation and normalized tags, case-insensitive multiword keyword search with a tag filter, cafe matching Café, transactional index changes after editing, no-op timestamp preservation, removal of deleted documents from search, and rejection of phrase syntax (422). All content was synthetic; no external documents or websites were accessed and no AI service was used.",
+      "GitHub Actions passed for application release 9429eb20ce78be7d045726cfa47e961574bf26f5 (run 46832298243); public ownership and published file hashes were verified."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  '019': {
+    "status": "Implemented",
+    "description": "A local FastAPI payment simulator with exact integer USD cents, saved-response idempotency and transactional partial/full refunds. No real money moves, and personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "SQLite",
+      "HTTPX",
+      "pytest",
+      "pytest-cov",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "architecture": "FastAPI/Pydantic contracts call a synthetic payment service using scoped SQLite transactions. Immutable API payment/refund rows produce current derived totals, while global idempotency records store canonical operation/target requests and original response snapshots atomically. An injected UTC clock and owned-database checks support deterministic local operation.",
+    "challenges": [
+      "Separating immutable original result replay from the current derived payment view after later refunds.",
+      "Committing operations and idempotency snapshots atomically while allowing rejected attempts to leave a new key unused.",
+      "Preventing concurrent refunds from exceeding the original approved amount using exact integer arithmetic and one writer transaction."
+    ],
+    "decisions": [
+      "Use strict bounded USD integer cents only; never accept card, CVV, bank credential or provider fields.",
+      "Keep payment/refund records unchanged through the API and derive current totals; avoid tamper-proof or audited-ledger claims.",
+      "Include operation/target in canonical key comparisons and persist original result snapshots in the same BEGIN IMMEDIATE transaction as the operation.",
+      "Bind to 127.0.0.1, require exclusive owned database initialization, cap bodies at 16 KiB and simulate every outcome without external providers."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: exact integer amounts, immutable operations and current derived state.",
+      "Pending personal review: saved-response idempotency, canonical scope, rollback and concurrent cumulative refund limits.",
+      "Pending independent practice: synthetic reconciliation of approved, refunded and net amounts over a UTC date interval."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/019-payment-processing-simulator",
+    "screenshots": [
+      {
+        "src": "/demos/project-019-http.png",
+        "alt": "Actual clean installed-wheel HTTP demo verified a synthetic 1500-cent approval, normalized original-response replay, conflicting key reuse (409), exact 400-cent and 1100-cent refunds, current partial/full refund totals, and replay of the original approved snapshot after full refund. Excessive and declined-payment refunds were rejected (409), and a non-integer amount was rejected (422). No real money, card data or provider was used."
+      }
+    ],
+    "testResults": [
+      "Python 3.12: 51 synthetic pytest tests passed. Statement coverage 407/455 (89.45%); branch coverage 67/90 (74.44%); combined 86.97%.",
+      "Ruff lint and formatting, dependency consistency, vulnerability audit (zero known findings), source/wheel builds and clean installed-wheel verification outside the source checkout passed.",
+      "Actual clean installed-wheel HTTP demo verified a synthetic 1500-cent approval, normalized original-response replay, conflicting key reuse (409), exact 400-cent and 1100-cent refunds, current partial/full refund totals, and replay of the original approved snapshot after full refund. Excessive and declined-payment refunds were rejected (409), and a non-integer amount was rejected (422). No real money, card data or provider was used.",
+      "GitHub Actions passed for application release a28d8d33368a474263273da17d62bfeb483b0738 (run 46833737538); public ownership and published file hashes were verified."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  '020': {
+    "status": "Implemented",
+    "description": "A local FastAPI gateway routes fixed catalog and echo operations to two bundled synthetic services, with bounded upstream communication and a shared fixed-window rate limiter. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "HTTPX",
+      "pytest",
+      "pytest-cov",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "architecture": "A FastAPI gateway validates client requests, applies locked per-group in-memory rate windows and calls fixed literal-loopback destinations with request-scoped asynchronous HTTPX clients. Bounded raw responses pass strict JSON models before reconstruction. Injected clocks and transports support deterministic tests; no database is used.",
+    "challenges": [
+      "Keeping the routing boundary fixed while validating client inputs and upstream responses independently.",
+      "Protecting the rate-limit check and increment under simultaneous requests while leaving network I/O outside the lock.",
+      "Combining raw streaming limits, per-operation timeouts and an asynchronous total deadline with predictable public error responses."
+    ],
+    "decisions": [
+      "Bind all three processes to literal 127.0.0.1 and use only explicitly configured, owned bundled services.",
+      "Disable redirects and ambient proxies, avoid forwarding incoming headers and reconstruct responses from validated application data.",
+      "Use a fresh HTTPX client per request to avoid retained cookies, accepting the loss of cross-request connection pooling.",
+      "Use two fixed in-memory route groups, a lock and an injected monotonic clock; document shared budgets, restart resets, separate worker state and boundary bursts."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: fixed gateway routes, asynchronous HTTP lifecycle and validation at both network boundaries.",
+      "Pending personal review: middleware ordering, timeout and size limits, safe errors and concurrency in fixed-window counters.",
+      "Pending independent practice: a token-bucket strategy with deterministic clock and concurrency tests."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/020-api-gateway-and-rate-limiter",
+    "screenshots": [
+      {
+        "src": "/demos/project-020-http.png",
+        "alt": "Actual clean installed-wheel demo launched three owned loopback processes and verified fixed catalog/list-item routing, a missing item (404), the sixth catalog request being rate limited (429 with Retry-After), an independent echo success, rejected unknown route/method (404/405), and an actual connection failure (502) after stopping the owned echo upstream. Request ID, elapsed time, status and rate metadata were checked; malformed echo input returned 422."
+      }
+    ],
+    "testResults": [
+      "Python 3.12: 54 synthetic pytest tests passed. Statement coverage 389/416 (93.51%); branch coverage 85/104 (81.73%); combined 91.15%.",
+      "Ruff lint and formatting, dependency consistency, vulnerability audit (zero known findings), source/wheel builds and clean installed-wheel verification outside the source checkout passed.",
+      "Actual clean installed-wheel demo launched three owned loopback processes and verified fixed catalog/list-item routing, a missing item (404), the sixth catalog request being rate limited (429 with Retry-After), an independent echo success, rejected unknown route/method (404/405), and an actual connection failure (502) after stopping the owned echo upstream. Request ID, elapsed time, status and rate metadata were checked; malformed echo input returned 422.",
+      "GitHub Actions passed for application release fae025f9161fe7caef36546d2fd76cab89f4d793 (run 46835811814); public ownership and published file hashes were verified."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {
