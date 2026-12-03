@@ -1,5 +1,26 @@
 # Verification record
 
+## Level 5 integration — 2 December 2026
+
+Projects 041–050 record ten verified independent systems releases, exact published commits and successful matching GitHub Actions runs. The catalog now contains **50 Implemented, 50 Planned and 0 Completed** entries. Project 000 remains separate; all new personal review, walkthrough and independent-change flags remain false.
+
+| Check | Actual local result |
+| --- | --- |
+| Clean locked install | PASS — 241 packages installed, 248 audited; zero known vulnerabilities |
+| ESLint / strict TypeScript / production build | PASS on Node 24.22.3 and npm 11.19.1 |
+| Vitest / React Testing Library | PASS — 77 tests across four files |
+| Complete production-browser suite | PASS — 56 Chromium tests, 18.9 seconds |
+| Separate npm audit | PASS — zero known vulnerabilities |
+| New Level 5 records | All ten exact titles/statuses/source links, expected image source/alt text, loaded 1440px PNGs, no invented service demo URLs and pending learning checked |
+| Responsive/accessibility | 375/768/1440px, keyboard-expanded capstone, zero configured axe violations, no document overflow or page errors |
+| Preservation | Original curriculum, earlier catalog records, prior demonstration assets and learning flags retained |
+
+The full existing 43 browser checks run alongside thirteen new systems checks. Two focused catalog tests verify the ten Level 5 records and honest global counts. Terminal PNGs render actual committed synthetic demonstrations with source-commit footers; the capture helper reads each transcript from its immutable Git commit. The systems applications are not publicly deployed services.
+
+Production output measured 410.23 kB JavaScript (117.19 kB gzip), 32.53 kB CSS (7.78 kB gzip) and 1.92 kB HTML (0.77 kB gzip). These are build sizes, not performance benchmarks. Lighthouse was not rerun for this integration.
+
+Matching deployment and actual live-site verification are recorded after publication in the [consolidated systems batch report](https://github.com/davidkairu1999/project100-index/blob/main/docs/batch-041-050-report.md). Local checks do not by themselves establish deployment. The prior release sections below are historical evidence.
+
 ## Level 4 integration — 2 December 2026
 
 Projects 031–040 now record verified independent full-stack releases, exact final source commits and successful matching GitHub Actions runs. The catalog contains **40 Implemented, 60 Planned and 0 Completed** entries. Project 000 stays outside the original 100; personal review, walkthrough and independent-change flags remain false for the new batch.

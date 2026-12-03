@@ -90,3 +90,9 @@ npm run test:e2e
 ```
 
 Install the Playwright browser first if needed, as described in the README. Review both the changed data and its rendered presentation. Run a secret scan and inspect staged files before committing. Publish a normal commit to `main`; the validation workflow gates deployment. Verify the matching Actions run and the final HTTPS page. Use a normal revert commit if a published change needs to be rolled back.
+
+## Systems engineering terminal evidence
+
+Projects 041–050 use PNG renderings of actual synthetic `docs/demo.txt` transcripts from their verified public releases. These are terminal evidence, with no public service demo URLs. `scripts/capture-systems.mjs` requires the adjacent index checkout’s verified `docs/batch-041-050-releases.json` checkpoint, reads the transcript directly from its immutable Git commit, accepts explicit IDs, and refuses to overwrite existing captures. Run it with the project’s supported Node runtime and Playwright browser. The footer identifies the source commit and explicitly notes any workspace-path abbreviation; no invented terminal output is added.
+
+The systems catalog and browser tests check source links, actual PNG loading, pending personal-learning flags, keyboard expansion, responsive overflow and accessibility at 375, 768 and 1440 pixels. Set `PLAYWRIGHT_BASE_URL` to the deployed HTTPS site to run the same browser checks against the published portfolio.

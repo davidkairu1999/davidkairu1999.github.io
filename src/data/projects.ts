@@ -2149,6 +2149,525 @@ const progressUpdates: Record<string, ProjectUpdate> = {
     }
   },
 
+  "041": {
+    "description": "A bounded C17 foreground command interpreter with quotes, builtins, external processes, pipelines and exclusive output redirection. Published and tested; personal learning remains pending.",
+    "technologies": [
+      "C17",
+      "POSIX",
+      "fork/execvp",
+      "pipe/dup2",
+      "Make",
+      "Python unittest",
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer",
+      "LLVM coverage",
+      "GitHub Actions"
+    ],
+    "architecture": "A fixed-storage parser validates complete command lines before an executor opens redirections, builds pipes, launches children and collects every owned process. Parent builtins preserve directory state; pipeline builtins run in children.",
+    "challenges": [
+      "Closing every unused descriptor and reaping children after partial launch failures.",
+      "Handling foreground and idle interrupts without losing the next script command."
+    ],
+    "decisions": [
+      "Bound lines to 4096 bytes, pipelines to eight commands and arguments to 32 per command.",
+      "Use exclusive output creation to preserve existing paths; omit expansion, background jobs and append redirection."
+    ],
+    "testResults": [
+      "83 parser assertions, 51 executor fault assertions and 37 executable integration tests passed in normal, ASan and UBSan configurations.",
+      "LLVM coverage: 325/389 lines (83.55%) and 274/369 branch outcomes (74.25%). Child exec/_exit paths may not flush profiles; executable assertions test those behaviors separately.",
+      "Linux clean-checkout CI and the full local macOS clean-archive suite passed. Actual synthetic demonstration confirms pipelines and no-clobber preservation.",
+      "Final published commit 8c9c6bb4acdd71a786052bdbae215a54d4291ec9; matching successful GitHub Actions run 47021194803."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: bounded parsing, descriptor ownership and process exit statuses.",
+      "Pending personal walkthrough: trace pipeline creation, signal delivery and cleanup after a second fork failure.",
+      "Pending independent practice: explicitly opted-in append redirection with regular-file checks and focused tests."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/041-unix-shell",
+    "screenshots": [
+      {
+        "src": "/demos/project-041-terminal.png",
+        "alt": "Actual shell demonstration output showing a pipeline, exclusive redirection and preservation of an existing output file, rendered from the verified terminal transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+  "042": {
+    "description": "A bounded single-threaded arena allocator with first-fit selection, aligned blocks, splitting, coalescing, statistics and invariant validation. Published and tested; personal learning remains pending.",
+    "technologies": [
+      "C17",
+      "Arena allocation",
+      "Make",
+      "Python unittest",
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer",
+      "LLVM coverage",
+      "GitHub Actions"
+    ],
+    "architecture": "One bounded backing allocation contains aligned private block headers and payload spans. Checked offset traversal validates the arena; exact payload-pointer equality rejects invalid frees without dereferencing caller pointers.",
+    "challenges": [
+      "Preserving live allocations on exhaustion and rejecting foreign, interior and double frees.",
+      "Distinguishing requested payload from reserved capacity and proving conservation across splitting and coalescing."
+    ],
+    "decisions": [
+      "Limit backing storage to 1 MiB and perform no host allocations after initialization.",
+      "Use first fit and adjacent free-block coalescing; document single-threaded ownership and the limits of ASan inside a shared arena."
+    ],
+    "testResults": [
+      "14 C unit cases and eight executable integration tests passed; 2000 seeded model operations checked contents, alignment, nonoverlap and accounting. The C harness executed 760448 assertions.",
+      "Separate ASan and UBSan suites passed. LLVM coverage: 182/189 lines (96.30%) and 122/156 branch outcomes (78.21%).",
+      "Linux clean-checkout CI and the complete local macOS clean-archive suite passed. The actual terminal demo shows a fragmented request failing, then succeeding after coalescing.",
+      "Final published commit 0cabe23f03eb0b93163ea881457ef6839f4a049a; matching successful GitHub Actions run 47021216520."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: alignment, internal/external fragmentation and allocator ownership.",
+      "Pending personal walkthrough: trace a split, an invalid free and coalescing in both directions.",
+      "Pending independent practice: arena_realloc with preservation of existing allocations on failure."
+    ],
+    "status": "Implemented",
+    "repositoryUrl": "https://github.com/davidkairu1999/042-custom-memory-allocator",
+    "screenshots": [
+      {
+        "src": "/demos/project-042-terminal.png",
+        "alt": "Actual allocator demonstration output showing separated free blocks, a refused allocation, adjacent-block coalescing and full recovery, rendered from the verified terminal transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "043": {
+    "status": "Implemented",
+    "description": "An educational IPv4 loopback HTTP server with fixed pthread workers, a bounded connection queue, strict GET/HEAD framing, fixed routes and monotonic deadlines. Published and tested; personal learning remains pending.",
+    "technologies": [
+      "C17",
+      "POSIX sockets",
+      "pthreads",
+      "poll",
+      "Make",
+      "Python unittest",
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer",
+      "ThreadSanitizer",
+      "LLVM coverage",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/043-multithreaded-http-server",
+    "screenshots": [
+      {
+        "src": "/demos/project-043-terminal.png",
+        "alt": "Actual owned-loopback HTTP responses for GET, HEAD and a missing route, followed by graceful shutdown, rendered from the verified terminal transcript."
+      }
+    ],
+    "architecture": "A pure bounded parser feeds fixed responses. An acceptor transfers each socket to a mutex-protected FIFO queue; workers own and close dequeued sockets. Absolute monotonic deadlines start at acceptance and include queue time. A self-pipe wakes shutdown.",
+    "challenges": [
+      "Proving worker limits and queue saturation with synchronization gates rather than timing assumptions.",
+      "Handling fragmented input, partial sends, EINTR, unexpected framing and bounded shutdown without leaking sockets or threads."
+    ],
+    "decisions": [
+      "Bind only 127.0.0.1, require an explicit port, close every connection, and serve only root, health and synthetic JSON routes.",
+      "Use a restricted HTTP/1.1 subset, at most eight workers, 32 queued sockets and 4096 header bytes. Do not serve host files or claim production security."
+    ],
+    "testResults": [
+      "21 C cases and 17 executable integration tests passed, including 1000 deterministic malformed inputs and 20 gated pool stress repetitions.",
+      "Separate ASan, UBSan and full ThreadSanitizer suites passed on local macOS and in matching Linux CI.",
+      "LLVM coverage: 442/496 lines (89.11%) and 414/595 branch outcomes (69.58%). The complete clean macOS Git-archive suite passed.",
+      "Actual owned-loopback GET, HEAD, 404 and graceful-shutdown demonstration passed.",
+      "Final published commit 7f54e33a188b2105ae2baf4f8e65eac00e2ffbf1; matching successful GitHub Actions run 47023262060."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: socket framing, worker ownership and predicate-loop synchronization.",
+      "Pending personal walkthrough: trace a queued connection deadline through acceptance, service and graceful shutdown.",
+      "Pending independent practice: synchronized per-route request counts and latency metrics."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "044": {
+    "status": "Implemented",
+    "description": "A bounded local key-value store with SET, GET, DEL, EXISTS, TTL and STATS, collision handling, controlled resizing and optional expiry. Published and tested; personal learning remains pending.",
+    "technologies": [
+      "C17",
+      "Hash tables",
+      "FNV-1a",
+      "Monotonic clocks",
+      "Make",
+      "Python unittest",
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer",
+      "LLVM coverage",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/044-in-memory-key-value-store",
+    "screenshots": [
+      {
+        "src": "/demos/project-044-terminal.png",
+        "alt": "Actual key-value store output showing empty values, missing and expired keys, controlled synthetic time, deletion and memory statistics, rendered from the verified terminal transcript."
+      }
+    ],
+    "architecture": "Separate chaining owns copied keys and values in bounded entry allocations. Updates allocate a complete candidate and any new bucket array before changing links. An injected monotonic clock makes exact expiry boundaries deterministic.",
+    "challenges": [
+      "Preserving every live key and value when replacement or table-growth allocation fails.",
+      "Distinguishing empty values, first-observed expiry and missing keys while accounting for temporary peak memory."
+    ],
+    "decisions": [
+      "Bound keys to 64 bytes, values to 4096 bytes, entries to 256 and owned heap to 1 MiB including temporary allocations.",
+      "Use tab-separated commands to preserve empty values. Expired entries retain quota until observed or deleted; omit networking, persistence and LRU eviction."
+    ],
+    "testResults": [
+      "13 C cases and 16 executable integration tests passed; 2000 deterministic reference-model operations and 259028 recorded C assertions checked ownership, collisions, quotas and expiry.",
+      "Separate ASan and UBSan suites passed. LLVM coverage: 423/432 lines (97.92%) and 331/409 branch outcomes (80.93%).",
+      "Linux clean-checkout CI and the local macOS clean-archive suite passed. The actual synthetic-clock demonstration distinguishes expiry from later absence.",
+      "Final published commit 5cc59432d3727f48cb63f438f00411e22b71ca52; matching successful GitHub Actions run 47024722997."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: hash collisions, resizing, ownership and lazy expiration.",
+      "Pending personal walkthrough: trace a failed resize and an expiry exactly at its monotonic deadline.",
+      "Pending independent practice: bounded LRU eviction with defined TTL interaction."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "045": {
+    "status": "Implemented",
+    "description": "A bounded Python 3.12 utility that plans one-way synchronization and explicitly copies only missing files, preserving conflicts and existing content. Published and tested; personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "POSIX descriptors",
+      "SHA-256",
+      "pytest",
+      "Coverage.py",
+      "Ruff",
+      "pip-audit",
+      "GitHub Actions"
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/045-file-synchronization-utility",
+    "screenshots": [
+      {
+        "src": "/demos/project-045-terminal.png",
+        "alt": "Actual synchronization plan, missing-only copy and repeat plan with preserved conflicting content, rendered from the verified synthetic terminal transcript."
+      }
+    ],
+    "architecture": "Frozen plans capture bounded inventories, identities and streaming hashes. Descriptor-relative traversal rejects unsafe paths and collisions. Revalidated missing files pass through exclusive staging, independent hash verification and fsync before exclusive hard-link publication.",
+    "challenges": [
+      "Preserving existing files when sources change or publication, write and cleanup operations fail.",
+      "Rejecting root overlap, symlinks and Unicode/casefold filename collisions while bounding both source and projected destination trees."
+    ],
+    "decisions": [
+      "Require explicit apply confirmation; copy only missing content and preserve conflicts. Never overwrite or delete existing files.",
+      "Document single-operator rename/link race limits and partial-tree outcomes. Do not claim directory-entry crash durability or implement the reserved baseline manifest."
+    ],
+    "testResults": [
+      "Local Python 3.12.2: 56 passed and two explicit filesystem-capability skips from 58 collected. Linux Python 3.12 CI: all 58 passed.",
+      "Measured coverage including actual CLI subprocesses: 418/464 statements (90.09%) and 133/168 branches (79.17%).",
+      "Ruff lint/format, dependency consistency, source/wheel builds and fresh installed module/console verification passed. Audit of 39 pinned development dependencies reported zero known vulnerabilities. Runtime dependencies are empty.",
+      "Actual owned-tree demonstration copied a missing file, preserved a conflict and reported a repeat no-op. C sanitizers do not apply to this pure Python implementation.",
+      "Final published commit 8bad0a7cbba40c2e305a68836996af3b081261e1; matching successful GitHub Actions run 47027952267."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: descriptor ownership, streaming hashes and filesystem publication boundaries.",
+      "Pending personal walkthrough: trace a changed source, an exclusive publication race and cleanup after a reported failure.",
+      "Pending independent practice: an opt-in three-way baseline manifest that preserves conflicts."
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "046": {
+    "status": "Implemented",
+    "description": "A bounded C17 simulator for FCFS, nonpreemptive SJF and Round Robin, with chronological Gantt intervals, exact job metrics, idle time and CPU utilization. Published and tested; personal learning remains pending.",
+    "technologies": [
+      "C17",
+      "Scheduling algorithms",
+      "Event-driven simulation",
+      "Make",
+      "Python unittest",
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer",
+      "LLVM coverage",
+      "GitHub Actions"
+    ],
+    "architecture": "Immutable workload records feed event-driven selection. FCFS/SJF scan ready jobs; Round Robin uses stable arrival order and a fixed FIFO ring. A single bounded result allocation is published only after complete validation and successful simulation.",
+    "challenges": [
+      "Defining exact arrival, tie and Round Robin requeue ordering so schedules remain deterministic.",
+      "Checking time, allocation and interval arithmetic while preserving caller state after overflow, limits or allocation failure."
+    ],
+    "decisions": [
+      "Start simulated time at zero and record idle intervals; report metrics in input order. Use arrival/input ties and enqueue arrivals through the slice endpoint before requeueing the current job.",
+      "Bound jobs to 64 and Gantt intervals to 100000. Reject malformed manifests immediately; simulate one CPU with no I/O or context-switch cost, and leave SRTF unimplemented."
+    ],
+    "testResults": [
+      "10 C cases, 364234 assertions and 17 executable tests passed, including 600 seeded comparisons against an independent tick-based reference.",
+      "Separate ASan and UBSan suites passed. LLVM measured 358/364 source lines (98.35%) and 300/342 branch outcomes (87.72%).",
+      "The full clean macOS Git-archive suite passed. Tests verify 64-job queue wraparound, exact event limits, integer overflow, failure preservation and early rejection of an oversized open stdin pipe.",
+      "Final published commit 6d021ff4a7156f1e8ddd5e777ffb8f885b2d747c; matching successful GitHub Actions run 47029236014."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: scheduling ties, event-driven time, response, waiting and turnaround.",
+      "Pending personal walkthrough: trace an arrival at a quantum boundary and compare all three hand-calculated schedules.",
+      "Pending independent practice: preemptive Shortest Remaining Time First with deterministic ties."
+    ],
+    "screenshots": [
+      {
+        "src": "/demos/project-046-terminal.png",
+        "alt": "Actual FCFS, SJF and Round Robin Gantt intervals with per-job metrics, averages and CPU utilization, rendered from the verified synthetic terminal transcript."
+      }
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/046-cpu-scheduling-simulator",
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "047": {
+    "status": "Implemented",
+    "description": "An in-memory C17 filesystem simulator with directories, virtual files, stable IDs, bounded content and Unix-inspired path operations. Published and tested; personal learning remains pending.",
+    "technologies": [
+      "C17",
+      "Tree data structures",
+      "Virtual path resolution",
+      "Make",
+      "Python unittest",
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer",
+      "Clang static analysis",
+      "LLVM coverage",
+      "GitHub Actions"
+    ],
+    "architecture": "Owned nodes form parent/child/sibling trees with a protected root and current directory. Component-by-component resolution handles dot and dot-dot. Creation prepares detached nodes; writes copy replacement buffers before changing existing state. Bounded traversal checks structural and accounting invariants.",
+    "challenges": [
+      "Preserving content, node counts and identifiers when allocation or quota checks fail.",
+      "Resolving relative paths without treating files as directories, while protecting the current directory and its ancestors from deletion."
+    ],
+    "decisions": [
+      "Limit the tree to 128 nodes and depth 16, names to 63 bytes, paths to 1024 bytes, each file to 4 KiB and live content to 64 KiB.",
+      "Keep all path operations inside the simulated tree. Use deterministic lexical listings and stable metadata; omit mounting, host-file operations, persistence and image import/export."
+    ],
+    "testResults": [
+      "12 C cases with 343406 assertions, 2000 seeded model operations and 16 actual CLI tests passed, including host-filesystem preservation and allocation rollback.",
+      "Separate ASan and UBSan suites passed. LLVM measured 443/450 source lines (98.44%) and 402/544 branch outcomes (73.90%).",
+      "Clang static analysis exited successfully with zero diagnostics. Tests cover borrowed-slice replacement, exact maximum path length, unchanged short output buffers and immediate oversized-input rejection.",
+      "Linux clean-checkout CI and the complete clean macOS Git-archive suite passed. The actual virtual-tree demo ends with one root node, zero content bytes and valid invariants.",
+      "Final published commit 2f7b3c8e7a7e25f966078f6d06486529b072a97d; matching successful GitHub Actions run 47030896103."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: tree ownership, stable identity, component resolution and transactional replacement.",
+      "Pending personal walkthrough: trace a failed allocation, a protected ancestor deletion and a path that attempts to traverse through a virtual file.",
+      "Pending independent practice: validated versioned image export/import with exclusive creation and transactional import."
+    ],
+    "screenshots": [
+      {
+        "src": "/demos/project-047-terminal.png",
+        "alt": "Actual virtual directory and file commands, content output, metadata, lexical listing and final invariant check, rendered from the verified terminal transcript."
+      }
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/047-virtual-file-system",
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "048": {
+    "status": "Implemented",
+    "description": "A bounded pthread scheduler for allowlisted synthetic jobs, with priority/FIFO queue selection, lifecycle states, deterministic final reports and graceful draining. Published and tested; personal learning remains pending.",
+    "technologies": [
+      "C17",
+      "pthreads",
+      "Mutexes and condition variables",
+      "Make",
+      "Python unittest",
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer",
+      "ThreadSanitizer",
+      "Clang static analysis",
+      "LLVM coverage",
+      "GitHub Actions"
+    ],
+    "architecture": "One mutex protects copied job records, the ready queue and state transitions. Workers select queued jobs by priority and submission order, assign dispatch ordinals under lock, run allowlisted operations outside the lock and publish terminal results. Finish closes admission, drains accepted work and joins owned threads.",
+    "challenges": [
+      "Verifying worker limits and exactly-once processing with synchronized gates while completion timing varies.",
+      "Preserving thread ownership after partial startup or a failed join, and retrying cleanup without freeing live shared state."
+    ],
+    "decisions": [
+      "Bound workers to eight, queue capacity and lifetime accepted jobs to 256, and each synthetic SUM/XOR workload to one million iterations. FAIL is an explicit testable job outcome.",
+      "Prevalidate and preload CLI manifests before starting workers; report rows in input order. Use a single lifecycle owner and require callers to protect handle lifetime. Leave queued cancellation unimplemented."
+    ],
+    "testResults": [
+      "12 C cases, 19586 assertions, 30 gated stress repetitions and 17 executable tests passed, including concurrent producers, snapshots, queue saturation and join-failure retries.",
+      "Separate ASan, UBSan and full ThreadSanitizer suites passed on local macOS and in matching Linux CI. Clang static analysis completed with zero diagnostics after stream ownership was made explicit.",
+      "LLVM measured 359/379 source lines (94.72%) and 345/396 branch outcomes (87.12%).",
+      "Actual demonstration reports three successful synthetic jobs and one deliberately failed job in input order, with dispatch ordinals proving priority and FIFO selection.",
+      "The complete clean macOS Git-archive suite passed, including full ThreadSanitizer verification.",
+      "Final published commit 7dc99e20a8af46b567650ed4a9074e35315b406f; matching successful GitHub Actions run 47032801592."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: condition-variable predicates, admission ordering and worker ownership.",
+      "Pending personal walkthrough: trace saturation, graceful drain and a failed join followed by a successful cleanup retry.",
+      "Pending independent practice: synchronized cancellation of queued jobs while leaving running jobs unaffected."
+    ],
+    "screenshots": [
+      {
+        "src": "/demos/project-048-terminal.png",
+        "alt": "Actual concurrent scheduler output showing input-order job results, priority/FIFO dispatch ordinals and an explicitly failed synthetic job, rendered from the verified terminal transcript."
+      }
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/048-concurrent-job-scheduler",
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "049": {
+    "status": "Implemented",
+    "description": "A bounded offline C17 inspector for generated classic PCAP fixtures, with explicit endian decoding and Ethernet/IPv4/TCP/UDP metadata classification. Published and tested; personal learning remains pending.",
+    "technologies": [
+      "C17",
+      "Binary framing",
+      "PCAP",
+      "Ethernet II",
+      "IPv4",
+      "TCP/UDP metadata",
+      "Make",
+      "Python unittest",
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer",
+      "Clang static analysis",
+      "LLVM coverage",
+      "GitHub Actions"
+    ],
+    "architecture": "An owned regular-file loader reads one bounded immutable buffer. An allocation-free first pass validates the entire PCAP container before any callback; a second pass decodes safe header metadata and assigns each record to exactly one of six classes. Original lengths constrain declarations; captured bytes alone authorize reads.",
+    "challenges": [
+      "Keeping malformed framing distinct from packet-level truncation and unsupported protocols without reading beyond captured bytes.",
+      "Suppressing all partial output for late container errors, and releasing buffers/descriptors after injected loader failures."
+    ],
+    "decisions": [
+      "Support classic PCAP 2.4 in four endian/timestamp variants with exact Ethernet link word 1; cap input at 16 MiB, records at 4096 and captured bytes at 65535 per record.",
+      "Report metadata only. Stop transport decoding for fragments or truncated IPv4 datagrams, and leave checksum validation, reassembly and IPv6 decoding outside this MVP."
+    ],
+    "testResults": [
+      "13 C cases with 58501 assertions and 17 executable tests passed, including 3000 container mutations, 3000 raw packet decodes, every-prefix tests, exact quota cases and 24 CLI mutations.",
+      "Separate ASan and UBSan suites passed; Clang static analysis reported zero diagnostics. LLVM measured 392/397 lines (98.74%) and 210/224 branch outcomes (93.75%).",
+      "Actual synthetic demonstration reports TCP, UDP, fragment, unsupported, truncated and malformed records without payload output. Inspector exit 1 for its intentionally negative records is explicitly verified by the demo driver.",
+      "Linux clean-checkout CI and the full clean macOS Git-archive suite passed. TSan is inapplicable to this single-threaded program; no C dependency audit is claimed.",
+      "Final published commit 5ca32e49985b5a10fec2888fb8bd9e60f8e4ef59; matching successful GitHub Actions run 47034781004."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: byte order, nested binary framing and captured-versus-original length bounds.",
+      "Pending personal walkthrough: trace a late container error, a truncated IPv4 packet and a fragment that stops transport decoding.",
+      "Pending independent practice: bounded IPv6 fixed-header decoding with explicit unsupported-extension-header behavior."
+    ],
+    "screenshots": [
+      {
+        "src": "/demos/project-049-terminal.png",
+        "alt": "Actual offline inspection of generated PCAP records showing six exclusive metadata classifications and aggregate counts, rendered from the verified terminal transcript."
+      }
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/049-network-protocol-inspector",
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "050": {
+    "status": "Implemented",
+    "description": "A bounded C17 persistent key-value engine with an append-only binary log, tombstones, full-history replay and explicit fsync acknowledgment. Published and tested; personal learning remains pending.",
+    "technologies": [
+      "C17",
+      "POSIX file I/O",
+      "Advisory flock",
+      "Append-only log",
+      "CRC32",
+      "Make",
+      "Python unittest",
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer",
+      "Clang static analysis",
+      "LLVM coverage",
+      "GitHub Actions"
+    ],
+    "architecture": "A versioned 32-byte header precedes explicitly little-endian records with bounded lengths, consecutive sequence numbers and CRC32. Complete replay rebuilds a fixed-capacity key index on open and before every mutation. Prepared frames append under a lifetime exclusive advisory lock; the in-memory state advances only after file fsync succeeds.",
+    "challenges": [
+      "Preserving corrupt or incomplete history while rejecting mutations, including corruption in superseded or deleted records.",
+      "Distinguishing durable acknowledgment, uncertain write outcomes and failed output without claiming rollback or hardware power-loss proof."
+    ],
+    "decisions": [
+      "Cap keys at 64 bytes, values at 1024 bytes, live keys at 256, history at 4096 records and files at 4 MiB; use bounded linear indexing and full replay for readable invariants.",
+      "Initialize exclusively and require file plus parent-directory fsync. Any uncertain append poisons all operations until close/reopen and full validation; never truncate or repair evidence.",
+      "Use CRC32 for accidental corruption detection, with checksum-excluded history fingerprinting. Require stable owned local paths and cooperating processes; compaction remains an independent challenge."
+    ],
+    "testResults": [
+      "13 C cases with 26144 local assertions, 300 model operations and 17 executable tests passed; a separate 60-step CLI model verifies process-restart replay.",
+      "Separate ASan and UBSan suites passed; Clang static analysis reported zero diagnostics. LLVM measured 425/433 lines (98.15%) and 456/506 branch outcomes (90.12%).",
+      "Fault injection covers short I/O, EINTR, partial append, failed file/parent fsync, allocation/open/read/lock/close errors and poisoned handles. Output failure tests verify that a synchronized PUT remains committed.",
+      "Strict clean macOS archive checks and Linux CI passed, including actual mandatory directory fsync. Tests do not prove physical power-loss durability. TSan and a third-party C vulnerability audit are inapplicable.",
+      "Final published commit 778e87ba050fe1ecd7d2843469c276f1acf355a5; matching successful GitHub Actions run 47036936829."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: binary log framing, tombstones, replay, checksums and the difference between file and directory synchronization.",
+      "Pending personal walkthrough: trace a partial append, failed fsync, poisoned handle and complete unacknowledged record on reopen.",
+      "Pending independent practice: offline compaction into an exclusively created new database while preserving the original on every failure."
+    ],
+    "screenshots": [
+      {
+        "src": "/demos/project-050-terminal.png",
+        "alt": "Actual storage-engine commands demonstrating exclusive initialization, updates, an empty value, replayed reads, a tombstone and final append-only history statistics, rendered from the verified terminal transcript."
+      }
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/050-embedded-storage-engine",
+    "evidence": {
+      "verifiedAt": "2026-12-02",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {
