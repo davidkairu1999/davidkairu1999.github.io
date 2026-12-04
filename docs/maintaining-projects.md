@@ -104,3 +104,7 @@ Projects 051–060 use a separate `scripts/capture-cloud.mjs` helper. It reads e
 Level 6 catalog and browser checks cover source links, loaded transcript images, pending learning, keyboard interaction, responsive layout and configured accessibility rules. The same browser suite runs against `PLAYWRIGHT_BASE_URL=https://davidkairu1999.github.io` after deployment. Existing batch captures and their immutable evidence remain unchanged.
 
 Project 060 also includes an actual desktop portal capture. Copy `docs/portal-preview.png` byte-for-byte from its verified immutable release into `public/demos/project-060-portal.png`; retain the source repository’s capture provenance and verify the SHA-256 when publishing. This complements the terminal transcript and is not a public portal deployment.
+
+## Data engineering terminal evidence
+
+Projects 061–070 use `scripts/capture-data.mjs`, reading actual `docs/demo.txt` from each PASS release commit in `batch-061-070-releases.json`. Use `--checkpoint path` for a reviewed candidate during integration. Captures preserve runtime provenance: broker integration is isolated Linux CI evidence, while native local tests are labeled separately. These applications do not have public service demo URLs. Level 7 catalog and browser checks cover actual image loading, verified source links, pending learning, keyboard operation, responsive widths and configured accessibility rules.
