@@ -12,7 +12,7 @@ A personal engineering portfolio and an honest, searchable record of the Project
 - Responsive navigation, keyboard support, visible focus states and reduced-motion support.
 - Static metadata, original SVG artwork and a GitHub Actions → GitHub Pages deployment.
 
-Project 000 is the portfolio itself and is excluded from curriculum progress. Project 021 is a separate implemented application. As of 2 December 2026, the catalog records **50 Implemented, 50 Planned and 0 Completed** projects. Projects 031–040 include verified full-stack source, actual local application screenshots and reproducible startup instructions. Projects 041–050 add verified systems applications, actual terminal captures and reproducible C/Python verification. Personal documentation review, walkthroughs and independent changes remain pending.
+Project 000 is the portfolio itself and is excluded from curriculum progress. Project 021 is a separate implemented application. As of 3 December 2026, the catalog records **60 Implemented, 40 Planned and 0 Completed** projects. Projects 031–040 include verified full-stack source, actual local application screenshots and reproducible startup instructions. Projects 041–050 add verified systems applications, actual terminal captures and reproducible C/Python verification. Projects 051–060 add verified Cloud and DevOps laboratories, real isolated CI infrastructure evidence, offline cost reporting and a working developer portal. Personal documentation review, walkthroughs and independent changes remain pending.
 
 ## Stack
 
@@ -54,7 +54,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright browser installation is a one-time setup per browser version. On a Linux machine that lacks browser system libraries, use `npx playwright install --with-deps chromium` with appropriate system permissions. The e2e suite requires a built `dist/`; its configuration starts the preview server.
+Playwright browser installation is a one-time setup per browser version. Linux requires the browser's system libraries to be present; the workflow uses the Ubuntu 24.04 hosted runner and downloads Chromium without elevated system-package installation. The e2e suite requires a built `dist/`; its configuration starts the preview server.
 
 ## Structure and content
 
