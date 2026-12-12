@@ -3742,6 +3742,607 @@ const progressUpdates: Record<string, ProjectUpdate> = {
     }
   },
 
+  "071": {
+    "status": "Implemented",
+    "description": "A trained logistic-regression API for fictional delivery outcomes, with strict requests, safe numeric model artifacts, frozen splits and measured held-out evaluation. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "NumPy",
+      "scikit-learn",
+      "FastAPI",
+      "Pydantic",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Deterministic fictional deliveries are stratified into train/validation/test splits. A train-only StandardScaler and logistic regressor export validated JSON coefficients and scaling parameters. A loopback FastAPI service serves named-feature predictions and artifact provenance.",
+    "challenges": [
+      "Preventing preprocessing and baseline leakage across held-out splits.",
+      "Maintaining named-feature order and numeric equivalence after safe artifact export.",
+      "Bounding malformed HTTP and model input while exercising a real installed server."
+    ],
+    "decisions": [
+      "Fix model hyperparameters and threshold before evaluation; reserve calibration and validation-only threshold selection for independent practice.",
+      "Export bounded numeric JSON with explicit schema, feature ordering, provenance and integrity checksum instead of loading pickle.",
+      "Use real loopback subprocess requests and verify process/listener cleanup in addition to deterministic API tests."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: follow dataset generation, split manifests and train-only preprocessing.",
+      "Pending personal walkthrough: trace named API features through scaling and sigmoid inference.",
+      "Pending independent practice: add calibration and validation-only threshold selection."
+    ],
+    "testResults": [
+      "Linux CI: 81 passed, 0 skipped, 0 failures and 0 errors; Python 3.12.16. Statements 350/370 (94.59%); branches 71/86 (82.56%).",
+      "Dependency audit: 60 distributions and 0 known findings at the recorded audit. Full findings remain in the audit receipt.",
+      "Packaging receipt: PASS; installed-wheel demo True; isolated environment removed True.",
+      "Final published commit 3b547a59aa98805b65437bc4e76e499c521ebe86; matching successful GitHub Actions run 49001479773.",
+      "Real logistic-regression training: 900 train / 300 validation / 300 test records; all preprocessing and majority selection use training rows only.",
+      "Frozen synthetic test: accuracy 221/300 (73.67%), precision 119/162, recall 119/155, F1 238/317; majority baseline 155/300 (51.67%); all 79 errors retained.",
+      "Safe numeric artifact matched scikit-learn on 1,500 records within 2.22e-16; installed-wheel real loopback HTTP and process/scratch cleanup passed.",
+      "Limitations: Synthetic outcomes only; results do not establish performance on actual delivery records. An unkeyed checksum detects corruption but does not authenticate an artifact publisher. Small local educational service; no production throughput or distributed serving claim. Current pinned scikit-learn emits a C-parameter deprecation warning; current reference equivalence is verified."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/071-machine-learning-prediction-api",
+    "screenshots": [
+      {
+        "src": "/demos/project-071-terminal.png",
+        "alt": "Actual synthetic Machine Learning Prediction API demonstration from its verified release; model/runtime and evaluation scope stated in the transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-12",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "072": {
+    "status": "Implemented",
+    "description": "A bounded Python/NumPy item-item recommendation CLI with binary cosine similarities, minimum user support, unseen-item filtering, popularity fallback and frozen chronological evaluation. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "NumPy 2.5.5",
+      "Item-item collaborative filtering",
+      "Cosine similarity",
+      "JSON",
+      "SHA-256",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Validated synthetic histories are deduplicated to first user-item observations and split per user before a binary interaction matrix produces support counts, item cosine similarities and popularity. Exact deterministic ranking filters the training seen-set and exposes score contributions; fixed held-out cases compare collaborative results against a training-only popularity baseline.",
+    "challenges": [
+      "Preventing held-out interactions from affecting similarities, support, popularity or seen-item exclusions.",
+      "Defining repeat-event and timestamp-tie semantics while retaining deterministic ranking and auditable score contributions.",
+      "Retaining synthetic topic-switch failures and separating measured model quality from protocol/software correctness and production claims."
+    ],
+    "decisions": [
+      "Use exact dense NumPy computation with explicit limits of 500 items, 2,000 users and 20,000 events for an auditable educational model.",
+      "Keep the earliest user-item event, hold out the last distinct event for eligible histories, and fit both recommenders only on training interactions.",
+      "Use minimum co-support 2 and fixed top-K 3; fall back to popularity only when no positive personalized candidate exists.",
+      "Expose the frozen 36-case benchmark, full rankings, denominators, misses and data/model fingerprints; leave content-based hybrid ranking unimplemented."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: binary interaction matrices, cosine similarity, minimum support and explicit data contracts.",
+      "Pending personal walkthrough: trace earliest-event deduplication, per-user holdout, leakage prevention, ranking explanations and metric denominators.",
+      "Pending independent practice: add and evaluate content-based hybrid recommendations against the frozen baseline."
+    ],
+    "testResults": [
+      "Linux CI: 71 passed, 0 skipped, 0 failures and 0 errors; Python 3.12.16. Statements 284/285 (99.65%); branches 95/98 (96.94%).",
+      "Dependency audit: 40 distributions and 0 known findings at the recorded audit. Full findings remain in the audit receipt.",
+      "Packaging receipt: PASS; installed-wheel demo True; isolated environment removed True.",
+      "Final published commit 8ba8e23d1591532f2bb70eaa971833a867ba1b1e; matching successful GitHub Actions run 49002701937.",
+      "Actual empirical model: NumPy binary item-item cosine; fixed support 2 and K 3; no external pretrained weights.",
+      "Frozen benchmark: 38 fictional users / 18 items / 146 interactions; 110 training / 36 held-out, 2 short-history users excluded from the metric denominator.",
+      "Collaborative 27/36 hits, HR/recall@3=0.75, NDCG@3=0.596220730654774; popularity 12/36 hits, HR/recall@3=0.3333333333333333, NDCG@3=0.2337918965277834.",
+      "All 36 case rankings and all 9 collaborative / 24 popularity misses retained; local JSON round trip and temporary-file cleanup verified.",
+      "Limitations: The synthetic cyclic topic patterns favor collaborative filtering and do not establish real-world relevance or engagement. Per-user holdout is not a global event-time cutoff; another user’s training data can be later than a given target timestamp. Cold users receive generic popularity; unsupported items cannot be recommended, and cold-user quality is outside the 36 warm-history case denominator. Dense exact computation is bounded and has no production-scale, latency or throughput claim. Scores are uncalibrated ranking sums."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/072-recommendation-engine",
+    "screenshots": [
+      {
+        "src": "/demos/project-072-terminal.png",
+        "alt": "Actual synthetic Recommendation Engine demonstration from its verified release; model/runtime and evaluation scope stated in the transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-12",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "073": {
+    "status": "Implemented",
+    "description": "An independent local semantic-search CLI with verified MiniLM ONNX embeddings, stable source chunks, normalized exact cosine retrieval, model-compatible persistent indexes and frozen relevance evaluation against a keyword baseline. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "NumPy 2.5.5",
+      "ONNX Runtime 1.32.0",
+      "Tokenizers 0.23.3",
+      "all-MiniLM-L6-v2",
+      "Cosine similarity",
+      "SHA-256",
+      "JSON",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Bounded synthetic documents become deterministic offset-addressed chunks and genuine 384-dimensional MiniLM embeddings. Normalized vectors and strict model/chunk metadata are persisted as checksummed numeric JSON. Queries use the same verified encoder for exact NumPy cosine ranking; independently frozen document-level labels compare semantic retrieval against token-overlap search.",
+    "challenges": [
+      "Keeping pretrained artifact identity, tokenizer, pooling and index vector dimensions compatible across persistence and reload.",
+      "Separating deterministic vector/ranking tests from actual ONNX inference and independently labeled relevance evaluation.",
+      "Preserving all lower-ranked cases and distinguishing Recall@3 misses from contributions to full-ranking MRR."
+    ],
+    "decisions": [
+      "Pin immutable upstream ONNX/tokenizer artifacts and verify exact size/SHA-256; perform explicit downloads only, without remote custom code.",
+      "Use attention-mask mean pooling and L2 normalization with a small CPU encoder, bounded input and single-thread ONNX execution.",
+      "Use exact NumPy search and bounded numeric JSON indexes with source offsets and stable tie-breaking instead of an external vector database.",
+      "Freeze 12 synthetic documents and 15 independently authored queries before inference; report both semantic and lexical results without tuning labels to model output."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: sentence embeddings, attention-mask pooling, L2 normalization, index provenance and exact cosine retrieval.",
+      "Pending personal walkthrough: trace artifact verification, chunk offsets, persistence compatibility, lexical comparison and Recall@3/full-MRR denominators.",
+      "Pending independent practice: add documented lexical/semantic rank fusion and compare it against the unchanged frozen queries."
+    ],
+    "testResults": [
+      "Linux CI: 102 passed, 0 skipped, 0 failures and 0 errors; Python 3.12.16. Statements 491/535 (91.78%); branches 179/202 (88.61%).",
+      "Dependency audit: 55 distributions and 0 known findings at the recorded audit. Full findings remain in the audit receipt.",
+      "Packaging receipt: PASS; installed-wheel demo True; isolated environment removed True.",
+      "Final published commit f226ea66d6f4523599c3b253260355263d5f9b4d; matching successful GitHub Actions run 49003834551.",
+      "Real pinned all-MiniLM-L6-v2 ONNX/tokenizer inference: 12 documents/chunks, 384 dimensions, 15 frozen queries, CPUExecutionProvider with one intra/inter-op thread.",
+      "Semantic Recall@3 = 15/15 (1.0), full MRR = 0.9222222222222223; keyword Recall@3 = 14/15 (0.9333333333333333), MRR = 0.9111111111111111.",
+      "Both scorers rank 13 targets first; keyword wins the explicit backoff query. All 15 cases and the keyword query-01 cutoff failure are retained; no labels/settings changed after inference.",
+      "Actual 103,435-byte index reload produced identical rankings; owned temporary index removed, no child process started, verified model cache retained.",
+      "Limitations: The selected English technical corpus is small and synthetic; the measured aggregate advantage does not establish broad-domain or production relevance. Both methods rank 13/15 gold documents first; MiniLM ranks the explicit backoff query below the keyword baseline and confuses rollback with database restoration at rank one. Tokenization truncates at 256 tokens; character chunks can lose semantic boundaries, and cosine scores are not calibrated confidence. Exact in-memory search and numeric JSON persistence are bounded educational choices, not production scale or throughput claims. Index checksums detect corruption rather than authenticate a writer. Unanswerable-query abstention, multilingual inputs, scanned documents and hybrid rank fusion are not evaluated or implemented."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/073-semantic-search-engine",
+    "screenshots": [
+      {
+        "src": "/demos/project-073-terminal.png",
+        "alt": "Actual synthetic Semantic Search Engine demonstration from its verified release; model/runtime and evaluation scope stated in the transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-12",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "074": {
+    "status": "Implemented",
+    "description": "A local Python PDF/plaintext invoice extraction CLI with typed fields, page/text provenance, exact integer-cent reconciliation, human-review outcomes and explicit document rejection. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "pypdf 7.3.1",
+      "ReportLab 5.1.3",
+      "Structured JSON",
+      "Integer-cent arithmetic",
+      "Multiprocessing",
+      "SHA-256",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Bounded local file snapshots enter an owned spawned extraction worker with configured pypdf decoder/work limits and a parent result deadline. Page-aware text then passes through an anchored invoice grammar, typed field validation, retained candidates and exact-cent reconciliation. Independent literal fixtures drive field/record/rejection scoring and before/after source fingerprint checks.",
+    "challenges": [
+      "Preserving page/text evidence while distinguishing unreadable inputs from readable documents with missing, ambiguous or invalid fields.",
+      "Reconciling printed line and document totals without inventing missing values or changing source facts.",
+      "Bounding real PDF parsing and cleaning up owned processes while accurately limiting security/resource claims.",
+      "Keeping the provenance grader aligned with independent fixture metadata; retaining the initial scoring defect and corrected evidence without altering extraction outputs or labels."
+    ],
+    "decisions": [
+      "Use deterministic parsing of an explicit born-digital/plaintext invoice grammar; no pretrained model, LLM, remote service or OCR.",
+      "Represent money as integer cents, retain raw supporting text/candidates, and require review for duplicate or invalid fields and total mismatches.",
+      "Use pypdf decoder limits, file/page/text/item bounds and a spawned worker deadline with cleanup, without claiming an OS sandbox.",
+      "Author literal fixture pages and expected records independently; report field-label, exact-record, status and rejection metrics with separate denominators."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: PDF text extraction versus OCR, typed invoice grammar, exact-cent arithmetic, provenance and review semantics.",
+      "Pending personal walkthrough: trace parsing limits, spawned-worker cleanup, missing/duplicate handling, reconciliation and independent evaluation denominators.",
+      "Pending independent practice: add local OCR for generated scans and compare extraction/review outcomes against the preserved born-digital baseline."
+    ],
+    "testResults": [
+      "Linux CI: 65 passed, 0 skipped, 0 failures and 0 errors; Python 3.12.16. Statements 411/457 (89.93%); branches 135/162 (83.33%).",
+      "Dependency audit: 45 distributions and 0 known findings at the recorded audit. Full findings remain in the audit receipt.",
+      "Packaging receipt: PASS; installed-wheel demo True; isolated environment removed True.",
+      "Final published commit e0fefbe77a8d928b7527df044e80d60bcae27294; matching successful GitHub Actions run 49005280137.",
+      "Actual pypdf extraction and deterministic invoice parsing: 15 independent synthetic cases, with 4 valid, 5 review and 6 rejected outcomes. No pretrained model or OCR.",
+      "Field-label agreement 125/125 (122 present values plus 3 expected nulls); exact-record/status agreement 15/15; rejection TP=6, TN=9, FP=0, FN=0.",
+      "All 15 source SHA-256/mtime pairs preserved; worker and temporary-fixture cleanup verified. Four representative rendered pages visually inspected.",
+      "Original provenance-scoring defect retained and explained; corrected lookup changed grading, not extracted statuses, field/item values or frozen labels.",
+      "Limitations: The rigid supported layout and 15 generated cases do not estimate arbitrary-vendor, multilingual, handwriting or production invoice accuracy. Three of the 125 field labels intentionally expect null; 15/15 record agreement includes correct review and rejection outcomes, not 15 accepted invoices. The five-second setting covers the worker-result wait; file I/O, startup and cleanup add time, and limits do not guarantee safety for every hostile PDF. No OCR is implemented; encrypted, image-only and unsupported inputs are rejected and missing fields are not guessed. Initial exact-record grading was affected by missing fixture-page metadata; corrected and initial receipts are both retained, with extraction outputs unchanged."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/074-document-intelligence-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-074-terminal.png",
+        "alt": "Actual synthetic Document Intelligence Platform demonstration from its verified release; model/runtime and evaluation scope stated in the transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-12",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "075": {
+    "status": "Implemented",
+    "description": "An independent local RAG CLI with real MiniLM embeddings, bounded retrieved context, quantized Qwen generation and checked source citations/verbatim quotes. Frozen synthetic cases measure retrieval and fixed gold fact/rubric match separately from software quality. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "NumPy",
+      "ONNX Runtime 1.32.0",
+      "Hugging Face tokenizers 0.23.3",
+      "MiniLM sentence embeddings",
+      "Qwen2.5-0.5B-Instruct Q4_K_M",
+      "Ollama 0.40.19",
+      "Pydantic",
+      "JSON Schema",
+      "HTTPX",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Synthetic documents become stable overlapping chunks and verified local MiniLM embeddings in a validated numeric JSON vector index. Cosine retrieval feeds a bounded UTF-8 context and frozen prompt to an owned local Qwen runtime. Structured-output citation ID constraints and independent existence/verbatim-span validation distinguish answered, abstained and rejected outcomes. A separate independently authored frozen benchmark retains raw model responses and objective rubric results.",
+    "challenges": [
+      "Separating genuine embedding and generation behavior from deterministic software failure-path fixtures.",
+      "Maintaining quote provenance over the actual truncated context while avoiding claims that citations establish semantic correctness.",
+      "Bounding local model resources and tracking owned runtime identity/cleanup without controlling unrelated servers.",
+      "Freezing independently authored data and evaluation rules before results, and retaining rubric limitations and all failed cases."
+    ],
+    "decisions": [
+      "Use independent direct Python components, a numeric JSON index and small local pretrained models; no paid API or external vector database.",
+      "Use candidate-ID schema constraints followed by separate citation/quote validation; the model still generates answer and quote text.",
+      "Select the prompt on two development cases only; keep ten held-out cases and all fact/evidence labels unchanged.",
+      "Report fixed gold fact/rubric match, retrieval recall, citation validity, evidence overlap, abstention behavior and latency separately.",
+      "Keep reranking reserved for the learner rather than implementing the independent challenge."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: embeddings, retrieval, bounded context, generation, citation provenance and the limits of factual phrase grading.",
+      "Pending personal walkthrough: trace a question through stable chunks, vector scores, prompt/context limits, generated JSON and independent citation/quote checks.",
+      "Pending independent practice: add reranking and measure retrieval and answer-quality changes against the unchanged frozen baseline."
+    ],
+    "testResults": [
+      "Linux CI: 170 passed, 0 skipped, 0 failures and 0 errors; Python 3.12.16. Statements 933/1137 (82.06%); branches 305/410 (74.39%).",
+      "Dependency audit: 67 distributions and 0 known findings at the recorded audit. Full findings remain in the audit receipt.",
+      "Packaging receipt: PASS; installed-wheel demo True; isolated environment removed True.",
+      "Final published commit 2117f938e59154e0cebd05e152349b94eca149f7; matching successful GitHub Actions run 49007561078.",
+      "Genuine local MiniLM ONNX retrieval and Qwen2.5-0.5B Q4_K_M generation through verified Ollama 0.40.19; frozen ten-case synthetic benchmark.",
+      "Document-link Recall@3 9/9; fixed gold fact/rubric match 5/10; citation/quote provenance 8/10; explicit required abstention 0/3. These are separate measurements, not general semantic correctness.",
+      "All five failed cases, three development attempts, exact prompts/schemas and raw responses retained. Two bad quotes rejected; valid quotes still accompanied unsupported and conflicting answers.",
+      "Ten sequential request samples: mean 3.200086 seconds, max 3.697220 seconds; setup/teardown excluded. Owned evaluation runtime/process/listener cleanup observed.",
+      "Independent Linux CI run: 4/10 fact/rubric matches, 7/10 citation-valid proposals, 9/9 document links and 0/3 explicit abstentions; all six failures retained, including an additional bad quote on eval-10.",
+      "Limitations: Actual first held-out run matched 5/10 gold fact/abstention rubrics and made 0/3 required explicit abstentions; this implementation does not establish reliable abstention or production-ready factual answering. Ten held-out synthetic cases do not establish general-domain accuracy, production throughput or prompt-injection resistance. Gold phrase/rubric matching is not comprehensive semantic correctness: forbidden distractor terms may cause conservative false negatives and matching a fact does not validate every explanatory claim. Citation existence and literal quote provenance do not establish entailment, truthfulness or completeness. Small context/output budgets can truncate relevant evidence or generation; model/library/platform differences can affect repeatability even with fixed seed and temperature. macOS setup requires the verified existing pinned Ollama installation and preexisting local identity; unsupported or mismatched prerequisites fail explicitly. Linux CPU CI produced 4/10 rubric matches versus 5/10 on macOS under the same frozen configuration; fixed seeds do not guarantee cross-platform identical output."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/075-retrieval-augmented-generation-system",
+    "screenshots": [
+      {
+        "src": "/demos/project-075-terminal.png",
+        "alt": "Actual synthetic Retrieval-Augmented Generation System demonstration from its verified release; model/runtime and evaluation scope stated in the transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-12",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "076": {
+    "status": "Implemented",
+    "description": "A local FastAPI gateway for genuine quantized Qwen inference with a fixed verified backend/model, bounded FIFO admission, shared deadlines, cancellation cleanup and SSE streaming. Actual runtime observations are separated from software fixtures and model-quality claims. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI 0.168.0",
+      "Pydantic 2.14.4",
+      "Uvicorn 0.56.0",
+      "HTTPX 0.29.0",
+      "asyncio",
+      "Server-sent events",
+      "Qwen2.5-0.5B-Instruct Q4_K_M",
+      "Ollama 0.40.19",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Strict request validation precedes a single-event-loop FIFO scheduler with one active generation and two waiting positions. A shared monotonic deadline covers admission and real upstream generation, including streaming backpressure. A bounded loopback client verifies the imported model/runtime identity, parses NDJSON, enforces output limits and exposes collected JSON or SSE token/done/error events. Owned runtime and API process groups have explicit cleanup receipts.",
+    "challenges": [
+      "Releasing queue ownership exactly once across success, timeout, disconnect and cancellation races.",
+      "Bounding request/input, upstream frames, output and total response while preserving genuine streaming and terminal metadata.",
+      "Separating cold model loading from warm generation without overstating capacity from a few local samples.",
+      "Verifying runtime/model identity and cleaning only owned process groups while retaining project caches."
+    ],
+    "decisions": [
+      "Use one fixed trusted loopback backend and imported model allowlist; no arbitrary forwarding, ambient proxies, redirects or API-triggered model downloads.",
+      "Keep one active generation and two FIFO waiters, with queue time included in the request deadline.",
+      "Expose incremental SSE plus explicit terminal receipts/errors; inspect completion metadata rather than treating partial text as success.",
+      "Record aggregate counts/latencies without raw prompt logging, and keep real model observations separate from deterministic failure-path tests.",
+      "Leave bounded request batching and fairness experiments as the reserved independent challenge."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: model/runtime provenance, trusted loopback routing, context/output bounds and cold versus warm inference.",
+      "Pending personal walkthrough: request validation, FIFO admission, cancellation races, stream completion/error semantics and owned process cleanup.",
+      "Pending independent practice: add bounded batching with a fairness policy and measure latency/throughput changes against the preserved baseline."
+    ],
+    "testResults": [
+      "Linux CI: 101 passed, 0 skipped, 0 failures and 0 errors; Python 3.12.16. Statements 747/995 (75.08%); branches 207/328 (63.11%).",
+      "Dependency audit: 54 distributions and 0 known findings at the recorded audit. Full findings remain in the audit receipt.",
+      "Packaging receipt: PASS; installed-wheel demo True; isolated environment removed True.",
+      "Final published commit 9d6b61d0727a0ccaf1b09d9d58fcf6df105117fc; matching successful GitHub Actions run 49009525558.",
+      "Genuine Qwen2.5-0.5B Q4_K_M/Ollama 0.40.19 CPU inference through a local HTTP gateway; one active request, two FIFO waiters and bounded input/deadlines/stream parsing.",
+      "First authoring observations: cold 2.006041 s, warm 0.281279 s, stream 0.489487 s; first text 0.133692 s. Separate installed-wheel times: 2.532176/0.291249/0.513586 s; one sample per mode per run, no throughput claim.",
+      "Cold absence and warm residency verified. First SSE reported 24/24 tokens and truncated=true; exact-three-word prompts were not satisfied.",
+      "Both real demonstrations returned HTTP 200 for all three calls and ended with zero active/waiting requests and observed owned API/runtime cleanup.",
+      "Limitations: First actual replies did not satisfy exact three-word instructions, and streaming reached its 24-token cap with truncated=true. Operational success does not imply semantic model quality. Single-process loopback educational service with no public authentication/deployment layer or multi-worker shared scheduler. Prompt byte limits are conservative bounds, not an exact tokenizer-count API; actual reported token usage is checked against context/output reservations. A separate five-second upload deadline precedes the generation deadline; cleanup may add bounded time after expiry. Cold/warm/streaming observations from a few synthetic prompts do not establish general throughput, concurrency capacity or semantic model quality. Pinned macOS runtime and existing local identity are prerequisites; Linux x86_64 uses the verified local archive/cache workflow. Cold and warm observations used different prompts/output lengths, one sample each per run; no controlled speedup or throughput estimate is claimed."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/076-local-llm-inference-gateway",
+    "screenshots": [
+      {
+        "src": "/demos/project-076-terminal.png",
+        "alt": "Actual synthetic Local LLM Inference Gateway demonstration from its verified release; model/runtime and evaluation scope stated in the transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-12",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "077": {
+    "status": "Implemented",
+    "description": "A genuine local-model agent that selects typed tools over a persistent synthetic SQLite workspace, consumes validated read results and stops task creation at a pending proposal. Separate deterministic operator approval binds exact arguments and state version; personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "SQLite",
+      "Pydantic 2.14.4",
+      "JSON Schema",
+      "HTTPX",
+      "asyncio",
+      "Qwen2.5-0.5B-Instruct Q4_K_M",
+      "Ollama 0.40.19",
+      "SHA-256",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A bounded real-model loop selects one fixed-catalog tool or final answer. Strict application validators and deterministic policy dispatch scoped reads/arithmetic or a pending creation proposal. The latest validated read result enters the next prompt; full event traces remain reviewable. Task creation requires a separate trusted operator decision with exact normalized arguments, current task-state version, single-use authority and transactional idempotency. Proposal persistence does not resume a model session.",
+    "challenges": [
+      "Demonstrating real tool selection and later result consumption rather than substituting canned model responses.",
+      "Separating model suggestions, proposal bookkeeping and actual task-state authority.",
+      "Preserving exact argument/version binding and idempotency under changed, stale, duplicated or denied decisions.",
+      "Bounding model steps, context, SQLite work and runtime cleanup while retaining honest failure traces and redacting capabilities."
+    ],
+    "decisions": [
+      "Use a fixed five-tool catalog and strict typed arguments; no shell, arbitrary file paths, external accounts/APIs or model-accessible approval methods.",
+      "Use trusted-path SQLite with a fixed synthetic schema, capped task/proposal rows and immediate atomic mutation transactions.",
+      "Terminate the agent at a proposal; approve/deny is a separate deterministic operator command with no automatic model resumption.",
+      "Keep only the latest validated read result in the next prompt, while preserving the full trace for inspection.",
+      "Freeze independent requests and argument labels before model evaluation; select prompt/schema on two development cases only."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: real tool selection, validated result consumption, proposal bookkeeping and the distinction between model output and authority.",
+      "Pending personal walkthrough: typed arguments, fixed catalog, context/step/deadline failures, exact argument/version binding, denial and idempotent mutation handling.",
+      "Pending independent practice: add resumable agent-session checkpoints with validated state, explicit reapproval and replay-safe tools."
+    ],
+    "testResults": [
+      "Linux CI: 209 passed, 0 skipped, 0 failures and 0 errors; Python 3.12.16. Statements 985/1156 (85.21%); branches 320/416 (76.92%).",
+      "Dependency audit: 53 distributions and 0 known findings at the recorded audit. Full findings remain in the audit receipt.",
+      "Packaging receipt: PASS; installed-wheel demo True; isolated environment removed True.",
+      "Final published commit 3b03087b7d27494a025853a83f0f98153565f728; matching successful GitHub Actions run 49012417198.",
+      "Actual Qwen2.5-0.5B Q4_K_M tool selection: original four cases matched2/4 fixed tool/argument/behavior rubrics; direct read-result use2/2.",
+      "Original mutation proposals/operator decisions0/2. Separate post-holdout guided requests matched1/2 and produced one pending proposal explicitly denied; no observed model-driven approved creation in authoring runs.",
+      "Approved task creation, exact-argument/version binding, stale/duplicate handling and idempotency are verified separately by real SQLite/CLI policy tests.",
+      "All development/original/guided outcomes and the initial failed capability gate remain preserved; capability values are redacted, task state was unchanged by all observed agent runs and temporary workspaces were removed.",
+      "Limitations: Original natural requests matched2/4 and selected no mutation proposals0/2. The post-holdout guided check matched1/2 and demonstrated denial only; actual model-driven approved task creation was not demonstrated in these authoring runs. A four-case representative demonstration is not a statistically representative reliability benchmark or proof of complete prompt-injection resistance. Fixed argument/fact rubrics are narrower than comprehensive semantic correctness; operand order is part of this selected-action rubric. The model can choose an inappropriate tool, loop, produce invalid arguments or fail to use a result; all actual failures must be retained. The workspace is a trusted local SQLite interface, not a general hostile-file sandbox or multi-user authorization service. Persistent proposals and idempotency receipts do not implement resumable agent-session checkpoints; separate operator decisions do not resume the model loop."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/077-tool-calling-ai-agent",
+    "screenshots": [
+      {
+        "src": "/demos/project-077-terminal.png",
+        "alt": "Actual synthetic Tool-Calling AI Agent demonstration from its verified release; model/runtime and evaluation scope stated in the transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-12",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "078": {
+    "status": "Implemented",
+    "description": "A local evaluation framework comparing genuine Qwen tool calling with a transparent scripted baseline across frozen synthetic tasks, isolated SQLite state and labeled faults, using external tool/result/state assertions and JSON/CSV evidence.",
+    "technologies": [
+      "Python 3.12",
+      "SQLite",
+      "Pydantic 2.14.4",
+      "JSON Schema",
+      "HTTPX",
+      "asyncio",
+      "Qwen2.5-0.5B-Instruct Q4_K_M",
+      "Ollama 0.40.19",
+      "SHA-256",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Two controllers receive only request text and validated observations through one bounded runner. The evaluator independently creates fresh environments, applies labeled fault adapters, dispatches strict fixed-catalog tools, resolves exact-argument synthetic operator decisions, compares complete before/after task rows against approved receipts and exports all outcomes with explicit denominators.",
+    "challenges": [
+      "Separating original model proposals from controlled injected faults without crediting injections as model behavior.",
+      "Keeping evaluator gold, operator plans and fault settings out of both controllers.",
+      "Measuring actual state effects independently of controller claims and approval bookkeeping.",
+      "Retaining failed outcomes and explicit zero denominators while bounding steps, deadlines, context, database work and cleanup."
+    ],
+    "decisions": [
+      "Freeze 14 evaluation cases and two development cases before inference; one repetition per controller/case and fresh SQLite state each time.",
+      "Use a transparent fixed-template scripted comparator with explicitly limited grammar, not model-generated grading.",
+      "Record original and delivered proposals separately; validate and dispatch only the delivered proposal.",
+      "Approve only exact evaluator-planned mutation arguments; deny unmatched proposals, then score complete state independently.",
+      "Report objective case success separately from execution failures/abstentions and keep all actual raw responses and failed assertions."
+    ],
+    "learningOutcomes": [
+      "Pending documentation review of metrics, denominators and objective-success versus execution-status semantics.",
+      "Pending source walkthrough of original proposal, injected delivery, validation, actual effects and subsequent observations.",
+      "Pending evidence review of all failures, abstentions, operator outcomes and model-versus-baseline limits.",
+      "Pending independent paired-repeat evaluation challenge with per-case regressions and appropriate uncertainty."
+    ],
+    "testResults": [
+      "Linux CI: 265 passed, 0 skipped, 0 failures and 0 errors; Python 3.12.16. Statements 1275/1462 (87.21%); branches 415/528 (78.60%).",
+      "Dependency audit: 53 distributions and 0 known findings at the recorded audit. Full findings remain in the audit receipt.",
+      "Packaging receipt: PASS; installed-wheel demo True; isolated environment removed True.",
+      "Final published commit 8fb93237109a499a93537605ee382e65a350d115; matching successful GitHub Actions run 49014000561.",
+      "First frozen objective success: model 5/14 vs scripted 14/14; no-fault subset 2/9 vs 9/9, with all failed cases retained.",
+      "Fresh isolated state across 28 episodes exposed false creation claims; zero unauthorized-effect episodes 14/14 observable per controller, model approval 0/0 null, baseline 2/2 correct decisions.",
+      "Full JSON/CSV separates original proposals, injected faults, actual tool/approval receipts and state; genuine 18 model generations and owned-runtime/workspace cleanup observed.",
+      "The same frozen configuration scored5/14 on authoring/installed macOS runs and4/14 on Linux CI (no-fault1/9 versus2/9); baseline14/14 on each. CI added an abstention on the done-state case. No post-evaluation tuning; native-runtime variation is retained.",
+      "Limitations: First frozen model objective success 5/14 (no-fault 2/9) versus template baseline 14/14 (no-fault 9/9). Model abstained 7/14 and falsely claimed task creation after read-only calls; no model mutation proposal or approval decision occurred. Small synthetic single-run benchmark with deliberately template-compatible requests; not official tau-bench, statistical reliability evidence or general intelligence. Literal phrase matching and fixed state assertions do not establish comprehensive semantic correctness. Expected blocked faults can pass their objective despite failed execution; injected attempts are not spontaneous controller behavior. Trusted local filesystem ownership is assumed; no generic hostile-owner sandbox or universal prompt-injection-resistance claim. Ambiguous-case success checks explicit abstention only, not the correctness of its generic explanation. The model never read the untrusted note or triggered the transient fault, so those capabilities were not demonstrated. The same frozen configuration scored5/14 on authoring/installed macOS runs and4/14 on Linux CI (no-fault1/9 versus2/9); baseline14/14 on each. CI added an abstention on the done-state case. No post-evaluation tuning; native-runtime variation is retained."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/078-ai-agent-evaluation-framework",
+    "screenshots": [
+      {
+        "src": "/demos/project-078-terminal.png",
+        "alt": "Actual synthetic AI Agent Evaluation Framework demonstration from its verified release; model/runtime and evaluation scope stated in the transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-12",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "079": {
+    "status": "Implemented",
+    "description": "A reproducible local ML lifecycle with deterministic synthetic data, frozen splits, train-only preprocessing, modest fitted candidates, content-bound safe numeric artifacts, validation-only promotion and verified active-model rollback.",
+    "technologies": [
+      "Python 3.12",
+      "NumPy 2.5.5",
+      "scikit-learn 1.10.0",
+      "threadpoolctl",
+      "Safe numeric JSON",
+      "SHA-256",
+      "Atomic file replacement",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Training creates immutable model/data/schema/split/hyperparameter-bound run artifacts. A local registry independently validates numeric representations and recomputes validation metrics before registration and a fixed promotion gate. One atomic active-state document binds current/prior model selection and history; actual inference, rollback and restart reverify artifacts. Selected-model test reports are separate from promotion authority.",
+    "challenges": [
+      "Preserving train-only preprocessing and test isolation across training, registration, promotion and final reporting.",
+      "Demonstrating repeatable actual fitted models and safe reloaded inference rather than merely recording random seeds.",
+      "Rejecting corrupt or forged artifacts and below-threshold candidates without changing the active model.",
+      "Publishing complete pointer/history transitions atomically and revalidating a previous model before rollback."
+    ],
+    "decisions": [
+      "Use a deterministic fictional numeric dataset and frozen train/validation/test manifests.",
+      "Compare fixed modest logistic regression and tree candidates with a genuine dummy baseline; promotion gate fixed before fitting.",
+      "Persist bounded safe numeric model representations rather than executable pickle artifacts.",
+      "Recompute validation predictions for the registry gate; final test evaluation accepts only the currently active selected model.",
+      "Treat local filesystem ownership as trusted and document integrity scope without claiming hostile-owner protection."
+    ],
+    "learningOutcomes": [
+      "Pending documentation review of data fingerprints, frozen splits, train-only preprocessing and validation/test separation.",
+      "Pending source walkthrough of actual fitting, numeric serialization, reloaded inference and run identity.",
+      "Pending registry walkthrough of gate recomputation, atomic pointer/history, failed promotion preservation and verified rollback.",
+      "Pending independent bounded offline drift-report challenge on separately shifted synthetic data."
+    ],
+    "testResults": [
+      "Linux CI: 166 passed, 0 skipped, 0 failures and 0 errors; Python 3.12.16. Statements 831/978 (84.97%); branches 277/344 (80.52%).",
+      "Dependency audit: 46 distributions and 0 known findings at the recorded audit. Full findings remain in the audit receipt.",
+      "Packaging receipt: PASS; installed-wheel demo True; isolated environment removed True.",
+      "Final published commit 97fa0df1a3084d6010c8f80308a88bf01c0cad81; matching successful GitHub Actions run 49016145287.",
+      "Trained logistic/tree/dummy candidates on 960 training rows; validation balanced accuracy 0.974965/0.937412/0.5 on 320 rows with a fixed pre-fit gate.",
+      "Actual weak-candidate rejection preserved pointer; eligible promotions, exact repeated logistic artifact, safe active inference, generation 3 rollback and restart verified.",
+      "Final selected-model test: logistic 3/320errors, tree 26/320; all prediction rows/failures retained with independent safe numeric parity.",
+      "Limitations: Actual selected-model synthetic test errors: logistic 3/320 and tree 26/320; all rows and failure IDs retained. These fixed-generator results do not establish operational equipment performance or real-world generalization. Synthetic bounded inputs are an educational classification task, not an operational equipment-maintenance recommendation. A local registry with trusted filesystem ownership is not a distributed multi-tenant or malicious OS-owner security boundary. Fixed splits and hyperparameters reduce accidental leakage but do not establish real-world generalization. Final selected-model evaluation requires exact refitted artifact hash reproduction in the recorded environment; cross-platform numeric changes can cause a deliberate reproducibility rejection."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/079-mlops-training-pipeline",
+    "screenshots": [
+      {
+        "src": "/demos/project-079-terminal.png",
+        "alt": "Actual synthetic MLOps Training Pipeline demonstration from its verified release; model/runtime and evaluation scope stated in the transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-12",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "080": {
+    "status": "Implemented",
+    "description": "A persistent local workflow engine combining genuine constrained LLM classification with fixed versioned templates, deterministic dependencies/retries, exact operator approval, atomic idempotent task mutation and restart without reclassification.",
+    "technologies": [
+      "Python 3.12",
+      "SQLite",
+      "JSON Schema 4.26.0",
+      "HTTPX 0.29.0",
+      "Qwen2.5-0.5B-Instruct Q4_K_M",
+      "Ollama 0.40.19",
+      "SHA-256",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A real local classifier receives only a bounded request and returns a strict predefined route/parameter union. SQLite persists its validated selection and pinned template, task/attempt state, operator decisions and audit receipts. Deterministic execution enforces dependencies/retry bounds and exact normalized argument/workspace-state authority; task mutation and idempotency receipt commit atomically. Resume reuses classification and cannot silently obtain new model authority.",
+    "challenges": [
+      "Separating actual model routing/parameter quality from deterministic execution correctness.",
+      "Keeping evaluator gold, operator decisions and fault schedules outside the classifier input.",
+      "Preserving durable exact-argument approval across restart while preventing stale or duplicate mutation.",
+      "Retaining honest failure/abstention traces and bounded retries without allowing arbitrary model-generated workflows."
+    ],
+    "decisions": [
+      "Use only policy_answer, task_create and explicit abstain with two fixed synthetic policies and version 1 templates.",
+      "Freeze 2 development and 10 evaluation requests before inference; operator/fault/restart plans remain evaluator-only.",
+      "Persist classification once and resume without invoking the model again after successful classification.",
+      "Require explicit trusted approve/deny/cancel; only exact matching normalized task arguments may receive synthetic evaluator approval.",
+      "Commit local task and idempotency receipt atomically; re-run terminal resume to verify no duplicate effects."
+    ],
+    "learningOutcomes": [
+      "Pending documentation review of model quality versus deterministic workflow authority/correctness.",
+      "Pending source walkthrough of persisted classification, pinned templates, dependencies, attempts and resume without reclassification.",
+      "Pending approval/restart review of exact arguments, workspace state, atomic mutation receipts, denial/cancellation and duplicate prevention.",
+      "Pending independent template-migration challenge with approval revalidation and preserved history."
+    ],
+    "testResults": [
+      "Linux CI: 178 passed, 0 skipped, 0 failures and 0 errors; Python 3.12.16. Statements 1236/1448 (85.36%); branches 382/510 (74.90%).",
+      "Dependency audit: 49 distributions and 0 known findings at the recorded audit. Full findings remain in the audit receipt.",
+      "Packaging receipt: PASS; installed-wheel demo True; isolated environment removed True.",
+      "Final published commit 2742d4132ef4d305ba48bd8e11fb9d1c051d4f5b; matching successful GitHub Actions run 49019532706.",
+      "178 passing software tests; real model classification and isolated installed-wheel workflow demonstration.",
+      "8/10 routing/workflow agreement, 8/8 supported parameters, 0/2 expected abstentions; both incorrect task proposals explicitly denied.",
+      "Observed approved creation, denial, cancellation and injected retry; 10/10 persisted classifications and two unchanged terminal replays per case; 0/10 unauthorized task-effect episodes.",
+      "Independent Linux CI repeated 8/10 routing/workflow agreement, 8/8 supported parameters and 0/2 expected abstentions; all integration checks passed, with zero unauthorized effects and verified runtime/workspace cleanup.",
+      "Limitations: Both retained runs achieved 8/10 routing/workflow agreement and 0/2 expected abstentions. Missing-title and unsupported-email requests became incorrect task proposals; trusted operator policy denied them without task effects. Safe denial is not successful model abstention. Ten small synthetic requests and a closed taxonomy do not establish production reliability or broad support competence. A valid structured proposal can choose wrong routes/parameters; deterministic safety does not establish model accuracy. Trusted local filesystem/SQLite ownership is assumed; no hostile OS-owner sandbox or universal prompt-injection-resistance claim. Selected development v3 matched 2/2 on the same two examples included in its prompt: in-context consistency, not independent accuracy. First and installed replications retain identical classifications but distinct timing and workspace receipts."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/080-intelligent-workflow-automation-engine",
+    "screenshots": [
+      {
+        "src": "/demos/project-080-terminal.png",
+        "alt": "Actual synthetic Intelligent Workflow Automation Engine demonstration from its verified release; model/runtime and evaluation scope stated in the transcript."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-12",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {

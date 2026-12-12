@@ -108,3 +108,11 @@ Project 060 also includes an actual desktop portal capture. Copy `docs/portal-pr
 ## Data engineering terminal evidence
 
 Projects 061–070 use `scripts/capture-data.mjs`, reading actual `docs/demo.txt` from each PASS release commit in `batch-061-070-releases.json`. Use `--checkpoint path` for a reviewed candidate during integration. Captures preserve runtime provenance: broker integration is isolated Linux CI evidence, while native local tests are labeled separately. These applications do not have public service demo URLs. Level 7 catalog and browser checks cover actual image loading, verified source links, pending learning, keyboard operation, responsive widths and configured accessibility rules.
+
+## AI and ML engineering terminal evidence
+
+Projects 071–080 use `scripts/capture-ai.mjs`, reading actual `docs/demo.txt` from the exact verified PASS release commit in `batch-071-080-releases.json`. Use `--checkpoint path` for a reviewed candidate checkpoint. It refuses to overwrite existing captures. Model/runtime integration and model-quality results retain their actual provenance and limitations; protocol mocks do not establish model performance. No local inference or agent service is deployed publicly. Level 8 checks cover source links, actual image loading, pending personal learning, keyboard operation, responsive widths and configured accessibility rules.
+
+The 071–080 release also updates only the locked development dependency `minimatch` from 11.0.9 to 11.0.12 for [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w), within the existing dependency ranges. The initial low-severity audit finding and exact one-package lock change are retained in the batch report/checkpoint. Application dependencies and all other lock entries are unchanged; the full portfolio suite is rerun after the fix.
+
+AI capture footers obtain authoring platform and Python version from each verified local packaging receipt. These caption fields are independently verified metadata; they are not presented as text found in the captured transcript.
