@@ -4343,6 +4343,553 @@ const progressUpdates: Record<string, ProjectUpdate> = {
     }
   },
 
+  "081": {
+    "status": "Implemented",
+    "description": "A durable local task queue with two independent HTTP workers, priority ordering, expiring claims, bounded retries and persistent execution receipts. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "HTTPX",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "One SQLite-backed API serializes durable task transitions. Two separate worker processes claim fixed synthetic job types over loopback HTTP. Monotonic claim identifiers reject stale ownership, while an atomic counter effect and immutable receipt bind retries to an existing result.",
+    "challenges": [
+      "Rejecting delayed acknowledgments after a newer claim.",
+      "Distinguishing repeated delivery from repeated effects.",
+      "Keeping parser depth behavior consistent across macOS and Linux."
+    ],
+    "decisions": [
+      "Use SQLite DELETE journaling and FULL synchronization with short transactions.",
+      "Bound task lifetime count, lease duration, attempts and allowed job kinds.",
+      "Commit the synthetic counter mutation and execution receipt in one database transaction."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: trace task submission, claiming, expiry and retry transitions.",
+      "Pending personal walkthrough: explain receipt-based effect deduplication and stale acknowledgment rejection.",
+      "Pending independent practice: implement the reserved restart-safe delayed-job scheduler."
+    ],
+    "testResults": [
+      "Linux CI: 94 passed, 0 skipped, 0 failures, 0 errors. Statements 576/621 (92.75%); branches 140/168 (83.33%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 450fb5e64598d4b4ca757b6b08efb2fac3f78504; matching successful GitHub Actions run 49042167272.",
+      "Actual API plus two independent workers exercised seven named delivery, retry, receipt and restart scenarios; direct, installed-wheel and Linux runs remain separate observations.",
+      "Limitations: Single local database and coordinator; no consensus, replicated durability or production availability claim. Atomic effect deduplication applies to the owned synthetic counter, not arbitrary external side effects. The first Linux CI run failed a platform-dependent deep-JSON test; a normal follow-up commit added an explicit nesting bound, and final CI passed."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/081-distributed-task-queue",
+    "screenshots": [
+      {
+        "src": "/demos/project-081-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Distributed Task Queue; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "082": {
+    "status": "Implemented",
+    "description": "Three independent order, inventory and projection services exchange versioned events through a real local NATS JetStream broker, with durable outboxes, inbox deduplication and quarantine. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "NATS JetStream",
+      "nats-py",
+      "HTTPX",
+      "Go 1.27.5",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Each service owns its own SQLite database. Order state and outbox publication intent commit together; the inventory service commits inbox identity, reservation and outgoing decision atomically. Durable explicit-ack consumers reconcile redelivery and conflicting event identities; a separate projection tolerates event ordering differences.",
+    "challenges": [
+      "Demonstrating broker redelivery after a real process interruption between commit and acknowledgment.",
+      "Maintaining stock and receipt conservation across duplicate/conflicting events and service restarts.",
+      "Preserving the original native-broker advisory evidence while building and verifying a narrowly patched stable-source artifact."
+    ],
+    "decisions": [
+      "Use fixed stream subjects and durable pull consumers with bounded delivery and pending counts.",
+      "Keep version validation, canonical event hashes and quarantine decisions explicit.",
+      "Build the immutable stable NATS source with verified Go 1.27.5 and the single x/crypto 0.59.0 override; bind native audit and runtime to the resulting binary hash."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: follow event IDs, causation, inbox/outbox transactions and quarantine.",
+      "Pending personal walkthrough: explain the commit-before-ack redelivery and stock invariants.",
+      "Pending independent practice: implement the reserved versioned schema-upcasting extension."
+    ],
+    "testResults": [
+      "Linux CI: 137 passed, 0 skipped, 0 failures, 0 errors. Statements 731/814 (89.80%); branches 206/266 (77.44%).",
+      "Linux CI Python audit: 54 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 48a4718a78a83598aacfe075a5a9f81f5ae97584; matching successful GitHub Actions run 49045137806.",
+      "Real broker and three service processes exercised six named scenarios, including commit-before-ack interruption, actual redelivery and broker persistence restart.",
+      "Selected native broker provenance and eleven-query OSV scan are recorded separately from the Python dependency audit; original seven findings are retained.",
+      "Limitations: Local at-least-once event delivery with application deduplication, not distributed exactly-once execution or ACID across services. The original official binary returned seven native advisory matches; those findings remain preserved separately. The selected build returned zero matches across eleven linked-package OSV queries; host OS, broker configuration, call-graph reachability and unknown vulnerabilities were not assessed. Schema upcasting remains a reserved independent challenge."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/082-event-driven-microservices",
+    "screenshots": [
+      {
+        "src": "/demos/project-082-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Event-Driven Microservices; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "083": {
+    "status": "Implemented",
+    "description": "A three-node in-memory cache with deterministic rendezvous routing, monotonic TTL expiry, LRU eviction and explicit membership changes. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "HTTPX",
+      "asyncio",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Three independent HTTP node processes each own a lock-protected OrderedDict cache. A typed asynchronous client calculates a domain-separated SHA256 rendezvous owner from an explicit fixed membership subset; each node enforces entry and exact key/value byte budgets with monotonic expiry.",
+    "challenges": [
+      "Bounding both item counts and byte consumption without partial mutation on oversized writes.",
+      "Keeping routing changes explicit when a node fails.",
+      "Validating cold rejoin without silently fetching stale copies from another node."
+    ],
+    "decisions": [
+      "Use fixed loopback node identities and frozen independent routing vectors.",
+      "Expose unavailable owners as typed errors; membership removal is explicit.",
+      "Keep TTL, LRU, node restart and orphaned-key behavior observable rather than implying replication."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: trace rendezvous scoring and monotonic expiry.",
+      "Pending personal walkthrough: explain eviction accounting and explicit membership semantics.",
+      "Pending independent practice: implement the reserved replication extension."
+    ],
+    "testResults": [
+      "Linux CI: 148 passed, 0 skipped, 0 failures, 0 errors. Statements 536/557 (96.23%); branches 131/150 (87.33%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 1299be10dc538653f10e287ba8abed23670ba50d; matching successful GitHub Actions run 49048716551.",
+      "Nine real three-node scenarios verified routing, expiry, eviction, size rejection, unavailable owner, explicit remapping and cold rejoin.",
+      "Local and Linux statement coverage differ by one covered statement; both exact environment measurements remain recorded.",
+      "Limitations: No replication, persistence, automatic failover, migration or consistency protocol across nodes. Node restart loses that node’s data; explicit membership changes may leave inaccessible/orphaned values. Tiny synthetic demonstrations do not establish throughput or production capacity."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/083-distributed-cache",
+    "screenshots": [
+      {
+        "src": "/demos/project-083-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Distributed Cache; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "084": {
+    "status": "Implemented",
+    "description": "A local reverse proxy balances two independent synthetic HTTP services using round-robin selection, health removal/recovery and bounded forwarding. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "HTTPX",
+      "asyncio",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "One independent proxy process monitors two fixed upstream identities. Epoch-checked health state and a short metadata lock coordinate round-robin selection and admission; asynchronous forwarding buffers bounded replies under an absolute deadline and sanitizes hop-by-hop headers in both directions.",
+    "challenges": [
+      "Preventing stale health probes from overriding a newer failure or process generation.",
+      "Releasing admission and HTTP operations on timeout, cancellation and disconnect.",
+      "Removing every Connection-nominated field without altering application POST bytes."
+    ],
+    "decisions": [
+      "Permit only GET/POST echo and a fixed slow route, with exactly two allowlisted loopback upstreams.",
+      "Select one upstream without automatic retries, making ambiguous execution outcomes explicit.",
+      "Use bounded request, response, header and concurrency limits with real process failure/recovery verification."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: follow routing, health epochs and admission accounting.",
+      "Pending personal walkthrough: explain header sanitization and unknown outcomes after timeouts.",
+      "Pending independent practice: implement least-connections routing and the reserved deterministic comparison."
+    ],
+    "testResults": [
+      "Linux CI: 57 passed, 0 skipped, 0 failures, 0 errors. Statements 567/622 (91.16%); branches 148/178 (83.15%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 3bb4700a0bae661873c9fd0460b1e85cbd490ad2; matching successful GitHub Actions run 49048753962.",
+      "Nine real three-process checks covered distribution, unchanged POST bytes, bidirectional header removal, deadline, failure, re-admission and all-unavailable 503 behavior.",
+      "Limitations: No TLS, authentication, public listener, arbitrary proxying, persistent routing or request retry. A timed-out POST may already have executed; no exactly-once guarantee. Health probes show responsiveness, not complete application correctness or hard real-time guarantees."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/084-load-balancer",
+    "screenshots": [
+      {
+        "src": "/demos/project-084-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Load Balancer; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "085": {
+    "status": "Implemented",
+    "description": "A bounded service registry discovers two independent HTTP instances using generation-bound leases, heartbeats, expiry and explicit restart semantics. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "HTTPX",
+      "asyncio",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A volatile registry owns monotonic three-second leases, a fresh boot epoch and bounded registration-attempt tombstones. Two separate service processes renew their own identities over HTTP; a typed client discovers only authorized endpoints and verifies the responding instance incarnation.",
+    "challenges": [
+      "Rejecting stale heartbeat, deregistration and registration retries after expiry or replacement.",
+      "Keeping an ended registration attempt from resurrecting an older owner.",
+      "Distinguishing an unexpired advertisement from guaranteed endpoint availability."
+    ],
+    "decisions": [
+      "Authorize only two fixed service/instance endpoints with no network scanning.",
+      "Invalidate prior credentials on registry restart and expose bounded recovery exhaustion.",
+      "Use deterministic monotonic-clock tests plus genuine stop, expiry, re-registration and client requests."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: follow boot epochs, registration tombstones and lease expiry.",
+      "Pending personal walkthrough: explain stale advertisements and bounded instance recovery.",
+      "Pending independent practice: implement the reserved weighted healthy-instance selection."
+    ],
+    "testResults": [
+      "Linux CI: 68 passed, 0 skipped, 0 failures, 0 errors. Statements 467/488 (95.70%); branches 102/116 (87.93%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit ff5f64afd0e01b28ed8de6a58284a7b69f669da8; matching successful GitHub Actions run 49046621089.",
+      "Six real registry-and-instance scenarios covered registration, renewal, failure/expiry, re-registration, stale operations, deregistration and registry-restart recovery.",
+      "Limitations: Single in-memory registry; no durable membership, replication, consensus or production authentication. Discovery can briefly advertise a failed instance until its lease expires. The base client selects the first lexical instance and does not silently retry another endpoint."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/085-service-discovery-system",
+    "screenshots": [
+      {
+        "src": "/demos/project-085-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Service Discovery System; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "086": {
+    "status": "Implemented",
+    "description": "A central lease coordinator issues durable fencing tokens to independent contenders, while a separate protected resource atomically enforces ownership and exact-retry receipts. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "HTTPX",
+      "SQLite",
+      "HMAC-SHA-256",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "One coordinator keeps monotonic leases in memory and commits increasing grant fences to SQLite. Independent clients carry private HMAC-bound grants to a separate resource, which commits fence validation, counter changes and immutable retry receipts together. Restart invalidates coordinator leases while preserving fencing history.",
+    "challenges": [
+      "Rejecting delayed owners without confusing lease expiry with immediate resource revocation.",
+      "Preserving monotonic fences across restart while making exact network retries safe.",
+      "Coordinating genuine independent contenders without assuming Python process startup fits within a lease."
+    ],
+    "decisions": [
+      "Use one fixed resource and bounded loopback endpoints with private, locally scoped signing authority.",
+      "Keep lease deadlines volatile and monotonic, while committing fences and resource receipts durably.",
+      "Allow exact committed replay without another effect, but reject changed arguments and fresh stale writes.",
+      "Preserve the first real scheduling failure and document the corrected process-readiness barrier."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: distinguish lease ownership, HMAC grant issuance and resource-side fencing.",
+      "Pending personal walkthrough: trace atomic mutation receipts, exact replay and process restart behavior.",
+      "Pending independent practice: implement the reserved bounded fair acquisition wait queue and cancellation semantics."
+    ],
+    "testResults": [
+      "Linux CI: 88 passed, 0 skipped, 0 failures, 0 errors. Statements 751/824 (91.14%); branches 186/228 (81.58%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 2504f81d2c05a39dcb4dba0d721b97b3e8a72155; matching successful GitHub Actions run 49048854576.",
+      "Independent coordinator, resource and contender processes demonstrated live contention, monotonic lease expiry and delayed stale-writer rejection after a newer fence committed.",
+      "Coordinator and resource restarts preserved their intended durable state; exact old receipt replay produced no additional mutation.",
+      "The initial harness scheduling failure and corrected genuine runtime receipt are both retained with explicit cleanup outcomes.",
+      "Limitations: A resource rejects an old writer after observing a newer fence; expiry alone cannot instantly revoke a disconnected writer. Single coordinator and cooperating local resource; no consensus, replication or production-grade fault tolerance. Trusted local ownership and intact durable state are required; restoring older databases is not supported recovery. The reserved fair acquisition waiting and cancellation challenge remains unimplemented."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/086-distributed-lock-service",
+    "screenshots": [
+      {
+        "src": "/demos/project-086-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Distributed Lock Service; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "087": {
+    "status": "Implemented",
+    "description": "A synthetic exact-cent ledger stores balanced immutable events, atomic idempotent transfers and append-only reversals, with full replay and independent reconciliation. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "SQLite",
+      "FastAPI",
+      "Pydantic",
+      "HTTPX",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "One loopback API owns a DELETE/FULL SQLite database under a lifetime filesystem lock. Contiguous event and posting rows commit atomically; every balance is derived from complete bounded history, and a separate prefix reducer validates persisted accounting invariants.",
+    "challenges": [
+      "Serializing competing transfers so individually affordable requests cannot jointly overdraw a customer.",
+      "Returning the original canonical receipt after later spending, capacity exhaustion and process restart.",
+      "Representing reversals as new inverse events while rejecting repeated, invalid or unfunded reversals.",
+      "Failing closed on corrupted accounting history and retaining ambiguous write-outcome semantics."
+    ],
+    "decisions": [
+      "Use fixed fictional accounts and strict integer cents with an explicit balanced opening-equity account.",
+      "Check an existing idempotency binding before new capacity and funds checks inside BEGIN IMMEDIATE.",
+      "Use append-only SQL guards, explicit initialization, safe ownership checks and complete validation on reopen.",
+      "Keep ordinary replay, independent persisted-posting reconciliation and a separate runtime harness fold distinct.",
+      "Bound history and HTTP resources; do not add checkpoint projections or automatic write retries."
+    ],
+    "learningOutcomes": [
+      "Pending documentation review: explain exact-cent postings, idempotency, atomicity and reversal invariants.",
+      "Pending personal walkthrough: trace SQLite ownership, transaction boundaries, full replay and independent reconciliation.",
+      "Pending independent practice: implement the reserved checkpointed balance projections with replay-equivalence and corruption tests."
+    ],
+    "testResults": [
+      "Linux CI: 94 passed, 0 skipped, 0 failures, 0 errors. Statements 633/671 (94.34%); branches 197/228 (86.40%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit e0ecf2aa92e90753a3656f5a45d5bae5c1da25a4; matching successful GitHub Actions run 49049016582.",
+      "Actual concurrent HTTP transfers produced one committed winner and an insufficient-funds rejection, with expected balances derived from the observed winner.",
+      "Actual restart preserved immutable history bytes and the original prior receipt after later balance changes.",
+      "The genuine runtime compared application reconciliation with an independent harness fold and observed owned process, listener, client, database-lock and temporary-state cleanup.",
+      "Limitations: Single-node local SQLite ownership; no replication, distributed consensus, authentication or TLS. Only fictional accounts and synthetic cents; no real funds, banking integration or financial advice. A timed-out write has an unknown outcome until an exact keyed retry is observed. Finite append-only history; local file guards and hashes are not proof against a malicious database administrator. Checkpointed balance projections remain reserved and unimplemented."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/087-event-sourced-banking-ledger",
+    "screenshots": [
+      {
+        "src": "/demos/project-087-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Event-Sourced Banking Ledger; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "088": {
+    "status": "Implemented",
+    "description": "A bounded durable saga orchestrator coordinates independent fictional inventory and fulfillment services through idempotent receipts, reconciliation and reverse compensation. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "HTTPX",
+      "SQLite",
+      "asyncio",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "Three independent HTTP processes own separate DELETE/FULL SQLite databases. The orchestrator persists stable action IDs and attempt budgets before I/O, reconciles exact participant receipts, compensates known effects in reverse order and retains unresolved outcomes in manual_review.",
+    "challenges": [
+      "Distinguishing a lost committed response from a definitively rejected reservation.",
+      "Preserving idempotent decisions and retry budgets across process restart.",
+      "Recovering from compensation failures without claiming atomic distributed rollback."
+    ],
+    "decisions": [
+      "Use immutable hash-bound participant receipts, including rejected decisions.",
+      "Retry the same exact operation ID after an absent receipt; absence alone is not proof of failure.",
+      "Stop after three persisted ambiguous attempts and expose known effects plus uncertainty in manual_review.",
+      "Allow explicit cancellation only for completed synthetic sagas, preserving reverse compensation order.",
+      "Require explicit first initialization and inode-bound read/write reopen; missing, truncated or replaced databases fail closed without resetting durable receipts."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: trace local commits, immutable receipts and unknown outcomes.",
+      "Pending personal walkthrough: explain restart budgets, reverse compensation and resource conservation.",
+      "Pending independent practice: implement the reserved operator-approved reconciliation CLI."
+    ],
+    "testResults": [
+      "Linux CI: 66 passed, 0 skipped, 0 failures, 0 errors. Statements 721/812 (88.79%); branches 241/314 (76.75%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit b8cdb0161dcbaafff112372b5f7bef3687c862c0; matching successful GitHub Actions run 49049055624.",
+      "The first genuine three-service run passed seven scenario checks with actual HTTP lost-response reconciliation, reverse compensation recovery, restart/resume and retained manual_review.",
+      "Independent final HTTP snapshots verified inventory 8 available + 4 active = 12 and fulfillment 2 available + 2 active = 4; all owned cleanup assertions passed.",
+      "Limitations: Single serialized orchestrator with bounded lifetime state and trusted local storage. No distributed ACID, consensus, replication, production authentication or real payment integration. Manual-review sagas can retain reserved resources; the base implementation has no reconciliation/reset endpoint. Controlled startup fault injections are engineering scenarios, not natural incident or performance statistics."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/088-distributed-transaction-simulator",
+    "screenshots": [
+      {
+        "src": "/demos/project-088-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Distributed Transaction Simulator; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "089": {
+    "status": "Implemented",
+    "description": "A local gateway protects two independent fictional services with separate Ed25519 access and delegation credentials, explicit tenant/resource policy and independent backend authorization. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "HTTPX",
+      "PyJWT",
+      "cryptography",
+      "Ed25519",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "The gateway verifies access credentials and fixed membership policy, then creates a short-lived delegation bound to one backend and exact request. Each backend independently validates its issuer, audience, signature, time, scope and resource binding. Guarded local policy changes deny access before forwarding or data reads.",
+    "challenges": [
+      "Separating valid cryptographic identity from tenant and resource authorization.",
+      "Rejecting ambiguous token/header input and ensuring original caller identity headers are not forwarded.",
+      "Making downstream authorization independent while retaining only sanitized decisions and credential fingerprints."
+    ],
+    "decisions": [
+      "Use separate disposable Ed25519 issuers and fixed key/algorithm/audience contracts without remote key lookup.",
+      "Restrict routing to two loopback services and four fictional resources with explicit membership maps.",
+      "Bind delegation lifetime to the original access expiration and validate exact request/correlation identity at both boundaries.",
+      "Deny on policy-byte changes and permit recovery only after restoring exact original owned bytes."
+    ],
+    "learningOutcomes": [
+      "Pending personal review: distinguish signature validation, scoped delegation and resource authorization.",
+      "Pending personal walkthrough: trace strict claims, fresh forwarding headers and independent backend checks.",
+      "Pending independent practice: implement the reserved bounded scoped-token revocation challenge."
+    ],
+    "testResults": [
+      "Linux CI: 84 passed, 0 skipped, 0 failures, 0 errors. Statements 493/553 (89.15%); branches 141/182 (77.47%).",
+      "Linux CI Python audit: 57 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 4a6bd38c3f2502b71197295ee6b8781235208176; matching successful GitHub Actions run 49049331286.",
+      "Independent gateway and backend processes accepted authorized requests while rejecting invalid credentials, cross-tenant access and unauthorized direct-backend calls.",
+      "Controlled policy failure and backend restart recovered without weakening authorization checks.",
+      "Public evidence retained token/key fingerprints and sanitized decisions while owned disposable key state was removed.",
+      "Limitations: Local educational deployment without TLS, external identity federation or production availability guarantees. Bearer credentials can be replayed until expiry; scoped revocation remains reserved and unimplemented. The bounded audit ring is volatile, and trusted local filesystem ownership remains an assumption. Python dependency auditing does not establish native OpenSSL or operating-system security status."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/089-zero-trust-authorization-gateway",
+    "screenshots": [
+      {
+        "src": "/demos/project-089-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Zero-Trust Authorization Gateway; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "090": {
+    "status": "Implemented",
+    "description": "An owned synthetic frontend/dependency laboratory records baseline, controlled faults and verified recovery while preserving failed steady-state thresholds. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "HTTPX",
+      "Uvicorn",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A bounded controller creates exact frontend and dependency child handles on inherited IPv4 loopback listeners, binds health to role/PID/generation, applies fixed short-lived local controls or owned interruption, and saves all measured phases before exact cleanup.",
+    "challenges": [
+      "Separating engineering verification success from an intentionally failed steady-state hypothesis.",
+      "Keeping failed request latencies and true aborted sample counts in explicit denominators.",
+      "Recovering interrupted owned services with new generations without accepting stale responses.",
+      "Retaining partial cancellation evidence and continuing later cleanup when an earlier cleanup operation fails."
+    ],
+    "decisions": [
+      "Allow only four fixed synthetic mechanisms and no arbitrary PID, URL, executable or network control.",
+      "Freeze deadlines, sample counts, abort rules and thresholds before baseline.",
+      "Use absolute HTTP deadlines and strict bounded identity-bearing JSON protocols.",
+      "Wait for inactive controls and zero outstanding work before recovery sampling.",
+      "Save complete per-scenario observations and retained-log hashes; do not add the reserved configurable seeded matrix."
+    ],
+    "learningOutcomes": [
+      "Pending documentation review: explain controlled faults, steady-state hypotheses, sample denominators and recovery limits.",
+      "Pending personal walkthrough: trace owned process identities, absolute deadlines, early abort and partial cleanup evidence.",
+      "Pending independent practice: implement the reserved seeded experiment matrix with aggregated reports and recovery gates."
+    ],
+    "testResults": [
+      "Linux CI: 87 passed, 0 skipped, 0 failures, 0 errors. Statements 551/755 (72.98%); branches 130/194 (67.01%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 1aab78bf8ed81eca9cb41f7cb26ab84606da93cb; matching successful GitHub Actions run 52422678829.",
+      "Actual frontend delays produced request timeouts, and actual dependency error injection produced identity-validated HTTP failures.",
+      "Exact owned dependency and frontend interruption produced observed unavailability followed by new process generations and successful recovery.",
+      "Every fault-phase steady-state result remained false while successful reset and exact owned-resource cleanup established the separate engineering verification outcome.",
+      "Limitations: Two local synthetic services and tiny sequential samples; no throughput or production reliability claim. No distributed consensus, production authentication, TLS or network partition injection. File ownership guards are not an OS sandbox against a malicious administrator. Cooperative deadlines exclude synchronous filesystem work and bounded process shutdown grace; abrupt host loss cannot guarantee immediate cleanup. Seeded experiment matrix with aggregate reports and recovery gates remains reserved and unimplemented."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/090-chaos-engineering-laboratory",
+    "screenshots": [
+      {
+        "src": "/demos/project-090-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Chaos Engineering Laboratory; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {

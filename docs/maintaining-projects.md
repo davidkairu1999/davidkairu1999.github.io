@@ -116,3 +116,16 @@ Projects 071–080 use `scripts/capture-ai.mjs`, reading actual `docs/demo.txt` 
 The 071–080 release also updates only the locked development dependency `minimatch` from 11.0.9 to 11.0.12 for [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w), within the existing dependency ranges. The initial low-severity audit finding and exact one-package lock change are retained in the batch report/checkpoint. Application dependencies and all other lock entries are unchanged; the full portfolio suite is rerun after the fix.
 
 AI capture footers obtain authoring platform and Python version from each verified local packaging receipt. These caption fields are independently verified metadata; they are not presented as text found in the captured transcript.
+
+## Distributed systems runtime evidence
+
+Projects 081-090 use `scripts/capture-final-mission.mjs --checkpoint <reviewed checkpoint>`.
+The checkpoint must contain all ten exact PASS releases. The helper reads each
+`docs/runtime.json` directly from its immutable published commit, verifies its
+SHA256, and renders selected actual status/scenario/cleanup fields as reformatted
+JSON. Images explicitly label this derived view; they are not verbatim console
+transcripts or public backend deployments. The full source URL/hash and verified
+authoring metadata remain visible. `public/demos/batch-081-090-captures.json`
+binds source, selected fields, rendered text and PNG hashes. Existing captures
+are never overwritten. Level 9 source/image/learning, keyboard, responsive
+and accessibility checks run both locally and against the deployed site.
