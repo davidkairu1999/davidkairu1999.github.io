@@ -4890,6 +4890,554 @@ const progressUpdates: Record<string, ProjectUpdate> = {
     }
   },
 
+  "091": {
+    "status": "Implemented",
+    "description": "A local Git forge for two fictional field journals supports repository browsing, bounded text patches, real proposal commits, fast-forward promotion and persistent issues.",
+    "technologies": [
+      "Python 3.12",
+      "Git",
+      "Pydantic",
+      "SQLite",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A strict CLI reads branch state directly from generated bare Git repositories. A private workspace lock bounds cooperating operations, Git ref transactions compare expected commits, and SQLite versions protect issue transitions.",
+    "challenges": [
+      "Avoid stale promotions when two writers propose edits from one base.",
+      "Keep paths, names, text and inherited Git settings outside executable command syntax.",
+      "Recover issue state across CLI processes without a second copy of branch state."
+    ],
+    "decisions": [
+      "Build blobs, trees and commits through fixed Git plumbing commands without a checkout or remote.",
+      "Validate ancestry and both expected heads before advancing main with a conditional ref transaction.",
+      "Bound files, history, proposals and UTF-8 diff previews. Use conditional SQL updates for issue status."
+    ],
+    "learningOutcomes": [
+      "Pending documentation review of Git objects, movable refs and issue versioning.",
+      "Pending personal walkthrough of the transaction that rejects stale proposal heads.",
+      "Pending independent practice adding reviewer approval tied to an exact proposal commit and rejecting stale reviews."
+    ],
+    "testResults": [
+      "Linux CI: 50 passed, 0 skipped, 0 failures, 0 errors. Statements 323/336 (96.13%); branches 105/116 (90.52%).",
+      "Linux CI Python audit: 43 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 30db81ed4db465f4219f2e10ddd248619553e1f8; matching successful GitHub Actions run 52432323776.",
+      "Two proposal commits preserved the original main head until one competing promotion succeeded and the other reported a conflict.",
+      "The divergent sibling was rejected even when presented with the new main head.",
+      "A separate CLI process read the closed issue at version 2 before the generated repositories and database were removed.",
+      "Limitations: Single-user local lab with two generated repositories, one cooperating lock and a trusted private filesystem. Text-only edits with 24 files, 32 retained proposals and 100 issues per repository. No remote transport or merge resolution. Interruption can leave unreachable Git objects or stale lock files. The dependency audit excludes the installed system Git binary."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/091-mini-github-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-091-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Mini GitHub Platform; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "092": {
+    "status": "Implemented",
+    "description": "A loopback object store streams synthetic uploads into private staging files, deduplicates verified bytes and keeps version history across restarts. A deletion leaves a tombstone so older revisions remain readable.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Uvicorn",
+      "HTTPX",
+      "SQLite",
+      "SHA-256",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A single loopback service streams each bounded PUT into a private file. SQLite reserves the writer, checks the expected version and commits an append-only revision after a no-replace hard link publishes verified content. GET and HEAD recheck the selected bytes.",
+    "challenges": [
+      "Publishing bytes and committing metadata are separate operations. A failed insert can leave an unreferenced blob.",
+      "Concurrent writers can submit identical version preconditions. Exactly one may advance that version.",
+      "Corruption can affect every key sharing a digest. Serving a cached metadata length alone would hide the damage."
+    ],
+    "decisions": [
+      "Validate the exact body length and declared SHA-256 before publishing a read-only inode.",
+      "Serialize version comparison and metadata updates with an immediate SQLite transaction.",
+      "Keep reusable orphans, reject damaged content and count unknown directory entries toward the publication limit.",
+      "Apply tombstone filtering after selecting the latest revision of each key."
+    ],
+    "learningOutcomes": [
+      "Pending personal review of the staged upload, hard-link publication and metadata commit boundaries.",
+      "Pending walkthrough of conflicting writes, historical reads and tombstones.",
+      "Pending independent implementation and verification of the reserved learner challenge."
+    ],
+    "testResults": [
+      "Linux CI: 52 passed, 0 skipped, 0 failures, 0 errors. Statements 263/266 (98.87%); branches 73/76 (96.05%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 0a73de16c1a752bbea668ed3757165d86f2e051b; matching successful GitHub Actions run 52432345764.",
+      "Two concurrent HTTP writers produced one 201 and one 409. The demo verified a 262,144-byte upload, HEAD length and deduplication.",
+      "A forced SQLite abort returned 503 and preserved the prior head. A retry reused the orphan, and a restart retained four revisions including a tombstone.",
+      "GET, HEAD and duplicate publication rejected a same-size corrupt fixture. Both child processes stopped and the private demo workspace was removed.",
+      "Limitations: One trusted local host, no authentication, no replication and no automatic repair or garbage collection. At most 16 buckets and 256 revisions per vault. Uploads are capped at one MiB, and verified downloads are buffered. Restart and injected I/O failures exercise the application. Power-loss durability and production throughput remain unmeasured."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/092-cloud-object-storage-service",
+    "screenshots": [
+      {
+        "src": "/demos/project-092-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Cloud Object Storage Service; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "093": {
+    "status": "Implemented",
+    "description": "A local coordinator searches 240 synthetic survey records across three independent HTTP shards. It ranks exact-word matches, distinguishes incomplete answers from empty results and restores coverage after a worker failure. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "asyncio",
+      "FastAPI",
+      "Pydantic",
+      "HTTPX",
+      "Uvicorn",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A Python coordinator owns three loopback Uvicorn processes with separate immutable inverted indexes. It fans out requests concurrently, validates identity, ownership and ordering, and merges local top K lists by raw term count and stable numeric ID. An independent linear scan verifies selected full and partial answers.",
+    "challenges": [
+      "Keeping lexical scores comparable across differently composed partitions.",
+      "Rejecting duplicate, conflicting, out-of-order and mispartitioned hits without contaminating the other partitions.",
+      "Distinguishing a deadline, a dead process and a successful search with zero matches.",
+      "Rebuilding one worker while retaining healthy worker identities and deterministic ranking."
+    ],
+    "decisions": [
+      "Partition stable document IDs by remainder and cap index size, input length, top K and query concurrency.",
+      "Score the occurrences of each distinct query word without shard-specific statistics.",
+      "Use one absolute deadline across concurrent HTTP calls and reject an entire malformed reply.",
+      "Require full coverage by default and report missing slots and reasons in explicit partial mode."
+    ],
+    "learningOutcomes": [
+      "Pending documentation review of document partitioning, posting lists and globally comparable scores.",
+      "Pending personal walkthrough of deadline handling, deterministic merging, result validation and cleanup.",
+      "Pending independent practice on the reserved BM25 ranking challenge with versioned statistics and frozen evaluation queries."
+    ],
+    "testResults": [
+      "Linux CI: 47 passed, 0 skipped, 0 failures, 0 errors. Statements 359/383 (93.73%); branches 83/92 (90.22%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 0771bbd56412b5a0b9a5faa744aa9b9aaa643971; matching successful GitHub Actions run 52432370609.",
+      "Three child processes each indexed 80 documents and 400 word-to-document postings. All seven demonstration queries matched the independent scan.",
+      "Pausing the middle worker produced a deadline response. Killing it caused strict failure while the remaining two shards returned the expected partial ranking.",
+      "A replacement process rebuilt the missing partition and restored the complete reference ranking without replacing either healthy worker.",
+      "Limitations: One trusted host, three local processes and 240 immutable synthetic records. No ingestion, replication or production performance claim. Raw term counts favor repetition and lack length normalization and rarity weighting. The independent ranking challenge remains unimplemented. Identity and structural checks cannot prove the semantic correctness of a plausible reply. No authentication or encryption. Signals and inherited descriptors require POSIX support. Abrupt host loss or a suspended child can defeat orderly cleanup."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/093-distributed-search-engine",
+    "screenshots": [
+      {
+        "src": "/demos/project-093-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Distributed Search Engine; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "094": {
+    "status": "Implemented",
+    "description": "A single-instrument synthetic order book matches integer limit orders, streams fills over SSE and handles concurrent cancellations and retries. Personal learning is pending.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Pydantic",
+      "Uvicorn",
+      "HTTPX",
+      "Server-sent events",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "One loopback process serializes commands under an asyncio condition. Live orders are keyed by monotonic ID and matched by best price then oldest ID. Sequence cursors let an SSE client follow trades or request a fresh snapshot after a gap.",
+    "challenges": [
+      "Retaining maker priority after a partial fill.",
+      "Preventing an old cancellation from affecting a later order.",
+      "Detecting stale cursors and session changes without retaining an unlimited feed."
+    ],
+    "decisions": [
+      "Use exact ticks and quantities with one synthetic instrument and no balances.",
+      "Cache replies to unsuccessful cancellations and require the current session epoch on every mutation.",
+      "Keep a bounded 128-event delivery window and at most 512 command receipts."
+    ],
+    "learningOutcomes": [
+      "Pending review of order priority, partial fills and cancellation receipts.",
+      "Pending personal walkthrough of lock ordering, stream cursors and session changes.",
+      "Pending independent practice with immutable event-log replay and reconstruction."
+    ],
+    "testResults": [
+      "Linux CI: 39 passed, 0 skipped, 0 failures, 0 errors. Statements 252/281 (89.68%); branches 53/62 (85.48%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 20bc2ae6113dc5335cbfaf2dfc1e2478985beb37; matching successful GitHub Actions run 52434473906.",
+      "A real SSE subscription observed a price-time sweep followed by cancellation of the partial maker.",
+      "Six simultaneous one-unit bids competed for five units. The remaining unit rested and a restarted server rejected the prior epoch.",
+      "Limitations: The volatile book disappears at shutdown. Durable event replay is reserved. One writer and trusted local clients only. There is no account authorization or risk management. Small synthetic runs cannot establish sustained throughput or actual market behavior."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/094-real-time-financial-exchange-simulator",
+    "screenshots": [
+      {
+        "src": "/demos/project-094-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Real-Time Financial Exchange Simulator; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "095": {
+    "status": "Implemented",
+    "description": "A loopback CDN lab serves three synthetic public text assets from one HTTP origin and two independent edge-cache processes.",
+    "technologies": [
+      "Python 3.12",
+      "FastAPI",
+      "Uvicorn",
+      "HTTPX",
+      "multiprocessing",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A controller passes bound IPv4 loopback sockets to an origin and two Uvicorn workers. Each edge has a two-entry LRU cache, monotonic freshness deadlines, conditional HTTP validation and an invalidation generation per asset.",
+    "challenges": [
+      "Keep client validators separate from an edge's conditional origin requests.",
+      "Prevent delayed responses from undoing a purge or replacing a newer edition.",
+      "Reconcile origin traffic with cache statistics across a real edge restart."
+    ],
+    "decisions": [
+      "Cache only verified public fixtures from a fixed loopback origin. Validate identity, metadata, bytes and ETag.",
+      "Retain expired validators for revalidation while denying expired content when the origin fails.",
+      "Fence in-flight results on a single-edge purge and discard older editions."
+    ],
+    "learningOutcomes": [
+      "Pending documentation review of TTL, validators and the stale-data policy.",
+      "Pending personal walkthrough of delayed responses, eviction order and origin accounting across restarts.",
+      "Pending independent practice adding request coalescing for concurrent misses to the same resource."
+    ],
+    "testResults": [
+      "Linux CI: 35 passed, 0 skipped, 0 failures, 0 errors. Statements 434/470 (92.34%); branches 91/106 (85.85%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit a3d9f235fd676433d881a498bfe75648d33337c0; matching successful GitHub Actions run 52433493872.",
+      "The demonstration checked 15 actual edge responses and reconciled 11 origin asset reads across three edge worker lifetimes.",
+      "A scoped purge exposed an updated edition on west while east retained its fresh copy until conditional revalidation.",
+      "A controlled origin outage produced two non-cacheable failures. Recovery restored reads, and a restarted west worker began cold.",
+      "Limitations: One volatile origin, two local edges and three fixed synthetic text files. No arbitrary proxy, public DNS or geographic deployment. A fresh edge can temporarily lag an origin update. Invalidations affect one asset on one edge. Concurrent misses perform separate upstream requests. The outage exercise uses actual HTTP 503 responses from a controlled origin."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/095-mini-content-delivery-network",
+    "screenshots": [
+      {
+        "src": "/demos/project-095-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Mini Content Delivery Network; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "096": {
+    "status": "Implemented",
+    "description": "SignalDesk monitors two local synthetic TCP services, evaluates per-service health windows and preserves incident timelines in SQLite. An operator CLI exposes service status, acknowledgment and history.",
+    "technologies": [
+      "Python 3.12",
+      "TCP sockets",
+      "SQLite",
+      "Subprocesses",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "An owned process controller sends correlated probes to catalog and dispatch. A SQLite transaction records each observation, evaluates the newest two samples in ten seconds and appends incident transitions. Independent CLI processes inspect and acknowledge the same durable ledger.",
+    "challenges": [
+      "Repeated timeouts and exact event replays must preserve one active incident per service.",
+      "An interrupted target must never direct later probes to an unrelated service.",
+      "An empty window must leave unresolved incidents visible without inventing current health."
+    ],
+    "decisions": [
+      "Keep the failed target's loopback listener reserved and measure real unanswered probes.",
+      "Treat errors and latency of at least 300 ms as breaches. Require two consecutive bad samples to alert and two good samples to resolve.",
+      "Commit each sample, incident change and correlated timeline event in one transaction. Deduplicate exact event IDs and serialize operator actions.",
+      "Measure elapsed time with a monotonic clock and store wall-clock timestamps for evaluation windows."
+    ],
+    "learningOutcomes": [
+      "Pending personal review of bounded probe deadlines and retained listener ownership.",
+      "Pending walkthrough of threshold evaluation, event identity and SQLite transitions.",
+      "Pending independent implementation and testing of the reserved learner challenge."
+    ],
+    "testResults": [
+      "Linux CI: 41 passed, 0 skipped, 0 failures, 0 errors. Statements 360/377 (95.49%); branches 110/116 (94.83%).",
+      "Linux CI Python audit: 53 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 7a2799604d44355b75af016452d5a7ff14ee0907; matching successful GitHub Actions run 52433519788.",
+      "Sixteen TCP observations across two synthetic services produced one incident. Four timeouts and an exact event replay did not duplicate the alert.",
+      "The direct local drill measured 906.55 ms from process exit to alert and 48.96 ms from requesting restart to resolution. These are single-run observations.",
+      "A separate CLI process acknowledged the incident. A fresh reader verified the opening, acknowledgment and resolution timeline. All children were reaped and private demo storage was removed.",
+      "Limitations: Two synthetic service roles and a finite drill with sequential probes. There is no continuous scheduler or external paging. A single private SQLite ledger accepts 1,024 observations without pruning. Local clients share filesystem trust. The measured detection and recovery intervals depend on this controller and host. They cannot establish production response times."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/096-observability-and-incident-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-096-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Observability and Incident Platform; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "097": {
+    "status": "Implemented",
+    "description": "Pocket Gardens is a two-player terminal game with two independent local WebSocket connections. The server controls a 4×4 board, validates turns and broadcasts shared snapshots through disconnect and recovery. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "asyncio",
+      "WebSockets",
+      "websockets 16.0",
+      "Pydantic",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "An asyncio server owns short-lived rooms with per-room locks, seat-bound player sessions, monotonic revisions and a bounded record of accepted actions. Each connection has its own bounded sender queue. Two clients share a terminal while receiving independent board snapshots over IPv4 loopback.",
+    "challenges": [
+      "Accepting exactly one legal opening move when both players submit against the same revision.",
+      "Distinguishing connection loss from deliberate leave and resuming only the correct disconnected seat.",
+      "Rejecting stale, duplicate, conflicting, out-of-turn and cross-room commands without changing the board.",
+      "Keeping slow network writes outside the critical section for a room."
+    ],
+    "decisions": [
+      "Use a compact full-board snapshot and revision after each accepted state transition.",
+      "Bind accepted action IDs to the player and original revision and cell.",
+      "Generate disposable session credentials, retain verifiers and rotate credentials after each successful resume.",
+      "Bound room and connection duration, queued output, input size and active handlers."
+    ],
+    "learningOutcomes": [
+      "Pending documentation review of authoritative state, session binding and replay detection.",
+      "Pending personal walkthrough of per-room locking, bounded broadcasts, reconnect races and expiry.",
+      "Pending independent practice on the reserved read-only spectator challenge with permission and synchronization tests."
+    ],
+    "testResults": [
+      "Linux CI: 33 passed, 0 skipped, 0 failures, 0 errors. Statements 479/508 (94.29%); branches 138/154 (89.61%).",
+      "Linux CI Python audit: 44 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 54080939e189a3692762713fd8b38150d6238f09; matching successful GitHub Actions run 52433553807.",
+      "Two distinct WebSocket clients submitted competing opening moves. Both observed the same single accepted placement.",
+      "After Jade disconnected, the game paused. Reconnection restored the board and turn with a fresh credential, and both clients observed Amber win.",
+      "A separate network test completed four simultaneous 16-move draws with eight real WebSocket clients.",
+      "Limitations: Two distinct WebSocket clients and a server share one local process and event loop. There is no public multiplayer deployment. Plaintext loopback transport assumes a trusted host. A server restart loses rooms and sessions. A lost private response after credential rotation can leave a seat unavailable until the room ends. The performance exercise uses four synthetic rooms. It does not establish production capacity. Spectator mode remains reserved and unimplemented."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/097-multi-user-online-game-server",
+    "screenshots": [
+      {
+        "src": "/demos/project-097-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Multi-User Online Game Server; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "098": {
+    "status": "Implemented",
+    "description": "FunctionDeck queues synthetic requests for six exact versions of trusted packaged functions. Separate workers execute them with deadlines, cancellation and persistent SQLite receipts.",
+    "technologies": [
+      "Python 3.12",
+      "Pydantic",
+      "SQLite",
+      "Subprocesses",
+      "POSIX advisory locks",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A strict request validator binds each stable ID to an exact version and canonical input. One dispatcher takes a bounded queue snapshot and runs at most two child processes. SQLite records each attempt, result and explicit retry decision.",
+    "challenges": [
+      "Replaying a submission must preserve prior results without silently repeating work.",
+      "Cancellation can race with a worker exit. A committed cancellation must suppress a late success.",
+      "Restarting a dispatcher must avoid competing with workers left by an earlier supervisor."
+    ],
+    "decisions": [
+      "Allow only packaged handlers with fixed version numbers and strictly typed payloads.",
+      "Use a bounded queue, a startup handshake and a separate worker execution timer.",
+      "Pass the exclusive lock descriptor to workers and recover abandoned claims as interrupted.",
+      "Permit one explicit retry after failure, interruption or timeout and preserve the original receipt."
+    ],
+    "learningOutcomes": [
+      "Pending personal review of versioned request validation and stable identifiers.",
+      "Pending walkthrough of dispatcher ownership, worker termination and retry semantics.",
+      "Pending independent implementation and testing of the reserved learner challenge."
+    ],
+    "testResults": [
+      "Linux CI: 43 passed, 0 skipped, 0 failures, 0 errors. Statements 380/395 (96.20%); branches 100/112 (89.29%).",
+      "Linux CI Python audit: 43 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit b685eecfffc7287b3791a591c74dc2d95e1cf5e4; matching successful GitHub Actions run 52434187857.",
+      "The installed dispatcher handled seven unique requests and eight attempts, with two concurrent workers at peak.",
+      "A synthetic worker exited with code 23 before a fresh dispatcher processed the explicit retry. Replaying a successful submission did not schedule another attempt.",
+      "A delayed worker timed out and a separate live worker was cancelled. Both exited without a credited result, and the demo drained the queue and removed its private workspace.",
+      "Limitations: One trusted POSIX host with a private SQLite ledger and cooperative locks. Process separation provides no sandbox for untrusted code. Eight queued jobs, two concurrent workers and 128 durable invocation IDs per ledger. A crash before result persistence can lose a completed result. Retrying work does not guarantee exactly-once external effects."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/098-mini-serverless-computing-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-098-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Mini Serverless Computing Platform; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "099": {
+    "status": "Implemented",
+    "description": "A local instruction model proposes actions on two synthetic tasks. A durable coordinator enforces scope, budgets and single-use approvals, then resumes from committed receipts. Personal learning remains pending.",
+    "technologies": [
+      "Python 3.12",
+      "Qwen2.5 0.5B Instruct",
+      "Ollama",
+      "SQLite",
+      "HTTPX",
+      "JSON Schema",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A hash-verified local GGUF supplies a typed proposal. A separate policy validates the closed tool catalog. SQLite records runs, steps, attempts, approvals, task revisions and effect receipts. The CLI resumes each checkpoint under a per-workspace coordinator lock.",
+    "challenges": [
+      "Distinguishing suggestion quality from authority to change data.",
+      "Invalidating an approval when the board changes before review or execution.",
+      "Recovering an applied result after a process exits without repeating the effect."
+    ],
+    "decisions": [
+      "Bind one approval to one run, normalized arguments and workspace revision.",
+      "Commit the effect, attempt outcome and receipt together. Stop on uncertain execution state.",
+      "Keep the nine evaluation prompts distinct from scripted operator decisions. Exercise real local inference in pytest and the installed demo."
+    ],
+    "learningOutcomes": [
+      "Pending policy review of the boundary between generated arguments and authorized effects.",
+      "Pending walkthrough of attempt charging, stale approvals and receipt recovery.",
+      "Pending independent practice with the reserved approval-policy migration."
+    ],
+    "testResults": [
+      "Linux CI: 60 passed, 0 skipped, 0 failures, 0 errors. Statements 683/805 (84.84%); branches 195/266 (73.31%).",
+      "Linux CI Python audit: 49 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 05fc2529752ed5ebe7e6c1a4331a1a6199f3d1e0; matching successful GitHub Actions run 52434756201.",
+      "The first development run met eight of nine expectations because denial followed a workspace revision change. The corrected sequence retained a separate stale-review case.",
+      "Local direct and installed evaluations each met nine of nine fixed expectations, including two abstentions and zero unauthorized effects. The approval decisions in those evaluations were scripted.",
+      "Fresh Python processes confirmed the stored result and retried without a second mutation.",
+      "Limitations: Two synthetic tasks and at most one tool per run. No external side effects or production authentication. Some evaluation prompts were used during development. Model quality may differ across hosts and is not a generalization or prompt-injection guarantee. The local runtime uses pinned artifacts and a dedicated loopback port. Python audit results exclude the native runtime."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/099-reliable-ai-agent-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-099-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Reliable AI Agent Platform; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
+  "100": {
+    "status": "Implemented",
+    "description": "A local operator console deploys two real HTTP applications, verifies versioned artifacts and candidate health, records incidents and restores verified targets after controller restart. Personal learning is pending.",
+    "technologies": [
+      "Python 3.12",
+      "SQLite",
+      "HTTPX",
+      "HTTP",
+      "subprocess",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "architecture": "A terminal operator previews a generation-bound plan. A serialized SQLite controller supervises Catalog and Forecast children on separate ephemeral loopback sockets. Health and payload verification precede promotion. Persistent desired state and receipts drive reconciliation.",
+    "challenges": [
+      "Keeping a rejected candidate away from live requests.",
+      "Distinguishing durable desired state from the process currently answering a route.",
+      "Recovering after interruption without silently promoting an unverified version."
+    ],
+    "decisions": [
+      "Allow four pinned packaged artifacts and bounded configuration only.",
+      "Record a confirmation before launch. Store the verified target and success receipt in one transaction.",
+      "Restore from the last verified configuration after restart and keep interrupted attempts uncertain.",
+      "Use a width-aware terminal with explicit confirm and rollback controls."
+    ],
+    "learningOutcomes": [
+      "Pending personal review of manifest validation, desired state and supervised process ownership.",
+      "Pending walkthrough of candidate rejection, interruption, rollback and reconciliation.",
+      "Pending independent practice with a second isolated application environment."
+    ],
+    "testResults": [
+      "Linux CI: 57 passed, 0 skipped, 0 failures, 0 errors. Statements 533/594 (89.73%); branches 169/206 (82.04%).",
+      "Linux CI Python audit: 47 distributions, 0 returned known findings at the recorded audit; this is not an OS/configuration scan.",
+      "Linux CI packaging: PASS; imported from clean installed environment True; real demonstration True; temporary environment removed True.",
+      "Final published commit 0d5d4c37e267d30ee041b5e73c84733054caa272; matching successful GitHub Actions run 52434798329.",
+      "Two controller sessions managed seven service generations including one deliberately unhealthy candidate. The previous healthy route remained usable after rejection.",
+      "Rollback restored Catalog v1. Reconciliation restored both services after restart, and a request after explicit stop produced a counted error.",
+      "Limitations: One trusted host, one controller and two sample services. No production orchestration or zero-downtime guarantee. The CLI routes actual HTTP requests locally. There is no public cloud ingress. One prior target per application, 256 ordinary plans, four reserved shutdown slots and a rolling window of 512 events. A second environment remains reserved."
+    ],
+    "repositoryUrl": "https://github.com/davidkairu1999/100-unified-cloud-application-platform",
+    "screenshots": [
+      {
+        "src": "/demos/project-100-runtime.png",
+        "alt": "Selected actual runtime and cleanup receipt fields for Unified Cloud Application Platform; reformatted from the verified published source."
+      }
+    ],
+    "evidence": {
+      "verifiedAt": "2026-12-28",
+      "repositoryVerified": true,
+      "documentationReviewed": false,
+      "personalWalkthrough": false,
+      "independentChange": false
+    }
+  },
+
 }
 for (const id of Object.keys(progressUpdates)) {
   if (!curriculum.projects.some((project) => project.id === id)) {

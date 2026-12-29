@@ -5,7 +5,7 @@ import { getProgress } from '../src/lib/catalog'
 const verifiedIds = ["071", "072", "073", "074", "075", "076", "077", "078", "079", "080"]
 describe('verified Level8 integration', () => {
   it('preserves the curriculum and separates implementation from personal completion', () => {
-    expect(getProgress(projects)).toMatchObject({ total: 100, implemented: 90, planned: 10, completed: 0, inProgress: 0, percentage: 0 })
+    expect(getProgress(projects)).toMatchObject({ total: 100, implemented: 100, planned: 0, completed: 0, inProgress: 0, percentage: 0 })
     expect(projects.slice(70, 80).map(project => [project.id, project.level, project.status])).toEqual(Array.from({ length: 10 }, (_, index) => {
       const id = String(index + 71).padStart(3, '0')
       return [id, 8, verifiedIds.includes(id) ? 'Implemented' : 'Planned']

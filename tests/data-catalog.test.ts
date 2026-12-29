@@ -4,7 +4,7 @@ import { getProgress } from '../src/lib/catalog'
 
 describe('verified Level7 integration', () => {
   it('records verified implementations while personal curriculum completion stays pending', () => {
-    expect(getProgress(projects)).toMatchObject({ total: 100, implemented: 90, planned: 10, completed: 0, inProgress: 0, percentage: 0 })
+    expect(getProgress(projects)).toMatchObject({ total: 100, implemented: 100, planned: 0, completed: 0, inProgress: 0, percentage: 0 })
     expect(projects.slice(60, 70).map(project => [project.id, project.level, project.status])).toEqual(Array.from({ length: 10 }, (_, index) => [String(index + 61).padStart(3, '0'), 7, 'Implemented']))
   })
   it('publishes source and actual screenshots without claiming public services or personal learning', () => {

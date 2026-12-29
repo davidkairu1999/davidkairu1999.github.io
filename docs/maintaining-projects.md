@@ -129,3 +129,16 @@ authoring metadata remain visible. `public/demos/batch-081-090-captures.json`
 binds source, selected fields, rendered text and PNG hashes. Existing captures
 are never overwritten. Level 9 source/image/learning, keyboard, responsive
 and accessibility checks run both locally and against the deployed site.
+
+## Engineering capstone runtime evidence
+
+Projects 091-100 use `scripts/capture-final-mission.mjs --checkpoint <reviewed checkpoint>`.
+The checkpoint must contain all ten exact PASS releases. The helper reads each
+`docs/runtime.json` directly from its immutable published commit, verifies its
+SHA256, and renders selected actual status/scenario/cleanup fields as reformatted
+JSON. Images explicitly label this derived view; they are not verbatim console
+transcripts or public backend deployments. The full source URL/hash and verified
+authoring metadata remain visible. `public/demos/batch-091-100-captures.json`
+binds source, selected fields, rendered text and PNG hashes. Existing captures
+are never overwritten. Level 10 source/image/learning, keyboard, responsive
+and accessibility checks run both locally and against the deployed site.
